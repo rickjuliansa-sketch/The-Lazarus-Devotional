@@ -5,10 +5,11 @@ import { clock, currentHour, Hour, HOURS, TRISAGION } from './hours';
 import { readingsFor, Reading } from './readings';
 import { DailyEpistleGospel } from './lectionary-view';
 import { RemindersSettings } from './reminders-view';
-import { MORE_THEMES, saintsFor, Section, sectionTitle, SECTIONS, WEEKDAY_REFLECTIONS } from './content';
+import { EntryView, GuideView, LibraryItem, SaintBody, SaintView, SectionItems, TimelineView } from './library-view';
+import { MORE_THEMES, saintsFor, Section, sectionTitle, SECTIONS, THEMES_SECTION, WEEKDAY_REFLECTIONS } from './content';
 import { BackButton, Body, Label, Note, Panel, Passage, Reveal, Station, TextLink, Title } from './components';
-import { Halo, OrthodoxCross, Rule } from './ornaments';
-import { colors, fonts, seasonColor, type } from './theme';
+import { CandleGlow, Halo, OrthodoxCross, Rule, SeasonMotif } from './ornaments';
+import { colors, fonts, glow, seasonColor, type } from './theme';
 
 function useNow(): Date {
   const [now, setNow] = useState(new Date());
@@ -76,7 +77,13 @@ export function TodayScreen({ date, setDate }: { date: YMD; setDate: (d: YMD) =>
             <View key={x.name} style={{ marginBottom: 8, alignItems: 'center' }}>
               <Title center>{x.name}</Title>
               <Body center>{x.line}</Body>
-              {x.verify ? <Note center>Feast date to be checked against the Moscow Patriarchate calendar.</Note> : null}
+              {x.saint ? (
+                <View style={{ alignSelf: 'stretch' }}>
+                  <Reveal closed="Read the life" open="Close the life">
+                    <SaintBody saint={x.saint} />
+                  </Reveal>
+                </View>
+              ) : null}
             </View>
           ))
         ) : (
@@ -100,7 +107,7 @@ export function TodayScreen({ date, setDate }: { date: YMD; setDate: (d: YMD) =>
       </Station>
 
       <View style={st.closing}>
-        <OrthodoxCross size={30} color={colors.cinnabar} weight={1.3} />
+        <OrthodoxCross size={30} color={colors.ember} weight={1.3} />
         <Text style={st.closingText}>{CLOSING}</Text>
       </View>
 
@@ -114,9 +121,15 @@ export function TodayScreen({ date, setDate }: { date: YMD; setDate: (d: YMD) =>
 function DateHeading({ day, isToday, accent, onMove }: { day: DayInfo; isToday: boolean; accent: string; onMove: (n: number) => void }) {
   return (
     <View style={st.dateRow}>
+      <View style={st.dateGlow} pointerEvents="none">
+        <CandleGlow strength={1.3} cy="50%" />
+      </View>
       <Arrow dir="‹" label="Previous day" onPress={() => onMove(-1)} />
       <View style={{ flex: 1, alignItems: 'center' }}>
-        <Label center color={colors.inkSoft}>{WEEKDAYS[day.weekday]}{isToday ? ' · Today' : ''}</Label>
+        <View style={{ marginBottom: 10 }}>
+          <SeasonMotif day={day} size={60} />
+        </View>
+        <Label center color={colors.creamSoft}>{WEEKDAYS[day.weekday]}{isToday ? ' · Today' : ''}</Label>
         <Text style={st.julian} accessibilityRole="header">{fmt(day.julian, false)}</Text>
         <Text style={st.civil}>Old Calendar · civil date {fmt(day.gregorian)}</Text>
         {day.season ? (
@@ -175,6 +188,9 @@ export function PrayScreen() {
   return (
     <View>
       <View style={{ alignItems: 'center' }}>
+        <View style={{ marginBottom: 8 }}>
+          <SeasonMotif day={dayInfo(todayYMD(now))} size={44} opacity={0.7} />
+        </View>
         <Label center>The Hours</Label>
         <Text style={st.pageTitle} accessibilityRole="header">Prayer through the day</Text>
         <Body center soft italic>The Church sanctifies the day with a cycle of prayer. Choose an hour to pray its psalm.</Body>
@@ -206,10 +222,10 @@ function HourRow({ hour, isNow, open, toggle }: { hour: Hour; isNow: boolean; op
     <View style={st.hourRow}>
       <Pressable onPress={toggle} accessibilityRole="button" accessibilityState={{ expanded: open }} style={({ pressed }) => [st.hourHead, pressed && { opacity: 0.6 }]}>
         <View style={{ width: 26, alignItems: 'center' }}>
-          {isNow ? <OrthodoxCross size={18} color={colors.cinnabar} weight={1.5} /> : <View style={st.hourDot} />}
+          {isNow ? <OrthodoxCross size={18} color={colors.ember} weight={1.5} /> : <View style={st.hourDot} />}
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={[st.hourName, isNow && { color: colors.cinnabar }]}>{hour.name}</Text>
+          <Text style={[st.hourName, isNow && { color: colors.ember }]}>{hour.name}</Text>
           <Text style={st.hourMeta}>{clock(hour.from)} – {clock(hour.to)}{isNow ? ' · now' : ''}</Text>
         </View>
         <Text style={st.chev}>{open ? '–' : '+'}</Text>
@@ -236,9 +252,9 @@ function meaningLine(x: Section): string {
 /** The title in its "Word – English title" form, with the word set large. */
 function SectionTitleText({ section, size }: { section: Section; size: number }) {
   return (
-    <Text accessibilityLabel={sectionTitle(section)}>
-      <Text style={[st.word, { fontSize: size, lineHeight: size * 1.2 }]}>{section.word}</Text>
-      <Text style={st.wordEn}>{' – '}{section.title}</Text>
+    <Text accessibilityLabel={section.word ? sectionTitle(section) : section.title}>
+      {section.word ? <Text style={[st.word, { fontSize: size, lineHeight: size * 1.2 }]}>{section.word}</Text> : null}
+      <Text style={[st.wordEn, !section.word && { fontSize: size * 0.8 }]}>{section.word ? ' – ' : ''}{section.title}</Text>
     </Text>
   );
 }
@@ -257,7 +273,7 @@ export function LibraryScreen({ open }: { open: (s: Section) => void }) {
           onPress={() => open(x)}
           accessibilityRole="button"
           accessibilityLabel={`${sectionTitle(x)}. ${x.meaning}`}
-          style={({ pressed }) => [st.libRow, i === 0 && { borderTopWidth: 1 }, pressed && { backgroundColor: colors.vellum }]}
+          style={({ pressed }) => [st.libRow, i === 0 && { borderTopWidth: 1 }, pressed && { backgroundColor: colors.panel }]}
         >
           <Text style={st.numeral}>{NUMERALS[i]}</Text>
           <View style={{ flex: 1 }}>
@@ -267,16 +283,39 @@ export function LibraryScreen({ open }: { open: (s: Section) => void }) {
           <Text style={st.chev}>›</Text>
         </Pressable>
       ))}
-      <View style={{ marginTop: 30 }}>
-        <Label>Further themes</Label>
-        <Body soft>{MORE_THEMES.join(' · ')}</Body>
-        <Note>These will get their own titles later.</Note>
-      </View>
+      <Pressable
+        onPress={() => open(THEMES_SECTION)}
+        accessibilityRole="button"
+        style={({ pressed }) => [st.libRow, { marginTop: 18, borderTopWidth: 1 }, pressed && { backgroundColor: colors.panel }]}
+      >
+        <Text style={st.numeral}>+</Text>
+        <View style={{ flex: 1 }}>
+          <Text style={st.wordEn}>Further themes</Text>
+          <Text style={st.meaning}>{MORE_THEMES.join(' · ')}</Text>
+        </View>
+        <Text style={st.chev}>›</Text>
+      </Pressable>
     </View>
   );
 }
 
-export function SectionScreen({ section, back }: { section: Section; back: () => void }) {
+export function SectionScreen({ section, back, top }: { section: Section; back: () => void; top: () => void }) {
+  const [item, setItem] = useState<LibraryItem | null>(null);
+  useEffect(() => setItem(null), [section.key]);
+  if (item) {
+    return (
+      <View>
+        <BackButton text={section.title} onPress={() => { setItem(null); top(); }} />
+        {item.kind === 'entry' && <EntryView entry={item.entry} />}
+        {item.kind === 'guide' && <GuideView guide={item.guide} />}
+        {item.kind === 'saint' && <SaintView saint={item.saint} />}
+        {item.kind === 'timeline' && <TimelineView />}
+        <View style={{ marginTop: 34 }}>
+          <BackButton text={section.title} onPress={() => { setItem(null); top(); }} />
+        </View>
+      </View>
+    );
+  }
   return (
     <View>
       <BackButton text="Library" onPress={back} />
@@ -288,15 +327,7 @@ export function SectionScreen({ section, back }: { section: Section; back: () =>
       </View>
       <Rule />
       <Body>{section.intro}</Body>
-      <View style={{ marginTop: 30 }}>
-        <Label>In preparation</Label>
-        {section.planned.map((p) => (
-          <View key={p} style={st.plannedRow}>
-            <View style={st.plannedMark} />
-            <Text style={st.planned}>{p}</Text>
-          </View>
-        ))}
-      </View>
+      <SectionItems sectionKey={section.key} open={(x) => { setItem(x); top(); }} />
     </View>
   );
 }
@@ -322,7 +353,7 @@ export function CalendarScreen({ pick }: { pick: (d: YMD) => void }) {
       <View style={st.dateRow}>
         <Arrow dir="‹" label="Previous month" onPress={() => move(-1)} />
         <View style={{ flex: 1, alignItems: 'center' }}>
-          <Label center color={colors.inkSoft}>The Calendar</Label>
+          <Label center color={colors.creamSoft}>The Calendar</Label>
           <Text style={st.pageTitle} accessibilityRole="header">{MONTHS[ym.m - 1]} {ym.y}</Text>
         </View>
         <Arrow dir="›" label="Next month" onPress={() => move(1)} />
@@ -345,10 +376,10 @@ export function CalendarScreen({ pick }: { pick: (d: YMD) => void }) {
               accessibilityRole="button"
               accessibilityLabel={`${fmt(c)}, Old Calendar ${fmt(info.julian)}${feast ? ', a saint is commemorated' : ''}`}
             >
-              <Text style={[st.cellG, info.weekday === 0 && { color: colors.cinnabar }]}>{c.d}</Text>
+              <Text style={[st.cellG, info.weekday === 0 && { color: colors.ember }]}>{c.d}</Text>
               <Text style={st.cellJ}>{info.julian.d}</Text>
               <View style={{ height: 12, justifyContent: 'center' }}>
-                {feast ? <OrthodoxCross size={10} color={colors.goldDeep} weight={2} /> : null}
+                {feast ? <OrthodoxCross size={10} color={colors.goldText} weight={2} /> : null}
               </View>
             </Pressable>
           );
@@ -368,39 +399,40 @@ export function CalendarScreen({ pick }: { pick: (d: YMD) => void }) {
 
 const st = StyleSheet.create({
   dateRow: { flexDirection: 'row', alignItems: 'center' },
+  dateGlow: { position: 'absolute', left: -22, right: -22, top: -24, bottom: -16 },
   arrowBtn: { width: 44, height: 64, alignItems: 'center', justifyContent: 'center' },
-  arrow: { fontFamily: fonts.body, fontSize: 38, color: colors.cinnabar, marginTop: -6 },
-  julian: { fontFamily: fonts.display, fontSize: type.display + 4, lineHeight: 46, color: colors.ink },
-  civil: { fontFamily: fonts.italic, fontSize: 16, color: colors.inkSoft, marginTop: 2, textAlign: 'center' },
+  arrow: { fontFamily: fonts.body, fontSize: 38, color: colors.ember, marginTop: -6 },
+  julian: { fontFamily: fonts.display, fontSize: type.display + 4, lineHeight: 46, color: colors.goldBright, ...glow },
+  civil: { fontFamily: fonts.italic, fontSize: 16, color: colors.creamSoft, marginTop: 2, textAlign: 'center' },
   seasonRow: { flexDirection: 'row', alignItems: 'center', marginTop: 10 },
   season: { fontFamily: fonts.caps, fontSize: 13, letterSpacing: 1.6, marginLeft: 8 },
-  hourTime: { fontFamily: fonts.italic, fontSize: 16, color: colors.inkSoft, textAlign: 'center', marginBottom: 8 },
-  subtitle: { fontFamily: fonts.italic, fontSize: 16, color: colors.inkSoft },
-  prayer: { fontFamily: fonts.body, fontSize: type.body, lineHeight: 26, color: colors.ink, marginBottom: 12 },
-  rubric: { fontFamily: fonts.italic, color: colors.cinnabar, fontSize: 15 },
+  hourTime: { fontFamily: fonts.italic, fontSize: 16, color: colors.creamSoft, textAlign: 'center', marginBottom: 8 },
+  subtitle: { fontFamily: fonts.italic, fontSize: 16, color: colors.creamSoft },
+  prayer: { fontFamily: fonts.body, fontSize: type.body, lineHeight: 26, color: colors.cream, marginBottom: 12 },
+  rubric: { fontFamily: fonts.italic, color: colors.ember, fontSize: 15 },
   closing: { alignItems: 'center', marginTop: 44, paddingHorizontal: 12 },
-  closingText: { fontFamily: fonts.displayItalic, fontSize: 22, lineHeight: 30, color: colors.cinnabar, textAlign: 'center', marginTop: 14 },
-  colophon: { fontFamily: fonts.italic, fontSize: 13, lineHeight: 19, color: colors.inkSoft, textAlign: 'center', marginTop: 40, opacity: 0.9 },
-  pageTitle: { fontFamily: fonts.display, fontSize: 32, lineHeight: 40, color: colors.ink, textAlign: 'center', marginBottom: 6 },
+  closingText: { fontFamily: fonts.displayItalic, fontSize: 22, lineHeight: 30, color: colors.ember, textAlign: 'center', marginTop: 14 },
+  colophon: { fontFamily: fonts.italic, fontSize: 13, lineHeight: 19, color: colors.creamSoft, textAlign: 'center', marginTop: 40, opacity: 0.9 },
+  pageTitle: { fontFamily: fonts.display, fontSize: 32, lineHeight: 40, color: colors.goldBright, textAlign: 'center', marginBottom: 6, ...glow },
   hourRow: { borderBottomWidth: 1, borderBottomColor: colors.rule },
   hourHead: { flexDirection: 'row', alignItems: 'center', minHeight: 60, paddingVertical: 8 },
   hourDot: { width: 5, height: 5, borderRadius: 3, backgroundColor: colors.gold },
-  hourName: { fontFamily: fonts.display, fontSize: 23, color: colors.ink },
-  hourMeta: { fontFamily: fonts.italic, fontSize: 15, color: colors.inkSoft },
+  hourName: { fontFamily: fonts.display, fontSize: 23, color: colors.cream },
+  hourMeta: { fontFamily: fonts.italic, fontSize: 15, color: colors.creamSoft },
   chev: { fontFamily: fonts.body, fontSize: 28, color: colors.gold, paddingLeft: 10 },
   libRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 16, borderBottomWidth: 1, borderColor: colors.rule, minHeight: 72 },
-  numeral: { fontFamily: fonts.caps, fontSize: 13, color: colors.goldDeep, width: 40, letterSpacing: 1 },
-  word: { fontFamily: fonts.display, color: colors.ink },
-  wordEn: { fontFamily: fonts.body, fontSize: 18, color: colors.cinnabar },
-  meaning: { fontFamily: fonts.italic, fontSize: 15, color: colors.inkSoft, marginTop: 4 },
+  numeral: { fontFamily: fonts.caps, fontSize: 13, color: colors.goldText, width: 40, letterSpacing: 1 },
+  word: { fontFamily: fonts.display, color: colors.goldBright },
+  wordEn: { fontFamily: fonts.body, fontSize: 18, color: colors.ember },
+  meaning: { fontFamily: fonts.italic, fontSize: 15, color: colors.creamSoft, marginTop: 4 },
   plannedRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 6 },
   plannedMark: { width: 6, height: 6, backgroundColor: colors.gold, transform: [{ rotate: '45deg' }], marginRight: 14 },
-  planned: { flex: 1, fontFamily: fonts.body, fontSize: type.body, lineHeight: 24, color: colors.ink },
+  planned: { flex: 1, fontFamily: fonts.body, fontSize: type.body, lineHeight: 24, color: colors.cream },
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
-  gridHead: { width: `${100 / 7}%`, textAlign: 'center', fontFamily: fonts.caps, fontSize: 12, color: colors.inkSoft, paddingVertical: 8 },
+  gridHead: { width: `${100 / 7}%`, textAlign: 'center', fontFamily: fonts.caps, fontSize: 12, color: colors.creamSoft, paddingVertical: 8 },
   cell: { width: `${100 / 7}%`, alignItems: 'center', paddingTop: 6, paddingBottom: 2, minHeight: 58 },
   cellToday: { backgroundColor: colors.goldLeaf, borderWidth: 1, borderColor: colors.gold },
-  cellG: { fontFamily: fonts.bodyMedium, fontSize: 19, color: colors.ink },
-  cellJ: { fontFamily: fonts.body, fontSize: 12, color: colors.cinnabar, marginTop: -2 },
-  paschaDate: { fontFamily: fonts.display, fontSize: 26, color: colors.ink },
+  cellG: { fontFamily: fonts.bodyMedium, fontSize: 19, color: colors.cream },
+  cellJ: { fontFamily: fonts.body, fontSize: 12, color: colors.ember, marginTop: -2 },
+  paschaDate: { fontFamily: fonts.display, fontSize: 26, color: colors.goldBright },
 });

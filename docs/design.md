@@ -1,37 +1,59 @@
 # Design spec: 同行 · Walking Together
 
-The aim is for the app to feel ancient, wise and holy, like a quiet liturgical book: calm, uncluttered and easy to use. The visual language comes from Byzantine and Russian icons: gold leaf, cinnabar, lapis, ochre and umber on a gesso (prepared panel) ground. All ornament is drawn in code as simple vectors. There are no raster images and no copyrighted art.
+The aim is for the app to feel ancient, wise and holy, like a church at Vespers: calm, uncluttered and easy to use. The theme is **Candlelit night**, the only theme (there is no switcher). Grounds are a warm near-black umber, accents a deep wine red, headings and ornaments a beeswax gold that softly glows, and body text a candle-cream. It is easy on the eyes at night. Small gold line drawings of plants follow the Church year. All ornament is drawn in code as simple vectors. There are no raster images and no copyrighted art.
 
-## Palette
+## Palette (`src/theme.ts`)
 
 | Token | Hex | Use |
 |---|---|---|
-| `gesso` | `#F3EBDB` | Page ground (the prepared icon panel) |
-| `vellum` | `#FAF5EA` | The one framed panel per screen (Prayer of the Hour), rows |
-| `lapis` | `#1C2541` | App chrome: header and tab bar |
-| `lapisSoft` | `#2B3A63` | Pressed states on chrome |
-| `gold` | `#B48A35` | Gold-leaf lines, ornaments, verse numbers (decoration only, not body text) |
-| `goldBright` | `#D8B866` | Gold on lapis (brand, active tab) |
-| `goldLeaf` | `#EBD9A8` | Gold-leaf ground, used sparingly (today's cell in the calendar) |
-| `cinnabar` | `#9E2A1E` | Small titles, links, the closing prayer |
-| `ink` | `#2A1F17` | Body text (umber ink), about 14:1 on gesso |
-| `inkSoft` | `#5C4A3A` | Secondary text, about 7:1 on gesso |
-| `rule` | `#D9C9A6` | Hairlines |
-| `onLapis` | `#CFC4AC` | Inactive tab labels, about 9:1 on lapis |
+| `night` | `#15100C` | Page ground (warm near-black umber) |
+| `panel` | `#1F1712` | The one framed panel (Prayer of the Hour), quote blocks, pressed rows |
+| `chrome` | `#0E0A08` | Header and tab bar, a shade darker than the page |
+| `chromeSoft` | `#241A13` | Pressed state on chrome |
+| `wine` | `#6E1A22` | Deep oxblood fills: the red Paschal egg, the selected reminder chip. Never text |
+| `wineGlow` | `#5A1A1C` | The red heart of the candle glow (gradient only) |
+| `gold` | `#B8913F` | Gold hairlines, rules, ornaments, season motifs, chevrons |
+| `goldText` | `#D2AE5C` | Small gold text: verse numbers, numerals, Epistle label, quote credits, passage headings |
+| `goldBright` | `#E9CB7E` | Headings that glow: date, titles, page titles, brand, active tab, Church Father quotes |
+| `goldLeaf` | `#3A2C18` | Dark gold-leaf ground for today's cell in the calendar |
+| `ember` | `#E0806A` | Candle-lit cinnabar: labels, links, rubrics, Gospel label, closing prayer, current hour |
+| `cream` | `#E8DCC4` | Body and scripture text |
+| `creamSoft` | `#BEAE94` | Secondary text, italic notes |
+| `rule` | `#3D3022` | Hairlines between rows (decoration, not text) |
+| `onChrome` | `#A39276` | Inactive tab labels |
+| `lapisLight` | `#8FA8D6` | "Events" in the history timeline (councils use `ember`, Fathers `goldText`) |
+
+`glow` (in `theme.ts`) is a faint gold text shadow (28% `goldBright`, radius 14) on display headings and the brand. There is no neon and there are no box shadows.
+
+### Contrast (WCAG 2.1, computed)
+
+AA needs 4.5:1 for body text and 3:1 for large text (24px+, or 19px+ bold).
+
+| Text | on `night` | on `panel` | on `chrome` | on `goldLeaf` | on `wine` |
+|---|---|---|---|---|---|
+| `cream` (body, scripture) | 13.9 | 13.0 | 14.5 | 10.0 | 8.4 |
+| `creamSoft` (secondary) | 8.7 | 8.1 | 9.1 | 6.2 | – |
+| `goldBright` (headings) | 12.0 | 11.2 | 12.5 | 8.6 | 7.3 (selected chip) |
+| `goldText` (small gold) | 9.0 | 8.4 | 9.3 | 6.4 | – |
+| `gold` (chevrons, ornaments) | 6.4 | 6.0 | 6.7 | 4.6 | – |
+| `ember` (labels, links) | 6.7 | 6.3 | 7.0 | 4.8 (calendar Old Calendar numbers) | – |
+| `onChrome` (inactive tabs) | – | – | 6.5 | – | – |
+| `lapisLight` (timeline) | 7.9 | – | – | – | – |
+
+The candle glow only lightens grounds very slightly, so these ratios hold inside the glow. Every text pair passes AA for body text; most pass AAA (7:1).
 
 ### Season accent (display only)
 
-A small accent taken from `day.season` colours the season line, the cross beside it and the date rule. It is a quiet design touch, not a statement of vestment rubrics, since parishes vary.
+A small accent taken from `day.season` colours the season line, the cross beside it and the date rule. It is a quiet design touch, not a statement of vestment rubrics, since parishes vary. The colours are lightened so they read on the dark ground.
 
-| Season | Accent |
-|---|---|
-| Great Lent, Holy Week | violet `#4E2A5A` |
-| Pascha, Bright Week, Paschal season, Ascension | cinnabar `#9E2A1E` |
-| Lazarus Saturday, Palm Sunday, Pentecost | green `#3D6531` |
-| Dormition Fast, Theophany Eve | lapis blue `#27477A` |
-| Nativity Fast, Apostles' Fast | deep crimson `#7A1F2B` |
-| Nativity season | gold `#86621B` |
-| Ordinary days | dark gold `#86621B` |
+| Season | Accent | on `night` |
+|---|---|---|
+| Great Lent, Holy Week | violet `#B596C4` | 7.3 |
+| Pascha, Bright Week, Paschal season, Ascension | ember red `#E0806A` | 6.7 |
+| Lazarus Saturday, Palm Sunday, Pentecost | green `#9DBB7E` | 8.9 |
+| Dormition Fast, Theophany Eve | blue `#8FA8D6` | 7.9 |
+| Nativity Fast, Apostles' Fast | deep red `#D06A5E` | 5.3 |
+| Nativity season, ordinary days | gold `#D2AE5C` | 9.0 |
 
 ## Typography
 
@@ -46,7 +68,7 @@ All fonts are open-licensed (SIL OFL) Google Fonts, bundled from npm through `@e
 | Scripture | EB Garamond Regular | 18/29 |
 | Italic notes and links | EB Garamond Italic | 15–17 |
 
-Chinese characters fall back to the system CJK font. The app shows the gesso colour until the fonts have loaded.
+Chinese characters fall back to the system CJK font. The app shows the dark chrome colour until the fonts have loaded.
 
 ## Ornaments (`src/ornaments.tsx`)
 
@@ -54,20 +76,42 @@ Chinese characters fall back to the system CJK font. The app shows the gesso col
 - **Rule**: thin double gold line with a small cross or diamond in the centre. It separates the stations of the Today path.
 - **Halo**: a gold arc above the saint's name.
 - **Corners**: small gold corner brackets on the framed panel.
+- **CandleGlow**: a soft radial gradient (warm gold at the centre, fading through wine to nothing), behind the Prayer of the Hour panel and the Today date heading. Uses react-native-svg `RadialGradient`, so it works on phones and the web.
+- **SeasonMotif**: a small original gold line drawing (64×64 viewBox, shown at 60px on Today above the date and at 44px, 70% opacity, at the top of Pray). `motifFor(day)` picks it from `day.season`, then the feast, then the Old Calendar month. Each drawing has an accessibility label.
 - **Tab icons**: cross (Today), candle (Pray), book (Library), calendar.
+
+### Season motifs (Russian Orthodox custom)
+
+| When (Old Calendar) | Motif |
+|---|---|
+| Nativity Fast, Nativity season (to 4 Jan) | Fir sprig beneath the star of Bethlehem |
+| Theophany Eve and Theophany (5–6 Jan) | Dove descending over the waters of the Jordan |
+| Other winter days (Dec–Feb) | Fir sprig |
+| Great Lent | Bare branch with first buds |
+| Lazarus Saturday, Palm Sunday | Pussy-willow branch (Russians carry willow instead of palms) |
+| Holy Week | Oil lamp ("Behold, the Bridegroom comes") |
+| Pascha, Bright Week, Paschal season | Blossoming branch and a red Paschal egg |
+| Ascension | Rays of light rising above the clouds |
+| Pentecost (Trinity Day) and its week | Birch branch and fresh grass (churches are decked with birch and grass) |
+| Apostles' Fast, other summer days (Jun–Aug) | Ears of wheat |
+| Transfiguration (6 Aug) | Apples and grapes (fruit is blessed that day) |
+| Dormition Fast, Dormition (1–15 Aug) | Wildflowers and herbs (blessed at the Dormition) |
+| Elevation of the Cross (14 Sept) | Sprigs of basil around the Cross |
+| Other autumn days (Sept–Nov) | Falling leaves |
+| Otherwise (spring ordinary days) | Olive sprig |
 
 ## Components
 
 - `Station`: an unboxed block with a Cinzel label, a Cormorant title and body text.
-- `Panel`: the single framed vellum panel with gold double border and corners, used for the Prayer of the Hour.
-- `Reveal`: a gentle, italic cinnabar "Read …" affordance (44pt tall) that expands hidden text.
+- `Panel`: the single framed panel (warm dark `panel` ground, candle glow, gold double border and corners), used for the Prayer of the Hour.
+- `Reveal`: a gentle, italic ember-red "Read …" affordance (44pt tall) that expands hidden text.
 - `Passage`: scripture with gold verse numbers, collapsed to a few verses behind `Reveal`.
 - `DailyEpistleGospel({ day })`: a separate block for the daily Epistle and Gospel, to be replaced by the lectionary component.
 - `BackButton`: a clear "‹ Library" control, 44pt high, at the top of inner pages.
 
 ## Navigation map
 
-Bottom tab bar on lapis, with four labelled tabs:
+Bottom tab bar on `chrome` with a gold hairline above, with four labelled tabs (active: `goldBright` with a small gold bar; inactive: `onChrome`):
 
 ```
 Today ── one flowing path for the chosen day (‹ › to move day, "Return to today")
@@ -80,7 +124,7 @@ On the web, `?tab=today|pray|library|calendar` opens a tab directly (`?tab=secti
 
 ## Today flow (top to bottom, like an order of service)
 
-1. **Date heading**: weekday (Cinzel), the Old Calendar date large, the civil date in italic, the season in its accent colour, and a double rule.
+1. **Date heading**: the season motif, weekday (Cinzel), the Old Calendar date large, the civil date in italic, the season in its accent colour, and a double rule.
 2. **Prayer of the Hour** (the only framed panel): the hour's name, time and theme, its featured psalm (first verses, "Read the whole psalm") and the opening prayers behind a reveal.
 3. **Commemorated today**: halo ornament, the saint's name and one line.
 4. **The readings**: the kathisma (first psalm shown, the rest behind a reveal), Proverbs, then the `DailyEpistleGospel` block.
@@ -92,5 +136,6 @@ On the web, `?tab=today|pray|library|calendar` opens a tab directly (`?tab=secti
 - One framed panel per screen at most, with breathing space instead of boxes.
 - No grey microcopy in the main flow. Notes are short italics at the end of a station.
 - Tap targets are at least 44pt. Body text is at least 17px and scripture 18px.
-- Motion is limited to a 180ms fade between tabs.
+- Motion is limited to a 180ms fade between tabs. The candle glow is still, not flickering.
+- The status bar uses light content (`StatusBar style="light"`), and app.json sets `userInterfaceStyle: "dark"` and the `#15100C` ground for the Android adaptive icon and the web background.
 - Reminders (phone notifications) will be added later. The Pray tab has a marked spot for them.

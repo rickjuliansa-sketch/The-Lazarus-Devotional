@@ -3,7 +3,9 @@
 // replace this file's sample data. Dates are Julian (Old Calendar), "MM-DD".
 // Dates checked against the Russian Church calendar (azbyka.ru, holytrinityorthodox.com), 2026-12-20.
 
-export type SaintStub = { name: string; line: string; verify?: boolean };
+import { librarySaintsOn, Saint } from './library';
+
+export type SaintStub = { name: string; line: string; saint?: Saint };
 
 export const SAINTS_SAMPLE: Record<string, SaintStub[]> = {
   '01-06': [{ name: 'Theophany of Our Lord', line: 'The baptism of Christ in the Jordan, when the Trinity was revealed.' }],
@@ -25,9 +27,28 @@ export const SAINTS_SAMPLE: Record<string, SaintStub[]> = {
   '12-25': [{ name: 'The Nativity of Christ', line: 'The birth of our Lord in Bethlehem.' }],
 };
 
+function displayName(s: Saint): string {
+  return /^(St|Sts|The|Holy)\b/.test(s.name) ? s.name : `St ${s.name}`;
+}
+
+function firstSentence(t: string): string {
+  const m = /^(.+?[.!?])(\s|$)/.exec(t);
+  return m ? m[1] : t;
+}
+
+const norm = (t: string) => t.toLowerCase().replace(/^(st|sts|the)\s+/, '').split(/[ :(]/)[0].replace(/h/g, '');
+
+/** Saints for a Julian date: full lives from the Library first, then the sample list. */
 export function saintsFor(julianMonth: number, julianDay: number): SaintStub[] {
   const key = `${String(julianMonth).padStart(2, '0')}-${String(julianDay).padStart(2, '0')}`;
-  return SAINTS_SAMPLE[key] ?? [];
+  const lib: SaintStub[] = librarySaintsOn(julianMonth, julianDay).map(({ saint, occasion }) => ({
+    name: displayName(saint) + (occasion && !/repose|martyrdom|death/i.test(occasion) ? ` (${occasion.toLowerCase()})` : ''),
+    line: firstSentence(saint.short_answer),
+    saint,
+  }));
+  const seen = new Set(lib.map((x) => norm(x.saint!.name)));
+  const samples = (SAINTS_SAMPLE[key] ?? []).filter((x) => !seen.has(norm(x.name)));
+  return [...lib, ...samples];
 }
 
 // One short reflection per day of the week, following the traditional
@@ -155,6 +176,15 @@ export const SECTIONS: Section[] = [
 ];
 
 export const MORE_THEMES = ['Personality', 'Culture', 'Ministry', 'Evangelism'];
+
+export const THEMES_SECTION: Section = {
+  key: 'themes',
+  word: '',
+  meaning: 'personality, culture, ministry, evangelism',
+  title: 'Further themes',
+  intro: 'Wider questions of the Christian life: how we are made, how faith meets culture, how we serve, and how we share the faith.',
+  planned: [],
+};
 
 export function sectionTitle(s: Section): string {
   return `${s.word} – ${s.title}`;

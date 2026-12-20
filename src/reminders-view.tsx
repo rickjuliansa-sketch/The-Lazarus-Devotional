@@ -73,7 +73,7 @@ function Row(p: {
           value={p.on}
           onValueChange={p.onToggle}
           trackColor={{ true: colors.gold, false: colors.rule }}
-          thumbColor={colors.vellum}
+          thumbColor={colors.cream}
           accessibilityLabel={`${p.title} reminder`}
         />
       </View>
@@ -99,11 +99,11 @@ function Row(p: {
 const st = StyleSheet.create({
   row: { paddingVertical: 14, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.rule },
   head: { flexDirection: 'row', alignItems: 'center', minHeight: 44 },
-  title: { fontFamily: fonts.display, fontSize: 20, color: colors.ink },
-  detail: { fontFamily: fonts.italic, fontSize: 15, color: colors.inkSoft, marginTop: 2 },
+  title: { fontFamily: fonts.display, fontSize: 20, color: colors.cream },
+  detail: { fontFamily: fonts.italic, fontSize: 15, color: colors.creamSoft, marginTop: 2 },
   hours: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 10, gap: 8 },
   chip: { minHeight: 40, minWidth: 64, paddingHorizontal: 12, justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: colors.gold, borderRadius: 20 },
-  chipOn: { backgroundColor: colors.lapis, borderColor: colors.lapis },
-  chipText: { fontFamily: fonts.body, fontSize: 16, color: colors.ink },
+  chipOn: { backgroundColor: colors.wine, borderColor: colors.goldText },
+  chipText: { fontFamily: fonts.body, fontSize: 16, color: colors.cream },
   chipTextOn: { color: colors.goldBright },
 });

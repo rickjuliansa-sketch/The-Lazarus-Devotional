@@ -1,20 +1,31 @@
-// Visual theme: an iconographic palette (gold leaf, cinnabar, lapis, umber on gesso).
-// See docs/design.md for the full spec. Display only: no content or logic here.
+// Visual theme: "Candlelit night", a church at Vespers. Warm near-black grounds,
+// wine red, beeswax gold that glows, candle-cream text. See docs/design.md for the
+// full spec and the contrast ratios. Display only: no content or logic here.
 
 export const colors = {
-  gesso: '#F3EBDB', // page ground
-  vellum: '#FAF5EA', // framed panel, rows
-  lapis: '#1C2541', // app chrome
-  lapisSoft: '#2B3A63',
-  gold: '#B48A35', // gold-leaf lines and ornaments (decoration, not body text)
-  goldDeep: '#86621B', // gold dark enough for small text
-  goldBright: '#D8B866', // gold on lapis
-  goldLeaf: '#EBD9A8', // gold-leaf ground, used sparingly
-  cinnabar: '#9E2A1E',
-  ink: '#2A1F17',
-  inkSoft: '#5C4A3A',
-  rule: '#D9C9A6',
-  onLapis: '#CFC4AC',
+  night: '#15100C', // page ground (warm near-black umber)
+  panel: '#1F1712', // framed panel, quote blocks, pressed rows
+  chrome: '#0E0A08', // header and tab bar, darker than the page
+  chromeSoft: '#241A13', // pressed states on chrome
+  wine: '#6E1A22', // deep oxblood: fills and selected chips (never text)
+  wineGlow: '#5A1A1C', // the red heart of the candle glow (gradients only)
+  gold: '#B8913F', // gold hairlines and ornaments; also chevrons (6.4:1)
+  goldText: '#D2AE5C', // small gold text: verse numbers, numerals, credits
+  goldBright: '#E9CB7E', // headings, brand, active tab: the glowing gold
+  goldLeaf: '#3A2C18', // a dark gold-leaf ground: today's cell in the calendar
+  ember: '#E0806A', // candle-lit cinnabar: labels, links, rubrics, Gospel
+  cream: '#E8DCC4', // body and scripture text (candle-cream)
+  creamSoft: '#BEAE94', // secondary text
+  rule: '#3D3022', // hairlines between rows (decorative, not text)
+  onChrome: '#A39276', // inactive tab labels
+  lapisLight: '#8FA8D6', // "events" in the history timeline
+};
+
+/** Soft gold glow for display headings (kept faint: no neon). */
+export const glow = {
+  textShadowColor: 'rgba(233, 203, 126, 0.28)',
+  textShadowOffset: { width: 0, height: 0 },
+  textShadowRadius: 14,
 };
 
 /** Font family names, as registered with useFonts in App.tsx. */
@@ -45,23 +56,23 @@ export function seasonColor(season: string | null): string {
   switch (season) {
     case 'Great Lent':
     case 'Holy Week':
-      return '#4E2A5A';
+      return '#B596C4';
     case 'Pascha':
     case 'Bright Week':
     case 'Paschal season':
     case 'Ascension':
-      return '#9E2A1E';
+      return '#E0806A';
     case 'Lazarus Saturday':
     case 'Palm Sunday':
     case 'Pentecost':
-      return '#3D6531';
+      return '#9DBB7E';
     case 'Dormition Fast':
     case 'Theophany Eve (fast)':
-      return '#27477A';
+      return '#8FA8D6';
     case 'Nativity Fast':
     case "Apostles' Fast":
-      return '#7A1F2B';
+      return '#D06A5E';
     default:
-      return '#86621B';
+      return '#D2AE5C';
   }
 }

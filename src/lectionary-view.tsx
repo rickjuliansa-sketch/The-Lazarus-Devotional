@@ -50,7 +50,7 @@ export function DailyEpistleGospel({ day }: { day: DayInfo }) {
     <View style={{ marginBottom: 26 }}>
       {readings.map((r) => (
         <View key={`${r.kind}-${r.pericope}`} style={{ marginTop: 22 }}>
-          <Label color={r.kind === 'Gospel' ? colors.cinnabar : colors.goldDeep}>{heading(r)}</Label>
+          <Label color={r.kind === 'Gospel' ? colors.ember : colors.goldText}>{heading(r)}</Label>
           <Text style={s.passageHead}>{r.display}</Text>
           {r.label ? <Note>{r.label === 'Departed' ? 'For the departed' : `For ${r.label}`}</Note> : null}
           <ReadingText pericope={r.pericope} />

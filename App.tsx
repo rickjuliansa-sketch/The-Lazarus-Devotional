@@ -14,7 +14,7 @@ import { todayYMD, YMD } from './src/calendar';
 import { Section, SECTIONS } from './src/content';
 import { CalendarScreen, LibraryScreen, PrayScreen, SectionScreen, TodayScreen } from './src/screens';
 import { TabIcon } from './src/ornaments';
-import { colors, fonts } from './src/theme';
+import { colors, fonts, glow } from './src/theme';
 
 type Tab = 'today' | 'pray' | 'library' | 'calendar';
 
@@ -74,8 +74,8 @@ export default function App() {
     top();
   };
 
-  // Calm ground colour until the fonts are ready.
-  if (!loaded) return <View style={{ flex: 1, backgroundColor: colors.lapis }} />;
+  // Calm dark ground until the fonts are ready.
+  if (!loaded) return <View style={{ flex: 1, backgroundColor: colors.chrome }} />;
 
   return (
     <SafeAreaProvider>
@@ -91,7 +91,7 @@ export default function App() {
             {tab === 'pray' && <PrayScreen />}
             {tab === 'library' &&
               (section ? (
-                <SectionScreen section={section} back={() => { setSection(null); top(); }} />
+                <SectionScreen section={section} back={() => { setSection(null); top(); }} top={top} />
               ) : (
                 <LibraryScreen open={(x) => { setSection(x); top(); }} />
               ))}
@@ -102,11 +102,11 @@ export default function App() {
           <View style={st.tabs} accessibilityRole="tablist">
             {TABS.map(({ key, label }) => {
               const on = tab === key;
-              const color = on ? colors.goldBright : colors.onLapis;
+              const color = on ? colors.goldBright : colors.onChrome;
               return (
                 <Pressable
                   key={key}
-                  style={({ pressed }) => [st.tab, pressed && { backgroundColor: colors.lapisSoft }]}
+                  style={({ pressed }) => [st.tab, pressed && { backgroundColor: colors.chromeSoft }]}
                   onPress={() => go(key)}
                   accessibilityRole="tab"
                   accessibilityLabel={label}
@@ -126,14 +126,14 @@ export default function App() {
 }
 
 const st = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.lapis },
+  root: { flex: 1, backgroundColor: colors.chrome },
   header: { alignItems: 'center', justifyContent: 'center', height: 52 },
-  brand: { fontFamily: fonts.caps, fontSize: 15, color: colors.goldBright, letterSpacing: 2 },
-  headerRule: { height: 3, borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.gold, backgroundColor: colors.lapis },
-  scroll: { flex: 1, backgroundColor: colors.gesso },
+  brand: { fontFamily: fonts.caps, fontSize: 15, color: colors.goldBright, letterSpacing: 2, ...glow },
+  headerRule: { height: 3, borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.gold, backgroundColor: colors.chrome, opacity: 0.8 },
+  scroll: { flex: 1, backgroundColor: colors.night },
   content: { paddingHorizontal: 22, paddingTop: 24, paddingBottom: 56 },
   inner: { width: '100%', maxWidth: 600, alignSelf: 'center' },
-  tabBar: { backgroundColor: colors.lapis, borderTopWidth: 1, borderTopColor: colors.gold },
+  tabBar: { backgroundColor: colors.chrome, borderTopWidth: 1, borderTopColor: colors.gold },
   tabs: { flexDirection: 'row', maxWidth: 600, width: '100%', alignSelf: 'center' },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 60, paddingBottom: 6 },
   tabMark: { width: 22, height: 2, marginBottom: 6, backgroundColor: 'transparent' },

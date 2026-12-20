@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { chapter } from './readings';
-import { Corners } from './ornaments';
-import { colors, fonts, type } from './theme';
+import { CandleGlow, Corners } from './ornaments';
+import { colors, fonts, glow, type } from './theme';
 
 /* ------------------------------ Text ------------------------------- */
 
 /** Small capitals label (Cinzel), used to name each station of a page. */
-export function Label({ children, color = colors.cinnabar, center }: { children: React.ReactNode; color?: string; center?: boolean }) {
+export function Label({ children, color = colors.ember, center }: { children: React.ReactNode; color?: string; center?: boolean }) {
   return <Text style={[s.label, { color }, center && { textAlign: 'center' }]}>{children}</Text>;
 }
 
@@ -16,7 +16,7 @@ export function Title({ children, center }: { children: React.ReactNode; center?
 }
 
 export function Body({ children, soft, italic, center }: { children: React.ReactNode; soft?: boolean; italic?: boolean; center?: boolean }) {
-  return <Text style={[s.body, soft && { color: colors.inkSoft }, italic && { fontFamily: fonts.italic }, center && { textAlign: 'center' }]}>{children}</Text>;
+  return <Text style={[s.body, soft && { color: colors.creamSoft }, italic && { fontFamily: fonts.italic }, center && { textAlign: 'center' }]}>{children}</Text>;
 }
 
 /** A short italic note, kept at the end of a station. */
@@ -37,10 +37,11 @@ export function Station({ label, title, children, center }: { label: string; tit
   );
 }
 
-/** The single framed panel of a screen: vellum, double gold border, corners. */
+/** The single framed panel of a screen: warm dark panel, candle glow, double gold border, corners. */
 export function Panel({ children }: { children: React.ReactNode }) {
   return (
     <View style={s.panelOuter}>
+      <CandleGlow />
       <View style={s.panelInner}>
         <Corners />
         {children}
@@ -136,17 +137,17 @@ function PreviewedVerses({ verses, preview, more }: { verses: [number, string][]
 
 export const s = StyleSheet.create({
   label: { fontFamily: fonts.caps, fontSize: type.caps, letterSpacing: 2.2, textTransform: 'uppercase', marginBottom: 8 },
-  title: { fontFamily: fonts.display, fontSize: type.title, lineHeight: 32, color: colors.ink, marginBottom: 6 },
-  body: { fontFamily: fonts.body, fontSize: type.body, lineHeight: 26, color: colors.ink, marginTop: 4 },
-  note: { fontFamily: fonts.italic, fontSize: type.note, lineHeight: 22, color: colors.inkSoft, marginTop: 12 },
-  panelOuter: { borderWidth: 1, borderColor: colors.gold, padding: 3, backgroundColor: colors.vellum },
+  title: { fontFamily: fonts.display, fontSize: type.title, lineHeight: 32, color: colors.goldBright, marginBottom: 6, ...glow },
+  body: { fontFamily: fonts.body, fontSize: type.body, lineHeight: 26, color: colors.cream, marginTop: 4 },
+  note: { fontFamily: fonts.italic, fontSize: type.note, lineHeight: 22, color: colors.creamSoft, marginTop: 12 },
+  panelOuter: { borderWidth: 1, borderColor: colors.gold, padding: 3, backgroundColor: colors.panel, overflow: 'hidden' },
   panelInner: { borderWidth: 0.75, borderColor: colors.gold, paddingVertical: 28, paddingHorizontal: 22 },
   linkWrap: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
-  link: { fontFamily: fonts.italic, fontSize: 17, color: colors.cinnabar },
+  link: { fontFamily: fonts.italic, fontSize: 17, color: colors.ember },
   back: { flexDirection: 'row', alignItems: 'center', minHeight: 44, alignSelf: 'flex-start', paddingRight: 12 },
-  backChev: { fontFamily: fonts.body, fontSize: 30, lineHeight: 34, color: colors.cinnabar, marginRight: 6, marginTop: -3 },
-  backText: { fontFamily: fonts.caps, fontSize: 13, letterSpacing: 2, color: colors.cinnabar, textTransform: 'uppercase' },
-  passageHead: { fontFamily: fonts.display, fontSize: 21, color: colors.ink, marginBottom: 4 },
-  scripture: { fontFamily: fonts.body, fontSize: type.scripture, lineHeight: 29, color: colors.ink },
-  verseNo: { fontFamily: fonts.caps, fontSize: 11, color: colors.goldDeep },
+  backChev: { fontFamily: fonts.body, fontSize: 30, lineHeight: 34, color: colors.ember, marginRight: 6, marginTop: -3 },
+  backText: { fontFamily: fonts.caps, fontSize: 13, letterSpacing: 2, color: colors.ember, textTransform: 'uppercase' },
+  passageHead: { fontFamily: fonts.display, fontSize: 21, color: colors.goldText, marginBottom: 4 },
+  scripture: { fontFamily: fonts.body, fontSize: type.scripture, lineHeight: 29, color: colors.cream },
+  verseNo: { fontFamily: fonts.caps, fontSize: 11, color: colors.goldText },
 });
