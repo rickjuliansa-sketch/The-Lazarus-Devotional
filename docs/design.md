@@ -78,7 +78,7 @@ Chinese characters fall back to the system CJK font. The app shows the dark chro
 - **Corners**: small gold corner brackets on the framed panel.
 - **CandleGlow**: a soft radial gradient (warm gold at the centre, fading through wine to nothing), behind the Prayer of the Hour panel and the Today date heading. Uses react-native-svg `RadialGradient`, so it works on phones and the web.
 - **SeasonMotif**: a small original gold line drawing (64×64 viewBox, shown at 60px on Today above the date and at 44px, 70% opacity, at the top of Pray). `motifFor(day)` picks it from `day.season`, then the feast, then the Old Calendar month. Each drawing has an accessibility label.
-- **Tab icons**: cross (Today), candle (Pray), book (Library), calendar.
+- **Tab icons**: cross (Today), candle (Pray), two candles (Together), book (Library), calendar.
 
 ### Season motifs (Russian Orthodox custom)
 
@@ -111,16 +111,22 @@ Chinese characters fall back to the system CJK font. The app shows the dark chro
 
 ## Navigation map
 
-Bottom tab bar on `chrome` with a gold hairline above, with four labelled tabs (active: `goldBright` with a small gold bar; inactive: `onChrome`):
+Bottom tab bar on `chrome` with a gold hairline above, with five labelled tabs (active: `goldBright` with a small gold bar; inactive: `onChrome`):
 
 ```
-Today ── one flowing path for the chosen day (‹ › to move day, "Return to today")
-Pray ─── the hour now · the eight hours of the day (tap to open) · opening prayers · Reminders (placeholder)
-Library ─ eight sections, "Word – English title" ── section page (‹ Library back)
+Today ──── one flowing path for the chosen day (‹ › to move day, "Return to today");
+           tap the date → Calendar; during a fast, a Journey station follows the Prayer of the Hour
+Pray ───── The hours · The Jesus Prayer (rope + quiet timer) · Before sleep (Small Compline) · The names · Daily reminders
+           (Jesus Prayer and Before sleep fill the screen: no header or tabs; Before sleep uses the darker `chrome` ground)
+Together ─ Prayer bulletin · Reading together (Bible reading plans) · Journal   (all kept on the device, src/store.ts)
+Library ── eight sections, "Word – English title" ── section page (‹ Library back)
+           Journeys through the seasons: Nativity Fast, Great Lent, Holy Week ── day list ── day
 Calendar ─ month grid (civil + Old Calendar) ── tap a day → Today for that day
 ```
 
-On the web, `?tab=today|pray|library|calendar` opens a tab directly (`?tab=sections` still opens Library).
+On the web: `?tab=today|pray|together|library|calendar` (`?tab=sections` still opens Library), `&page=hours|rope|sleep|names` (Pray), `&page=bulletin|reading|journal` (Together), `&section=<key>` or `&journey=nativity-fast|great-lent|holy-week` (Library).
+
+"Listen" (expo-speech, rate 0.9) reads aloud the Epistle and Gospel, the psalm of the hour, journey days, Before sleep and saint lives. One reader at a time; it stops when the page changes.
 
 ## Today flow (top to bottom, like an order of service)
 

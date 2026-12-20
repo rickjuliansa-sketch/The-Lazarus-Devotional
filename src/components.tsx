@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { chapter } from './readings';
+import { TRISAGION } from './hours';
+import { ReadAloud } from './speech';
 import { CandleGlow, Corners } from './ornaments';
 import { colors, fonts, glow, type } from './theme';
 
@@ -108,12 +110,13 @@ function Verses({ verses }: { verses: [number, string][] }) {
 }
 
 /** A Bible chapter from Brenton. With `preview`, only the first verses show until opened. */
-export function Passage({ book, ch, preview, heading, more = 'Read the whole chapter' }: { book: string; ch: number; preview?: number; heading?: string; more?: string }) {
+export function Passage({ book, ch, preview, heading, more = 'Read the whole chapter', listen }: { book: string; ch: number; preview?: number; heading?: string; more?: string; listen?: boolean }) {
   const verses = chapter(book, ch);
   const cut = preview !== undefined && verses.length > preview;
   return (
     <View style={{ marginTop: 12 }}>
       {heading ? <Text style={s.passageHead}>{heading}</Text> : null}
+      {listen ? <ReadAloud text={() => `${heading ?? `${book} ${ch}`}. ${verses.map((v) => v[1]).join(' ')}`} /> : null}
       {cut ? (
         <PreviewedVerses verses={verses} preview={preview} more={more} />
       ) : (
@@ -130,6 +133,117 @@ function PreviewedVerses({ verses, preview, more }: { verses: [number, string][]
       <Verses verses={open ? verses : verses.slice(0, preview)} />
       <TextLink text={open ? 'Show less' : `${more}  ›`} onPress={() => setOpen(!open)} />
     </View>
+  );
+}
+
+/* ----------------------------- Prayers ----------------------------- */
+
+/** The prayers of the Trisagion, with "(three times)" set as a red rubric. */
+export function TrisagionPrayers({ omitLast, size = type.body, color = colors.cream }: { omitLast?: boolean; size?: number; color?: string }) {
+  const list = omitLast ? TRISAGION.slice(0, -1) : TRISAGION;
+  return (
+    <View style={{ marginTop: 6 }}>
+      {list.map((p, i) => {
+        const m = p.match(/^(.*?)\s*(\(three times\))$/);
+        return (
+          <Text key={i} style={[s.prayer, { fontSize: size, lineHeight: Math.round(size * 1.55), color }]}>
+            {m ? m[1] : p}
+            {m ? <Text style={s.rubric}>{'  '}{m[2]}</Text> : null}
+          </Text>
+        );
+      })}
+    </View>
+  );
+}
+
+/** Plain text of the Trisagion prayers, for reading aloud. */
+export function trisagionText(omitLast?: boolean): string {
+  return (omitLast ? TRISAGION.slice(0, -1) : TRISAGION).join('\n');
+}
+
+/* ------------------------------ Forms ------------------------------ */
+
+/** A calm button: gold hairline frame, small capitals. `quiet` drops the frame. */
+export function Button({ text, onPress, quiet, disabled, label }: { text: string; onPress: () => void; quiet?: boolean; disabled?: boolean; label?: string }) {
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityLabel={label ?? text}
+      accessibilityState={{ disabled }}
+      style={({ pressed }) => [s.button, quiet && s.buttonQuiet, pressed && { backgroundColor: colors.panel }, disabled && { opacity: 0.4 }]}
+    >
+      <Text style={[s.buttonText, quiet && { color: colors.ember }]}>{text}</Text>
+    </Pressable>
+  );
+}
+
+/** A text field on a hairline. */
+export function Field({ value, onChange, placeholder, multiline, label, autoFocus }: { value: string; onChange: (t: string) => void; placeholder?: string; multiline?: boolean; label: string; autoFocus?: boolean }) {
+  return (
+    <TextInput
+      value={value}
+      onChangeText={onChange}
+      placeholder={placeholder}
+      placeholderTextColor={colors.creamSoft}
+      multiline={multiline}
+      autoFocus={autoFocus}
+      accessibilityLabel={label}
+      style={[s.field, multiline && { minHeight: 110, textAlignVertical: 'top' }]}
+    />
+  );
+}
+
+/** A small round choice chip (selected: wine with gold text). */
+export function Chip({ text, on, onPress }: { text: string; on: boolean; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: on }} style={[s.chip, on && s.chipOn]}>
+      <Text style={[s.chipText, on && { color: colors.goldBright }]}>{text}</Text>
+    </Pressable>
+  );
+}
+
+export function ChipRow({ children }: { children: React.ReactNode }) {
+  return <View style={s.chipRow}>{children}</View>;
+}
+
+/** Centered heading for a page: small label, glowing title, optional italic line. */
+export function PageHead({ label, title, sub }: { label?: string; title: string; sub?: string }) {
+  return (
+    <View style={{ alignItems: 'center' }}>
+      {label ? <Label center>{label}</Label> : null}
+      <Text style={s.pageTitle} accessibilityRole="header">{title}</Text>
+      {sub ? <Body center soft italic>{sub}</Body> : null}
+    </View>
+  );
+}
+
+/** A thin gold progress line. */
+export function Progress({ value }: { value: number }) {
+  const pct = Math.max(0, Math.min(1, value));
+  return (
+    <View style={s.progress} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: Math.round(pct * 100) }}>
+      <View style={[s.progressFill, { width: `${pct * 100}%` }]} />
+    </View>
+  );
+}
+
+/** A tappable list row: title, optional line beneath, chevron. */
+export function ListRow({ title, sub, onPress, right = '›', first }: { title: string; sub?: string; onPress: () => void; right?: string; first?: boolean }) {
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={sub ? `${title}. ${sub}` : title}
+      style={({ pressed }) => [s.listRow, first && { borderTopWidth: 1 }, pressed && { backgroundColor: colors.panel }]}
+    >
+      <View style={{ flex: 1 }}>
+        <Text style={s.listTitle}>{title}</Text>
+        {sub ? <Text style={s.listSub}>{sub}</Text> : null}
+      </View>
+      <Text style={s.listChev}>{right}</Text>
+    </Pressable>
   );
 }
 
@@ -150,4 +264,21 @@ export const s = StyleSheet.create({
   passageHead: { fontFamily: fonts.display, fontSize: 21, color: colors.goldText, marginBottom: 4 },
   scripture: { fontFamily: fonts.body, fontSize: type.scripture, lineHeight: 29, color: colors.cream },
   verseNo: { fontFamily: fonts.caps, fontSize: 11, color: colors.goldText },
+  prayer: { fontFamily: fonts.body, fontSize: type.body, lineHeight: 26, color: colors.cream, marginBottom: 12 },
+  rubric: { fontFamily: fonts.italic, color: colors.ember, fontSize: 15 },
+  button: { minHeight: 48, paddingHorizontal: 18, borderWidth: 1, borderColor: colors.gold, alignItems: 'center', justifyContent: 'center', alignSelf: 'flex-start' },
+  buttonQuiet: { borderColor: 'transparent', paddingHorizontal: 8 },
+  buttonText: { fontFamily: fonts.caps, fontSize: 13, letterSpacing: 1.8, color: colors.goldBright, textTransform: 'uppercase' },
+  field: { fontFamily: fonts.body, fontSize: 18, lineHeight: 26, color: colors.cream, borderBottomWidth: 1, borderBottomColor: colors.gold, paddingVertical: 10, paddingHorizontal: 2, minHeight: 48, marginBottom: 12 },
+  chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginVertical: 8 },
+  chip: { minHeight: 44, minWidth: 56, paddingHorizontal: 14, justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: colors.gold, borderRadius: 22 },
+  chipOn: { backgroundColor: colors.wine, borderColor: colors.goldText },
+  chipText: { fontFamily: fonts.body, fontSize: 16, color: colors.cream },
+  pageTitle: { fontFamily: fonts.display, fontSize: 32, lineHeight: 40, color: colors.goldBright, textAlign: 'center', marginBottom: 6, ...glow },
+  progress: { height: 4, backgroundColor: colors.rule, marginVertical: 10 },
+  progressFill: { height: 4, backgroundColor: colors.gold },
+  listRow: { flexDirection: 'row', alignItems: 'center', minHeight: 64, paddingVertical: 12, borderBottomWidth: 1, borderColor: colors.rule },
+  listTitle: { fontFamily: fonts.display, fontSize: 22, lineHeight: 27, color: colors.cream },
+  listSub: { fontFamily: fonts.italic, fontSize: 15, lineHeight: 20, color: colors.creamSoft, marginTop: 2 },
+  listChev: { fontFamily: fonts.body, fontSize: 26, color: colors.gold, paddingLeft: 10 },
 });

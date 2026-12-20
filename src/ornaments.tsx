@@ -75,7 +75,7 @@ export function Corners({ color = colors.gold, inset = 6 }: { color?: string; in
 
 /* ----------------------------- Tab icons ---------------------------- */
 
-export type TabIconName = 'today' | 'pray' | 'library' | 'calendar';
+export type TabIconName = 'today' | 'pray' | 'together' | 'library' | 'calendar';
 
 export function TabIcon({ name, color }: { name: TabIconName; color: string }) {
   const sw = 1.6;
@@ -88,6 +88,16 @@ export function TabIcon({ name, color }: { name: TabIconName; color: string }) {
           <Path d="M12 2.5 C14.2 5.2 14.2 7.4 12 8.8 C9.8 7.4 9.8 5.2 12 2.5 Z" stroke={color} strokeWidth={sw} fill="none" strokeLinejoin="round" />
           <Rect x={9.5} y={10.5} width={5} height={10} stroke={color} strokeWidth={sw} fill="none" />
           <Line x1={6} y1={21.5} x2={18} y2={21.5} stroke={color} strokeWidth={sw} strokeLinecap="round" />
+        </Svg>
+      );
+    case 'together': // two lit candles side by side
+      return (
+        <Svg width={28} height={24} viewBox="0 0 28 24">
+          <Path d="M8.5 2.5 C10.4 4.8 10.4 6.7 8.5 7.9 C6.6 6.7 6.6 4.8 8.5 2.5 Z" stroke={color} strokeWidth={sw} fill="none" strokeLinejoin="round" />
+          <Rect x={6.3} y={10} width={4.4} height={10.5} stroke={color} strokeWidth={sw} fill="none" />
+          <Path d="M19.5 2.5 C21.4 4.8 21.4 6.7 19.5 7.9 C17.6 6.7 17.6 4.8 19.5 2.5 Z" stroke={color} strokeWidth={sw} fill="none" strokeLinejoin="round" />
+          <Rect x={17.3} y={10} width={4.4} height={10.5} stroke={color} strokeWidth={sw} fill="none" />
+          <Line x1={3} y1={21.5} x2={25} y2={21.5} stroke={color} strokeWidth={sw} strokeLinecap="round" />
         </Svg>
       );
     case 'library': // an open book

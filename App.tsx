@@ -12,33 +12,56 @@ import { EBGaramond_500Medium } from '@expo-google-fonts/eb-garamond/500Medium';
 import { EBGaramond_400Regular_Italic } from '@expo-google-fonts/eb-garamond/400Regular_Italic';
 import { todayYMD, YMD } from './src/calendar';
 import { Section, SECTIONS } from './src/content';
-import { CalendarScreen, LibraryScreen, PrayScreen, SectionScreen, TodayScreen } from './src/screens';
+import {
+  CalendarScreen, LibraryScreen, PRAY_PAGES, PrayPage, PrayScreen, SectionScreen, TodayScreen,
+  TOGETHER_PAGES, TogetherPage, TogetherScreen,
+} from './src/screens';
+import { journeyById } from './src/journeys';
+import { JourneyView } from './src/journey-view';
+import { stopReading } from './src/speech';
 import { TabIcon } from './src/ornaments';
 import { colors, fonts, glow } from './src/theme';
 
-type Tab = 'today' | 'pray' | 'library' | 'calendar';
+type Tab = 'today' | 'pray' | 'together' | 'library' | 'calendar';
 
 const TABS: { key: Tab; label: string }[] = [
   { key: 'today', label: 'Today' },
   { key: 'pray', label: 'Pray' },
+  { key: 'together', label: 'Together' },
   { key: 'library', label: 'Library' },
   { key: 'calendar', label: 'Calendar' },
 ];
 
-// On the web preview, ?tab=pray|library|calendar opens that tab directly
-// (?tab=sections still opens the Library).
-function initialTab(): Tab {
-  if (Platform.OS !== 'web' || typeof window === 'undefined') return 'today';
-  const t = new URLSearchParams(window.location.search).get('tab');
-  if (t === 'sections') return 'library';
-  return t === 'pray' || t === 'library' || t === 'calendar' ? t : 'today';
+// Web links open a place directly:
+//   ?tab=today|pray|together|library|calendar   (?tab=sections still opens the Library)
+//   ?tab=pray&page=hours|rope|sleep|names
+//   ?tab=together&page=bulletin|reading|journal
+//   ?tab=library&section=<key>   ?tab=library&journey=nativity-fast|great-lent|holy-week
+function param(name: string): string | null {
+  if (Platform.OS !== 'web' || typeof window === 'undefined') return null;
+  return new URLSearchParams(window.location.search).get(name);
 }
 
-// On the web preview, ?tab=library&section=<key> opens a section directly.
+function initialTab(): Tab {
+  const t = param('tab');
+  if (t === 'sections') return 'library';
+  return TABS.some((x) => x.key === t) ? (t as Tab) : 'today';
+}
+
 function initialSection(): Section | null {
-  if (Platform.OS !== 'web' || typeof window === 'undefined') return null;
-  const k = new URLSearchParams(window.location.search).get('section');
+  const k = param('section');
   return SECTIONS.find((x) => x.key === k) ?? null;
+}
+
+function initialPage<T extends string>(tab: Tab, pages: T[]): T | null {
+  const p = param('page');
+  return initialTab() === tab && pages.includes(p as T) ? (p as T) : null;
+}
+
+type JourneyRef = { id: string; day?: number };
+function initialJourney(): JourneyRef | null {
+  const id = param('journey');
+  return id && journeyById(id) ? { id } : null;
 }
 
 export default function App() {
@@ -53,14 +76,18 @@ export default function App() {
   const [tab, setTab] = useState<Tab>(initialTab);
   const [date, setDate] = useState<YMD>(todayYMD());
   const [section, setSection] = useState<Section | null>(initialSection);
+  const [journey, setJourney] = useState<JourneyRef | null>(initialJourney);
+  const [prayPage, setPrayPage] = useState<PrayPage | null>(() => initialPage('pray', PRAY_PAGES));
+  const [togetherPage, setTogetherPage] = useState<TogetherPage | null>(() => initialPage('together', TOGETHER_PAGES));
   const scroll = useRef<ScrollViewInstance>(null);
   const fade = useRef(new Animated.Value(1)).current;
 
-  // A gentle fade whenever the page changes.
+  // A gentle fade whenever the page changes; any reading aloud stops.
   useEffect(() => {
+    stopReading();
     fade.setValue(0);
     Animated.timing(fade, { toValue: 1, duration: 180, useNativeDriver: Platform.OS !== 'web' }).start();
-  }, [tab, section, fade]);
+  }, [tab, section, journey, prayPage, togetherPage, fade]);
 
   // Keep the next 30 days of daily reminders scheduled.
   useEffect(() => {
@@ -69,10 +96,23 @@ export default function App() {
 
   const top = () => scroll.current?.scrollTo({ y: 0, animated: false });
   const go = (t: Tab) => {
-    if (t === tab && t === 'library') setSection(null);
+    if (t === tab) {
+      // Tapping the current tab returns to its first page.
+      if (t === 'library') { setSection(null); setJourney(null); }
+      if (t === 'pray') setPrayPage(null);
+      if (t === 'together') setTogetherPage(null);
+    }
     setTab(t);
     top();
   };
+  const openPray = (p: PrayPage | null) => { setPrayPage(p); top(); };
+  const openTogether = (p: TogetherPage | null) => { setTogetherPage(p); top(); };
+  const openJourney = (id: string, day?: number) => { setSection(null); setJourney({ id, day }); setTab('library'); top(); };
+  const libJourney = journey ? journeyById(journey.id) : undefined;
+
+  // The Jesus Prayer and Before sleep fill the screen, without header or tabs.
+  const focus = tab === 'pray' && (prayPage === 'rope' || prayPage === 'sleep');
+  const dim = focus && prayPage === 'sleep';
 
   // Calm dark ground until the fonts are ready.
   if (!loaded) return <View style={{ flex: 1, backgroundColor: colors.chrome }} />;
@@ -81,24 +121,44 @@ export default function App() {
     <SafeAreaProvider>
       <SafeAreaView style={st.root} edges={['top', 'left', 'right']}>
         <StatusBar style="light" />
-        <View style={st.header}>
-          <Text style={st.brand} accessibilityRole="header">同行 · Walking Together</Text>
-        </View>
-        <View style={st.headerRule} />
-        <ScrollView ref={scroll} style={st.scroll} contentContainerStyle={st.content}>
+        {focus ? null : (
+          <>
+            <View style={st.header}>
+              <Text style={st.brand} accessibilityRole="header">同行 · Walking Together</Text>
+            </View>
+            <View style={st.headerRule} />
+          </>
+        )}
+        <ScrollView ref={scroll} style={[st.scroll, dim && { backgroundColor: colors.chrome }]} contentContainerStyle={st.content}>
           <Animated.View style={[st.inner, { opacity: fade }]}>
-            {tab === 'today' && <TodayScreen date={date} setDate={setDate} />}
-            {tab === 'pray' && <PrayScreen />}
+            {tab === 'today' && (
+              <TodayScreen
+                date={date}
+                setDate={setDate}
+                openCalendar={() => go('calendar')}
+                openJourney={(j, day) => openJourney(j.id, day)}
+              />
+            )}
+            {tab === 'pray' && <PrayScreen page={prayPage} open={openPray} />}
+            {tab === 'together' && <TogetherScreen page={togetherPage} open={openTogether} top={top} />}
             {tab === 'library' &&
-              (section ? (
+              (libJourney ? (
+                <JourneyView
+                  key={`${libJourney.id}-${journey?.day ?? ''}`}
+                  journey={libJourney}
+                  initialDay={journey?.day}
+                  top={top}
+                  exit={() => { setJourney(null); top(); }}
+                />
+              ) : section ? (
                 <SectionScreen section={section} back={() => { setSection(null); top(); }} top={top} />
               ) : (
-                <LibraryScreen open={(x) => { setSection(x); top(); }} />
+                <LibraryScreen open={(x) => { setSection(x); top(); }} openJourney={(j) => openJourney(j.id)} />
               ))}
             {tab === 'calendar' && <CalendarScreen pick={(d) => { setDate(d); go('today'); }} />}
           </Animated.View>
         </ScrollView>
-        <SafeAreaView edges={['bottom']} style={st.tabBar}>
+        {focus ? null : <SafeAreaView edges={['bottom']} style={st.tabBar}>
           <View style={st.tabs} accessibilityRole="tablist">
             {TABS.map(({ key, label }) => {
               const on = tab === key;
@@ -119,7 +179,7 @@ export default function App() {
               );
             })}
           </View>
-        </SafeAreaView>
+        </SafeAreaView>}
       </SafeAreaView>
     </SafeAreaProvider>
   );
@@ -137,5 +197,5 @@ const st = StyleSheet.create({
   tabs: { flexDirection: 'row', maxWidth: 600, width: '100%', alignSelf: 'center' },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 60, paddingBottom: 6 },
   tabMark: { width: 22, height: 2, marginBottom: 6, backgroundColor: 'transparent' },
-  tabLabel: { fontFamily: fonts.caps, fontSize: 11, letterSpacing: 1.2, marginTop: 4 },
+  tabLabel: { fontFamily: fonts.caps, fontSize: 10.5, letterSpacing: 0.6, marginTop: 4 },
 });

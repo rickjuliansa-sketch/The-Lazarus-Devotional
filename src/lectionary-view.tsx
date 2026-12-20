@@ -4,6 +4,7 @@ import type { DayInfo } from './calendar';
 import { DailyReading, pericopeText, readingsForJDN } from './lectionary';
 import { Label, Note, s, TextLink } from './components';
 import { colors } from './theme';
+import { ReadAloud } from './speech';
 
 function heading(r: DailyReading): string {
   if (r.kind === 'Old Testament') return `${r.service} · Old Testament`;
@@ -53,6 +54,7 @@ export function DailyEpistleGospel({ day }: { day: DayInfo }) {
           <Label color={r.kind === 'Gospel' ? colors.ember : colors.goldText}>{heading(r)}</Label>
           <Text style={s.passageHead}>{r.display}</Text>
           {r.label ? <Note>{r.label === 'Departed' ? 'For the departed' : `For ${r.label}`}</Note> : null}
+          <ReadAloud text={() => `${r.kind === 'Old Testament' ? 'The reading' : `The ${r.kind}`}: ${r.display}. ${pericopeText(r.pericope).map((v) => v[2]).join(' ')}`} />
           <ReadingText pericope={r.pericope} />
         </View>
       ))}

@@ -2,6 +2,7 @@ import React from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Body, Label, Note, Reveal } from './components';
 import { Rule } from './ornaments';
+import { ReadAloud } from './speech';
 import {
   Entry, Guide, LENGTH_LABEL, Quote, quoteSource, ReadMore, readMoreText, Saint, SAINTS, sectionContent, TimelineItem,
 } from './library';
@@ -87,7 +88,7 @@ export function SectionItems({ sectionKey, open }: { sectionKey: string; open: (
 
 /* ------------------------------ Pieces ----------------------------- */
 
-function Paragraphs({ text }: { text: string }) {
+export function Paragraphs({ text }: { text: string }) {
   return (
     <>
       {text.split(/\n\s*\n/).map((p, i) => (
@@ -97,7 +98,7 @@ function Paragraphs({ text }: { text: string }) {
   );
 }
 
-function QuoteBlock({ q }: { q: Quote }) {
+export function QuoteBlock({ q }: { q: Quote }) {
   return (
     <View style={st.quote}>
       <Text style={st.quoteText}>“{q.text.replace(/^[“"]|[”"]$/g, '')}”</Text>
@@ -216,10 +217,16 @@ export function SaintView({ saint }: { saint: Saint }) {
   );
 }
 
+/** The life as plain text, for reading aloud. */
+export function saintText(saint: Saint): string {
+  return [saint.name, saint.short_answer, saint.where_it_comes_from, saint.why_it_matters].join('\n');
+}
+
 /** The life of a saint (used on its own page and opened in place on Today). */
 export function SaintBody({ saint }: { saint: Saint }) {
   return (
     <View>
+      <ReadAloud text={() => saintText(saint)} label="Listen to the life" />
       <Text style={st.lead}>{saint.short_answer}</Text>
       {saint.quote ? <QuoteBlock q={saint.quote} /> : null}
       <Heading>The story</Heading>
