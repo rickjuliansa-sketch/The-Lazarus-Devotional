@@ -1,71 +1,152 @@
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, serif } from './theme';
 import { chapter } from './readings';
+import { Corners } from './ornaments';
+import { colors, fonts, type } from './theme';
 
-export function Card({ label, title, children, accent }: { label?: string; title?: string; children?: React.ReactNode; accent?: boolean }) {
+/* ------------------------------ Text ------------------------------- */
+
+/** Small capitals label (Cinzel), used to name each station of a page. */
+export function Label({ children, color = colors.cinnabar, center }: { children: React.ReactNode; color?: string; center?: boolean }) {
+  return <Text style={[s.label, { color }, center && { textAlign: 'center' }]}>{children}</Text>;
+}
+
+export function Title({ children, center }: { children: React.ReactNode; center?: boolean }) {
+  return <Text style={[s.title, center && { textAlign: 'center' }]} accessibilityRole="header">{children}</Text>;
+}
+
+export function Body({ children, soft, italic, center }: { children: React.ReactNode; soft?: boolean; italic?: boolean; center?: boolean }) {
+  return <Text style={[s.body, soft && { color: colors.inkSoft }, italic && { fontFamily: fonts.italic }, center && { textAlign: 'center' }]}>{children}</Text>;
+}
+
+/** A short italic note, kept at the end of a station. */
+export function Note({ children, center }: { children: React.ReactNode; center?: boolean }) {
+  return <Text style={[s.note, center && { textAlign: 'center' }]}>{children}</Text>;
+}
+
+/* ----------------------------- Layout ------------------------------ */
+
+/** An unboxed block of the page: label, optional title, then content. */
+export function Station({ label, title, children, center }: { label: string; title?: string; children?: React.ReactNode; center?: boolean }) {
   return (
-    <View style={[s.card, accent && s.cardAccent]}>
-      {label ? <Text style={s.label}>{label}</Text> : null}
-      {title ? <Text style={s.title}>{title}</Text> : null}
+    <View>
+      <Label center={center}>{label}</Label>
+      {title ? <Title center={center}>{title}</Title> : null}
       {children}
     </View>
   );
 }
 
-export function Body({ children, muted, italic }: { children: React.ReactNode; muted?: boolean; italic?: boolean }) {
-  return <Text style={[s.body, muted && { color: colors.muted }, italic && { fontStyle: 'italic' }]}>{children}</Text>;
-}
-
-export function Note({ children }: { children: React.ReactNode }) {
-  return <Text style={s.note}>{children}</Text>;
-}
-
-export function LinkButton({ text, onPress }: { text: string; onPress: () => void }) {
+/** The single framed panel of a screen: vellum, double gold border, corners. */
+export function Panel({ children }: { children: React.ReactNode }) {
   return (
-    <Pressable onPress={onPress} hitSlop={8} accessibilityRole="button">
+    <View style={s.panelOuter}>
+      <View style={s.panelInner}>
+        <Corners />
+        {children}
+      </View>
+    </View>
+  );
+}
+
+/* --------------------------- Affordances --------------------------- */
+
+/** A gentle text link with a 44pt tap area. */
+export function TextLink({ text, onPress, center, label }: { text: string; onPress: () => void; center?: boolean; label?: string }) {
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      style={({ pressed }) => [s.linkWrap, center && { alignSelf: 'center' }, pressed && { opacity: 0.55 }]}
+    >
       <Text style={s.link}>{text}</Text>
     </Pressable>
   );
 }
 
-/** Shows a Bible chapter from Brenton, collapsed to `preview` verses until opened. */
-export function Passage({ book, ch, preview = 4, heading }: { book: string; ch: number; preview?: number; heading?: string }) {
-  const [open, setOpen] = useState(false);
-  const verses = chapter(book, ch);
-  const shown = open ? verses : verses.slice(0, preview);
+/** "Read …" affordance that reveals hidden content beneath it. */
+export function Reveal({ closed, open, children, initiallyOpen = false }: { closed: string; open?: string; children: React.ReactNode; initiallyOpen?: boolean }) {
+  const [isOpen, setOpen] = useState(initiallyOpen);
   return (
-    <View style={{ marginTop: 10 }}>
-      {heading ? <Text style={s.passageHead}>{heading}</Text> : null}
-      <Text style={s.scripture}>
-        {shown.map(([v, t]) => (
-          <Text key={v}>
-            <Text style={s.verseNo}>{v} </Text>
-            {t}{' '}
-          </Text>
-        ))}
-      </Text>
-      {verses.length > preview ? <LinkButton text={open ? 'Show less' : `Read all ${verses.length} verses`} onPress={() => setOpen(!open)} /> : null}
+    <View>
+      {isOpen ? children : null}
+      <TextLink text={isOpen ? open ?? 'Close' : `${closed}  ›`} onPress={() => setOpen(!isOpen)} />
     </View>
   );
 }
 
+export function BackButton({ text, onPress }: { text: string; onPress: () => void }) {
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`Back to ${text}`}
+      hitSlop={6}
+      style={({ pressed }) => [s.back, pressed && { opacity: 0.55 }]}
+    >
+      <Text style={s.backChev}>‹</Text>
+      <Text style={s.backText}>{text}</Text>
+    </Pressable>
+  );
+}
+
+/* ---------------------------- Scripture ---------------------------- */
+
+function Verses({ verses }: { verses: [number, string][] }) {
+  return (
+    <Text style={s.scripture}>
+      {verses.map(([v, t]) => (
+        <Text key={v}>
+          <Text style={s.verseNo}>{v} </Text>
+          {t}{' '}
+        </Text>
+      ))}
+    </Text>
+  );
+}
+
+/** A Bible chapter from Brenton. With `preview`, only the first verses show until opened. */
+export function Passage({ book, ch, preview, heading, more = 'Read the whole chapter' }: { book: string; ch: number; preview?: number; heading?: string; more?: string }) {
+  const verses = chapter(book, ch);
+  const cut = preview !== undefined && verses.length > preview;
+  return (
+    <View style={{ marginTop: 12 }}>
+      {heading ? <Text style={s.passageHead}>{heading}</Text> : null}
+      {cut ? (
+        <PreviewedVerses verses={verses} preview={preview} more={more} />
+      ) : (
+        <Verses verses={verses} />
+      )}
+    </View>
+  );
+}
+
+function PreviewedVerses({ verses, preview, more }: { verses: [number, string][]; preview: number; more: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <View>
+      <Verses verses={open ? verses : verses.slice(0, preview)} />
+      <TextLink text={open ? 'Show less' : `${more}  ›`} onPress={() => setOpen(!open)} />
+    </View>
+  );
+}
+
+/* ------------------------------ Styles ----------------------------- */
+
 export const s = StyleSheet.create({
-  card: {
-    backgroundColor: colors.card,
-    borderRadius: 14,
-    padding: 18,
-    marginBottom: 14,
-    borderWidth: 1,
-    borderColor: colors.line,
-  },
-  cardAccent: { borderColor: colors.gold, borderWidth: 1.5, backgroundColor: '#FFFAEE' },
-  label: { fontSize: 12, letterSpacing: 1.4, textTransform: 'uppercase', color: colors.gold, fontWeight: '700', marginBottom: 6 },
-  title: { fontFamily: serif, fontSize: 22, color: colors.ink, marginBottom: 6 },
-  body: { fontSize: 16, lineHeight: 24, color: colors.ink, marginTop: 4 },
-  note: { fontSize: 13, lineHeight: 19, color: colors.muted, marginTop: 10, fontStyle: 'italic' },
-  link: { color: colors.wine, fontSize: 15, fontWeight: '600', marginTop: 8 },
-  passageHead: { fontFamily: serif, fontSize: 17, color: colors.wine, marginBottom: 4 },
-  scripture: { fontFamily: serif, fontSize: 17, lineHeight: 27, color: colors.ink },
-  verseNo: { fontSize: 11, color: colors.gold, fontWeight: '700' },
+  label: { fontFamily: fonts.caps, fontSize: type.caps, letterSpacing: 2.2, textTransform: 'uppercase', marginBottom: 8 },
+  title: { fontFamily: fonts.display, fontSize: type.title, lineHeight: 32, color: colors.ink, marginBottom: 6 },
+  body: { fontFamily: fonts.body, fontSize: type.body, lineHeight: 26, color: colors.ink, marginTop: 4 },
+  note: { fontFamily: fonts.italic, fontSize: type.note, lineHeight: 22, color: colors.inkSoft, marginTop: 12 },
+  panelOuter: { borderWidth: 1, borderColor: colors.gold, padding: 3, backgroundColor: colors.vellum },
+  panelInner: { borderWidth: 0.75, borderColor: colors.gold, paddingVertical: 28, paddingHorizontal: 22 },
+  linkWrap: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
+  link: { fontFamily: fonts.italic, fontSize: 17, color: colors.cinnabar },
+  back: { flexDirection: 'row', alignItems: 'center', minHeight: 44, alignSelf: 'flex-start', paddingRight: 12 },
+  backChev: { fontFamily: fonts.body, fontSize: 30, lineHeight: 34, color: colors.cinnabar, marginRight: 6, marginTop: -3 },
+  backText: { fontFamily: fonts.caps, fontSize: 13, letterSpacing: 2, color: colors.cinnabar, textTransform: 'uppercase' },
+  passageHead: { fontFamily: fonts.display, fontSize: 21, color: colors.ink, marginBottom: 4 },
+  scripture: { fontFamily: fonts.body, fontSize: type.scripture, lineHeight: 29, color: colors.ink },
+  verseNo: { fontFamily: fonts.caps, fontSize: 11, color: colors.goldDeep },
 });

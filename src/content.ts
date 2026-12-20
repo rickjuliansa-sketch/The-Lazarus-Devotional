@@ -1,24 +1,27 @@
 // PLACEHOLDER CONTENT for the first preview. The full saints list (100 entries),
 // theology entries and themed sections are being written separately and will
 // replace this file's sample data. Dates are Julian (Old Calendar), "MM-DD".
-// Every date here must be checked against the Moscow Patriarchate calendar.
+// Dates checked against the Russian Church calendar (azbyka.ru, holytrinityorthodox.com), 2026-12-20.
 
 export type SaintStub = { name: string; line: string; verify?: boolean };
 
 export const SAINTS_SAMPLE: Record<string, SaintStub[]> = {
   '01-06': [{ name: 'Theophany of Our Lord', line: 'The baptism of Christ in the Jordan, when the Trinity was revealed.' }],
   '01-17': [{ name: 'St Antony the Great', line: 'Egyptian monk of the 3rd–4th centuries, often called the father of monasticism.' }],
-  '02-03': [{ name: 'St Nicholas of Japan', line: 'Russian missionary who brought the Orthodox faith to Japan and translated the services into Japanese.', verify: true }],
-  '03-31': [{ name: 'St Innocent of Alaska', line: 'Missionary priest and later bishop in Alaska and Siberia, then Metropolitan of Moscow.', verify: true }],
-  '04-01': [{ name: 'St Mary of Egypt', line: 'Desert ascetic whose life is a great story of repentance; also honoured on the 5th Sunday of Lent.', verify: true }],
+  '02-03': [{ name: 'St Nicholas of Japan', line: 'Russian missionary who brought the Orthodox faith to Japan and translated the services into Japanese.' }],
+  '03-31': [{ name: 'St Innocent of Alaska', line: 'Missionary priest and later bishop in Alaska and Siberia, then Metropolitan of Moscow.' }],
+  '05-09': [{ name: 'St Nicholas of Myra: Translation of his Relics', line: 'The bringing of St Nicholas’s relics from Myra to Bari in 1087.' }],
+  '07-27': [{ name: 'St Herman of Alaska (glorification)', line: 'His glorification as a saint in 1970.' }],
+  '09-23': [{ name: 'St Innocent of Alaska (glorification)', line: 'His glorification as a saint in 1977.' }],
+  '04-01': [{ name: 'St Mary of Egypt', line: 'Desert ascetic whose life is a great story of repentance; also honoured on the 5th Sunday of Lent.' }],
   '07-22': [{ name: 'St Mary Magdalene', line: 'Myrrh-bearer and the first witness of the Resurrection, called "equal to the apostles".' }],
-  '08-28': [{ name: 'St Moses the Black', line: 'Former robber who became a monk and teacher in the Egyptian desert, remembered for his humility.', verify: true }],
+  '08-28': [{ name: 'St Moses the Black', line: 'Former robber who became a monk and teacher in the Egyptian desert, remembered for his humility.' }],
   '09-01': [{ name: 'Church New Year; St Symeon the Stylite', line: 'The start of the Church year, and a 5th-century ascetic who prayed on a pillar.' }],
   '12-04': [{ name: 'St Barbara the Great Martyr', line: 'Early martyr, one of the most loved women saints of the East.' }],
   '12-06': [{ name: 'St Nicholas of Myra', line: '4th-century bishop famous for his care for the poor. (That he attended Nicaea is tradition, not documented history.)' }],
-  '12-07': [{ name: 'St Ambrose of Milan', line: '4th-century bishop of Milan, teacher of hymns and of St Augustine.' }],
+  '12-07': [{ name: 'St Ambrose of Milan', line: '4th-century bishop of Milan and hymn-writer, who baptised St Augustine.' }],
   '12-12': [{ name: 'St Spyridon of Trimythous', line: 'Shepherd who became a bishop in Cyprus, known for simplicity and wonder-working.' }],
-  '12-13': [{ name: 'St Herman of Alaska', line: 'Monk of the Valaam mission to Alaska who cared for the native Aleut people.', verify: true }],
+  '12-13': [{ name: 'St Herman of Alaska', line: 'Monk of the Valaam mission to Alaska who cared for the native Aleut people.' }],
   '12-25': [{ name: 'The Nativity of Christ', line: 'The birth of our Lord in Bethlehem.' }],
 };
 
@@ -43,8 +46,8 @@ export const WEEKDAY_REFLECTIONS: { theme: string; text: string }[] = [
     text: 'John said, "He must increase, but I must decrease" (John 3:30). Repentance is not self-hatred but making room. Where could you step aside today so that Christ, or someone else, can be seen?',
   },
   {
-    theme: 'Wednesday: the betrayal of Christ',
-    text: 'Wednesday recalls the day Judas agreed to betray the Lord, and is kept as a fast day. It is a quiet invitation to faithfulness in small things: a kept promise, an honest word, a loyal friendship.',
+    theme: 'Wednesday: the Cross and the Theotokos',
+    text: 'Wednesday honours the Cross and the Mother of God, and is kept as a fast day because it was on a Wednesday that Judas agreed to betray the Lord. Mary stayed faithful to the foot of the Cross. Today, choose faithfulness in small things: a kept promise, an honest word, a loyal friendship.',
   },
   {
     theme: 'Thursday: the apostles and St Nicholas',
@@ -55,8 +58,8 @@ export const WEEKDAY_REFLECTIONS: { theme: string; text: string }[] = [
     text: 'On Fridays the Church stands at the Cross. Love that suffers for another is not wasted. Bring to God today whatever is heavy, and the people who carry heavy things.',
   },
   {
-    theme: 'Saturday: all saints and the departed',
-    text: 'Saturday remembers the saints and all who have died in faith. In Christ the Church is one family, living and departed. Pray today for someone you have lost, and ask the saints to pray for you.',
+    theme: 'Saturday: the Theotokos, all saints and the departed',
+    text: 'Saturday remembers the Mother of God, the saints and all who have died in faith. In Christ the Church is one family, living and departed. Pray today for someone you have lost, and ask the saints to pray for you.',
   },
 ];
 

@@ -13,7 +13,7 @@ export function chapter(book: string, ch: number): Verse[] {
 }
 
 // The Psalter is divided into 20 kathismata (LXX numbering).
-// VERIFY divisions against a printed Orthodox Psalter.
+// Divisions checked against a printed Orthodox Psalter (2026-12-20).
 export const KATHISMATA: [number, number][] = [
   [1, 8], [9, 16], [17, 23], [24, 31], [32, 36], [37, 45], [46, 54], [55, 63], [64, 69], [70, 76],
   [77, 84], [85, 90], [91, 100], [101, 104], [105, 108], [109, 117], [118, 118], [119, 133], [134, 142], [143, 150],

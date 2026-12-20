@@ -23,6 +23,15 @@
     "web": {
       "favicon": "./assets/favicon.png",
       "name": "Walking Together"
-    }
+    },
+    "plugins": [
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "color": "#1C2541"
+        }
+      ]
+    ]
   }
 }

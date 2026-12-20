@@ -75,15 +75,18 @@ export type DayInfo = {
 };
 
 /**
- * Fasting / liturgical season for the day. These are the commonly published
- * boundaries; VERIFY against the Moscow Patriarchate calendar before release.
+ * Fasting / liturgical season for the day (Typikon boundaries, checked 2026-12-20).
  */
 function seasonFor(jdn: number, julian: YMD): string | null {
   const p = paschaJDN(julian.y);
   if (jdn === p) return 'Pascha';
-  if (jdn > p && jdn < p + 40) return 'Paschal season';
-  if (jdn >= p - 48 && jdn <= p - 8) return 'Great Lent';
-  if (jdn > p - 8 && jdn < p) return 'Holy Week';
+  if (jdn > p && jdn < p + 7) return 'Bright Week';
+  if (jdn >= p + 7 && jdn <= p + 38) return 'Paschal season';
+  if (jdn === p + 39) return 'Ascension';
+  if (jdn >= p - 48 && jdn <= p - 9) return 'Great Lent';
+  if (jdn === p - 8) return 'Lazarus Saturday';
+  if (jdn === p - 7) return 'Palm Sunday';
+  if (jdn > p - 7 && jdn < p) return 'Holy Week';
   if (jdn === p + 49) return 'Pentecost';
   // Apostles' Fast: Monday after All Saints (Pascha + 57) to 28 June (Julian).
   const apostlesEnd = julianToJDN({ y: julian.y, m: 6, d: 28 });
@@ -92,6 +95,7 @@ function seasonFor(jdn: number, julian: YMD): string | null {
   if ((julian.m === 11 && julian.d >= 15) || (julian.m === 12 && julian.d <= 24)) return 'Nativity Fast';
   if (julian.m === 12 && julian.d >= 25) return 'Nativity season';
   if (julian.m === 1 && julian.d <= 4) return 'Nativity season';
+  if (julian.m === 1 && julian.d === 5) return 'Theophany Eve (fast)';
   return null;
 }
 

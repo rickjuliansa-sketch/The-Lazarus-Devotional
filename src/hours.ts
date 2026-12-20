@@ -1,7 +1,7 @@
 // The canonical hours of the Orthodox daily cycle, mapped onto clock time.
 // The clock windows are an approximation for personal prayer (monasteries and
 // parishes keep their own times). Psalm numbers follow the Septuagint (LXX).
-// VERIFY: psalm lists below follow the usual Horologion; check before release.
+// Psalm lists follow the Horologion (weekday forms; checked 2026-12-20).
 
 export type Hour = {
   key: string;
@@ -20,7 +20,7 @@ export const HOURS: Hour[] = [
     from: 0,
     to: 3,
     theme: 'Keeping watch in the night, waiting for the Bridegroom who comes at midnight (Matthew 25).',
-    psalms: [50, 118],
+    psalms: [50, 118, 120, 133],
     featured: 50,
   },
   {
@@ -55,7 +55,7 @@ export const HOURS: Hour[] = [
     name: 'The Sixth Hour',
     from: 12,
     to: 15,
-    theme: 'Midday, the hour Christ was nailed to the Cross (Mark 15:33). A pause in the busiest part of the day.',
+    theme: 'Midday, when Christ hung on the Cross and darkness covered the land (Matthew 27:45; Luke 23:44). A pause in the busiest part of the day.',
     psalms: [53, 54, 90],
     featured: 90,
   },
@@ -100,16 +100,19 @@ export function clock(h: number): string {
   return `${twelve} ${suffix}`;
 }
 
-// The Trisagion prayers, which open every hour. Ancient texts; this English
-// wording is the common traditional form. VERIFY wording against the chosen
-// prayer book before release.
+// The Trisagion prayers, which open every hour, in the form a layperson uses
+// when praying alone. Ancient texts in their common traditional English wording.
+const LAY_BLESSING = 'Through the prayers of our holy fathers, Lord Jesus Christ our God, have mercy on us. Amen.';
+const GLORY = 'Glory to the Father, and to the Son, and to the Holy Spirit, now and ever and unto ages of ages. Amen.';
 export const TRISAGION: string[] = [
-  'In the name of the Father, and of the Son, and of the Holy Spirit. Amen.',
+  LAY_BLESSING,
   'Glory to thee, our God, glory to thee.',
-  'O heavenly King, the Comforter, the Spirit of truth, who art everywhere present and fillest all things, treasury of blessings and giver of life: come and abide in us, cleanse us from every stain, and save our souls, O good One.',
+  'O heavenly King, the Comforter, the Spirit of truth, who art everywhere present and fillest all things, treasury of blessings and giver of life: come and abide in us, cleanse us from every impurity, and save our souls, O good One.',
   'Holy God, Holy Mighty, Holy Immortal, have mercy on us. (three times)',
-  'Glory to the Father, and to the Son, and to the Holy Spirit, now and ever and unto ages of ages. Amen.',
+  GLORY,
   'O most holy Trinity, have mercy on us. O Lord, cleanse us from our sins. O Master, pardon our transgressions. O Holy One, visit and heal our infirmities, for thy name’s sake.',
   'Lord, have mercy. (three times)',
+  GLORY,
   'Our Father, who art in heaven, hallowed be thy name; thy kingdom come; thy will be done, on earth as it is in heaven. Give us this day our daily bread; and forgive us our trespasses, as we forgive those who trespass against us; and lead us not into temptation, but deliver us from the evil one.',
+  LAY_BLESSING,
 ];

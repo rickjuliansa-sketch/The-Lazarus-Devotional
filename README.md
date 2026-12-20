@@ -3,34 +3,33 @@
 A free Orthodox devotional app for iPhone and Android, built with Expo (React Native).
 The same code also runs in a web browser, which is how previews are made.
 
-## What is in this first version
+## What is in the app
 
-- **Today**: the day on the Old (Julian) calendar with the civil date beside it, the
-  fasting season, the Prayer of the Hour for the current canonical hour, the saint of
-  the day, the day's readings and a short reflection. Arrows move between days.
-- **Sections**: titled "German/Cantonese word – English title". Placeholder lists for now.
+- **Today**: the day on the Old (Julian) calendar with the civil date beside it, the season,
+  the Prayer of the Hour, the saint of the day, the day's Epistle and Gospel (Russian
+  Orthodox lectionary), the Psalter and Proverbs readings, a short reflection.
+- **Pray**: the eight canonical hours, the Trisagion prayers, and daily phone reminders
+  (verse of the day, saint of the day) scheduled on the phone itself.
+- **Library**: the eight sections, titled "German/Cantonese word – English title".
 - **Calendar**: a month view with civil and Old Calendar dates; tap a day to open it.
 
-## Sources
+Design spec: `docs/design.md`.
 
-- Old Testament text: Brenton's English Septuagint (1844), public domain. The app uses
-  Psalms and Proverbs, extracted by `scripts/build-brenton.py` from the
-  `ctatum20/brenton-septuagint-data` JSON (cleaned of page footers and footnotes).
-- Prayers: traditional texts in their common English form (to verify, see below).
+## Sources and licences
 
-## To verify before release
-
-- Season boundaries in `src/calendar.ts` (fasts) against the Moscow Patriarchate calendar.
-- Psalms of each hour and the clock windows in `src/hours.ts`.
-- Kathisma divisions in `src/readings.ts`.
-- Every sample saint date in `src/content.ts` (marked `verify`), and all feast dates.
-- Wording of the Trisagion prayers.
-- Cantonese and German section words, by native speakers.
+- Old Testament: Brenton's English Septuagint (1844), public domain, from the
+  `ctatum20/brenton-septuagint-data` JSON (`scripts/build-brenton.py`).
+- New Testament: World English Bible, public domain, from `TehShrike/world-english-bible`.
+- Lectionary tables and rules: ported from orthocal-python by Brian Glass (MIT licence),
+  https://github.com/brianglass/orthocal-python (`scripts/build-lectionary.py`,
+  `src/lectionary.ts`). Slavic tradition, Julian calendar.
+- Fonts: Cormorant Garamond, EB Garamond, Cinzel (SIL Open Font Licence).
+- Liturgical facts (hours, kathismata, seasons, sample feast dates) were checked
+  2026-12-20 against azbyka.ru, holytrinityorthodox.com, oca.org and orthodoxwiki.org.
 
 ## Still to add
 
-- Daily Epistle and Gospel (needs a public-domain New Testament and the lectionary).
-- The 100 saints, theology entries, and the themed sections (written separately).
+- The 100 saints, theology entries and the themed sections (written separately).
 - Icons (public domain, with source and licence recorded).
 - App icon and splash screen; App Store and Google Play builds (EAS).
 
@@ -39,5 +38,6 @@ The same code also runs in a web browser, which is how previews are made.
 ```bash
 npm install
 npx expo start        # then scan the QR code with the Expo Go app
-npx expo export --platform web --output-dir dist   # web build for previews
+npx expo export --platform web --output-dir dist   # web build
+python3 scripts/prepare-preview.py dist preview     # flatten it for the hosted preview
 ```
