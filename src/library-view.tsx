@@ -4,7 +4,7 @@ import { Body, Label, Note, Reveal } from './components';
 import { Rule } from './ornaments';
 import { ReadAloud } from './speech';
 import {
-  Entry, Guide, LENGTH_LABEL, Quote, quoteSource, ReadMore, readMoreText, Saint, SAINTS, sectionContent, TimelineItem,
+  Entry, Guide, LENGTH_LABEL, Quote, quoteSource, ReadMore, readMoreText, Saint, SAINTS, sectionContent, SectionContent, TimelineItem,
 } from './library';
 import { colors, fonts, glow, type } from './theme';
 
@@ -33,7 +33,15 @@ function Row({ title, sub, onPress }: { title: string; sub?: string; onPress: ()
   );
 }
 
-const THEME_NAMES: Record<string, string> = { personality: 'Personality', culture: 'Culture', ministry: 'Ministry', evangelism: 'Evangelism' };
+// Display names for theme keys; a new key in the content shows up on its own,
+// capitalised, in the order it first appears.
+const THEME_LABELS: Record<string, string> = { scripture: 'Reading Scripture', creation: 'Creation & the seasons', money: 'Money & generosity' };
+const themeLabel = (t: string, c?: SectionContent) => c?.themes?.find((x) => x.key === t)?.name ?? THEME_LABELS[t] ?? t.charAt(0).toUpperCase() + t.slice(1);
+function themeKeys(c: SectionContent): string[] {
+  const keys: string[] = (c.themes ?? []).map((x) => x.key);
+  for (const x of [...c.entries, ...(c.guides ?? [])]) if (x.theme && !keys.includes(x.theme)) keys.push(x.theme);
+  return keys;
+}
 
 /** Everything a section holds, as a calm list of things to read. */
 export function SectionItems({ sectionKey, open }: { sectionKey: string; open: (item: LibraryItem) => void }) {
@@ -50,9 +58,9 @@ export function SectionItems({ sectionKey, open }: { sectionKey: string; open: (
   }
   const c = sectionContent(sectionKey);
   if (!c) return null;
-  const themed = sectionKey === 'themes';
+  const themed = c.entries.some((e) => e.theme);
   const groups = themed
-    ? Object.keys(THEME_NAMES).map((t) => ({ name: THEME_NAMES[t], entries: c.entries.filter((e) => e.theme === t), guides: (c.guides ?? []).filter((g) => g.theme === t) }))
+    ? themeKeys(c).map((t) => ({ name: themeLabel(t, c), entries: c.entries.filter((e) => e.theme === t), guides: (c.guides ?? []).filter((g) => g.theme === t) }))
     : [{ name: 'To read', entries: c.entries, guides: [] as Guide[] }];
   const otherGuides = themed ? (c.guides ?? []).filter((g) => !g.theme) : c.guides ?? [];
   return (
@@ -137,6 +145,10 @@ export function EntryView({ entry }: { entry: Entry }) {
       <Text style={st.pageTitle} accessibilityRole="header">{entry.title}</Text>
       {entry.length ? <Text style={st.meta}>{LENGTH_LABEL[entry.length]}</Text> : null}
       <Rule />
+      <ReadAloud
+        text={() => [entry.title, entry.short_answer, 'Where it comes from.', entry.where_it_comes_from, 'Why it matters.', entry.why_it_matters, entry.other_traditions ? 'Other traditions.' : '', entry.other_traditions ?? ''].filter(Boolean).join('\n')}
+        label="Listen"
+      />
       <Text style={st.lead}>{entry.short_answer}</Text>
 
       {entry.quotes?.[0] ? <QuoteBlock q={entry.quotes[0]} /> : null}
@@ -194,6 +206,7 @@ export function GuideView({ guide }: { guide: Guide }) {
       <Label center>Practical guide</Label>
       <Text style={st.pageTitle} accessibilityRole="header">{guide.title}</Text>
       <Rule />
+      <ReadAloud text={() => [guide.title, guide.intro, ...guide.steps.map((x, i) => `${i + 1}. ${x}`)].join('\n')} label="Listen" />
       <Text style={st.lead}>{guide.intro}</Text>
       {guide.steps.map((step, i) => (
         <View key={i} style={st.step}>

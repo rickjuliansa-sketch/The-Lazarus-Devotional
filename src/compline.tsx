@@ -36,7 +36,7 @@ export const CREED = [
 const PSALMS: [number, string][] = [
   [50, 'Psalm 50 (51 in the Hebrew numbering): “Have mercy upon me, O God.”'],
   [69, 'Psalm 69 (70): “Draw nigh, O God, to my help.”'],
-  [142, 'Psalm 142 (143): “Cause me to hear thy mercy in the morning.”'],
+  [142, 'Psalm 142 (143): “Cause me to hear your mercy in the morning.”'],
 ];
 
 const BLESSING = TRISAGION[0];
@@ -152,7 +152,7 @@ export function BeforeSleep({ openRope }: { openRope: () => void }) {
         <OrthodoxCross size={28} color={colors.goldText} weight={1.3} />
         <Text style={st.closingText}>{BLESSING}</Text>
       </View>
-      <Text style={st.colophon}>Psalms from Brenton’s English Septuagint (1844), public domain.</Text>
+      <Text style={st.colophon}>Psalms from the Modern Brenton Septuagint (Brenton, 1844, updated and modernized; public domain / CC0).</Text>
     </View>
   );
 }

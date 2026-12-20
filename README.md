@@ -17,8 +17,11 @@ Design spec: `docs/design.md`.
 
 ## Sources and licences
 
-- Old Testament: Brenton's English Septuagint (1844), public domain, from the
-  `ctatum20/brenton-septuagint-data` JSON (`scripts/build-brenton.py`).
+- Old Testament: the Modern Brenton English Septuagint (CC0): Brenton's 1844
+  translation as updated by Adam Boyd, with the archaic thee/thou forms removed,
+  from `curran-gehring/modern-brenton-septuagint` (`data/output/verses.tsv`).
+  Convert it with `scripts/convert-modern-brenton.py <verses.tsv> <out.json>`, then
+  feed that JSON to `scripts/build-brenton.py` and `scripts/build-lectionary.py`.
 - New Testament: World English Bible, public domain, from `TehShrike/world-english-bible`.
 - Lectionary tables and rules: ported from orthocal-python by Brian Glass (MIT licence),
   https://github.com/brianglass/orthocal-python (`scripts/build-lectionary.py`,

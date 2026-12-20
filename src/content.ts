@@ -111,8 +111,25 @@ export const SECTIONS: Section[] = [
     romanisation: 'dou6',
     meaning: 'the Way, the Word',
     title: 'Theology',
-    intro: 'Core teachings of the Orthodox faith, explained fairly and plainly, with the views of other Christian traditions set out accurately.',
-    planned: ['The Holy Trinity (deep)', 'Theosis: becoming like God (deep)', 'Free will', 'Sin and repentance', 'Prayer', 'Morality', 'What is hell?'],
+    intro: 'The great themes of the Christian faith, explored in depth through the early Church and the Orthodox tradition, with evangelical, Anglican and Catholic views set out fairly alongside.',
+    planned: ['Scripture and Tradition', 'The Holy Trinity', 'The Incarnation', 'Salvation', 'Theosis: becoming like God'],
+  },
+  {
+    key: 'explorers',
+    word: '問道',
+    romanisation: 'man6 dou6',
+    meaning: 'asking the Way',
+    title: 'Questions for Explorers',
+    intro: 'Honest answers to the questions evangelical Christians often ask about the Orthodox Church: saints, Mary, icons, liturgy, confession and more. No pressure, just a guide.',
+    planned: ['Why pray to saints?', 'Mary', 'Icons', 'Your first visit to a service'],
+  },
+  {
+    key: 'questions',
+    word: 'Gewissen',
+    meaning: 'conscience',
+    title: 'Hard Questions',
+    intro: 'Deep questions and hard topics: faith and modern thought, the body and sexuality, life and death, love and identity. Each sets out Scripture, the Fathers and church history, and the views of Catholic, evangelical and Anglican Christians fairly, with Orthodox teaching as the framework.',
+    planned: ['Faith and the modern world', 'The body and sexuality', 'Life, death and violence', 'Love, identity and relationships'],
   },
   {
     key: 'saints',
@@ -171,18 +188,18 @@ export const SECTIONS: Section[] = [
     meaning: 'a friend who truly knows you',
     title: 'Friendship & Community',
     intro: 'Friendship, community and life together in the Church.',
-    planned: ['Spiritual friendship', 'Community and the parish', 'Hospitality'],
+    planned: ['Spiritual friendship', 'Community and the local church', 'Hospitality'],
   },
 ];
 
-export const MORE_THEMES = ['Personality', 'Culture', 'Ministry', 'Evangelism'];
+export const MORE_THEMES = ['Rest', 'Work', 'Money', 'Grief', 'Anxiety', 'Discernment', 'Scripture', 'Creation', 'Personality', 'Culture', 'Ministry', 'Evangelism'];
 
 export const THEMES_SECTION: Section = {
   key: 'themes',
   word: '',
-  meaning: 'personality, culture, ministry, evangelism',
-  title: 'Further themes',
-  intro: 'Wider questions of the Christian life: how we are made, how faith meets culture, how we serve, and how we share the faith.',
+  meaning: 'the Christian life, day to day',
+  title: 'Life & Faith',
+  intro: 'The Christian life day to day: rest and work, money, grief and worry, making decisions, reading the Bible, caring for creation, how we are made, how faith meets culture, how we serve and how we share the faith.',
   planned: [],
 };
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { addDays, DayInfo, dayInfo, fmt, gregorianToJDN, MONTHS, todayYMD, WEEKDAYS, YMD } from './calendar';
 import { clock, currentHour, Hour, HOURS, TRISAGION } from './hours';
@@ -10,6 +10,8 @@ import { BeforeSleep } from './compline';
 import { bulletinSummary, PrayerBulletin, usePrayerRequests } from './bulletin';
 import { ReadingTogether, useReadingPlans } from './reading-plans';
 import { Journal, useJournal } from './journal';
+import { Invitation, invitationFor, invitationTitle } from './invitations';
+import { Books, booksSummary, useBooks } from './books';
 import { bookByName } from './bible-books';
 import { fmtISO } from './store';
 import { readingsFor, Reading } from './readings';
@@ -36,7 +38,7 @@ const CLOSING = TRISAGION[TRISAGION.length - 1];
 
 /* ------------------------------ Today ------------------------------ */
 
-export function TodayScreen({ date, setDate, openCalendar, openJourney }: { date: YMD; setDate: (d: YMD) => void; openCalendar: () => void; openJourney: (j: Journey, day: number) => void }) {
+export function TodayScreen({ date, setDate, openCalendar, openJourney, openInvitation }: { date: YMD; setDate: (d: YMD) => void; openCalendar: () => void; openJourney: (j: Journey, day: number) => void; openInvitation: (inv: Invitation) => void }) {
   const now = useNow();
   const day = dayInfo(date);
   const isToday = gregorianToJDN(date) === gregorianToJDN(todayYMD(now));
@@ -45,6 +47,7 @@ export function TodayScreen({ date, setDate, openCalendar, openJourney }: { date
   const reflection = WEEKDAY_REFLECTIONS[day.weekday];
   const accent = seasonColor(day.season);
   const journey = journeyDayFor(day);
+  const invitation = invitationFor(day);
   const { items: names } = useNames();
   const [namesInPrayer] = useNamesInPrayer();
 
@@ -116,13 +119,24 @@ export function TodayScreen({ date, setDate, openCalendar, openJourney }: { date
         <Body>{reflection.text}</Body>
       </Station>
 
+      {invitation ? (
+        <>
+          <Rule mark="diamond" />
+          <Station label="Going deeper" title={invitationTitle(invitation)}>
+            <Body soft italic>{invitation.why}</Body>
+            {invitation.kind === 'entry' && invitation.entry ? <Body>{invitation.entry.short_answer}</Body> : invitation.guide ? <Body>{invitation.guide.intro}</Body> : null}
+            <TextLink text={invitation.kind === 'guide' ? 'Open the guide' : 'Read it together'} onPress={() => openInvitation(invitation)} />
+          </Station>
+        </>
+      ) : null}
+
       <View style={st.closing}>
         <OrthodoxCross size={30} color={colors.ember} weight={1.3} />
         <Text style={st.closingText}>{CLOSING}</Text>
       </View>
 
       <Text style={st.colophon}>
-        Scripture: Brenton’s English Septuagint (1844) and the World English Bible, both public domain. Readings follow the Russian Orthodox lectionary. Saints shown are sample entries for this preview.
+        Scripture: the Modern Brenton Septuagint (Brenton’s 1844 translation, updated, in modern English; CC0) and the World English Bible (public domain). Readings follow the Russian Orthodox lectionary. Saints come from the Library and a few sample entries.
       </Text>
     </View>
   );
@@ -390,17 +404,19 @@ export function LibraryScreen({ open, openJourney }: { open: (s: Section) => voi
 
 /* ----------------------------- Together ---------------------------- */
 
-export type TogetherPage = 'bulletin' | 'reading' | 'journal';
-export const TOGETHER_PAGES: TogetherPage[] = ['bulletin', 'reading', 'journal'];
+export type TogetherPage = 'bulletin' | 'reading' | 'books' | 'journal';
+export const TOGETHER_PAGES: TogetherPage[] = ['bulletin', 'reading', 'books', 'journal'];
 
 export function TogetherScreen({ page, open, top }: { page: TogetherPage | null; open: (p: TogetherPage | null) => void; top: () => void }) {
   const { items: requests } = usePrayerRequests();
   const { items: plans } = useReadingPlans();
   const { items: journal } = useJournal();
+  const { items: books } = useBooks();
   const back = <BackButton text="Together" onPress={() => open(null)} />;
 
   if (page === 'bulletin') return <View>{back}<View style={{ marginTop: 10 }}><PrayerBulletin /></View></View>;
   if (page === 'reading') return <ReadingTogether top={top} exit={() => open(null)} />;
+  if (page === 'books') return <Books top={top} exit={() => open(null)} />;
   if (page === 'journal') return <View>{back}<View style={{ marginTop: 10 }}><Journal /></View></View>;
 
   const firstPlan = plans[0];
@@ -419,15 +435,20 @@ export function TogetherScreen({ page, open, top }: { page: TogetherPage | null;
       <Rule />
       <PrayRow first title="Prayer bulletin" sub={bulletinSummary(requests)} onPress={() => open('bulletin')} />
       <PrayRow title="Reading together" sub={planLine} onPress={() => open('reading')} />
+      <PrayRow title="Books" sub={booksSummary(books)} onPress={() => open('books')} />
       <PrayRow title="Journal" sub={lastEntry ? `${journal.length} ${journal.length === 1 ? 'entry' : 'entries'} · last on ${fmtISO(lastEntry.date)}` : 'Short dated entries, kept private'} onPress={() => open('journal')} />
       <View style={{ marginTop: 8 }}><Note center>Everything here is kept on this device.</Note></View>
     </View>
   );
 }
 
-export function SectionScreen({ section, back, top }: { section: Section; back: () => void; top: () => void }) {
-  const [item, setItem] = useState<LibraryItem | null>(null);
-  useEffect(() => setItem(null), [section.key]);
+export function SectionScreen({ section, back, top, initialItem = null }: { section: Section; back: () => void; top: () => void; initialItem?: LibraryItem | null }) {
+  const [item, setItem] = useState<LibraryItem | null>(initialItem);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    setItem(null);
+  }, [section.key]);
   if (item) {
     return (
       <View>

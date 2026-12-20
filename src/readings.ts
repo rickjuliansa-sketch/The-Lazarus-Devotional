@@ -1,7 +1,7 @@
 import brenton from './data/brenton.json';
 import type { DayInfo } from './calendar';
 
-// Bible text: Brenton's English Septuagint (1844, public domain).
+// Bible text: the Modern Brenton Septuagint (Brenton 1844, updated by Adam Boyd, archaic forms removed; CC0).
 // Brenton covers the Old Testament only, so the daily Epistle and Gospel
 // need a separate public-domain New Testament (open decision).
 

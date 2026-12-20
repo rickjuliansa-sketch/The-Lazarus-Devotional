@@ -5,7 +5,7 @@
 
 import React, { useEffect, useId, useSyncExternalStore } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import * as Speech from 'expo-speech';
+import * as Speech from './speech-engine';
 import Svg, { Path, Rect } from 'react-native-svg';
 import { colors, fonts } from './theme';
 
@@ -14,6 +14,7 @@ const RATE = 0.9;
 type Active = { id: string; chunks: string[]; i: number; paused: boolean };
 let active: Active | null = null;
 let generation = 0;
+let unsupportedNotice = false;
 const subs = new Set<() => void>();
 const emit = () => subs.forEach((f) => f());
 
@@ -73,6 +74,11 @@ function speakCurrent() {
 
 export function startReading(id: string, text: string) {
   stopReading();
+  if (!Speech.speechSupported()) {
+    unsupportedNotice = true;
+    emit();
+    return;
+  }
   const chunks = chunk(text);
   if (!chunks.length) return;
   active = { id, chunks, i: 0, paused: false };
@@ -104,6 +110,16 @@ export function stopReading() {
   emit();
 }
 
+function useUnsupported(): boolean {
+  return useSyncExternalStore(
+    (f) => {
+      subs.add(f);
+      return () => subs.delete(f);
+    },
+    () => unsupportedNotice,
+  );
+}
+
 function useReaderState(id: string): 'idle' | 'playing' | 'paused' {
   return useSyncExternalStore(
     (f) => {
@@ -121,6 +137,7 @@ function useReaderState(id: string): 'idle' | 'playing' | 'paused' {
 export function ReadAloud({ text, label = 'Listen', center }: { text: string | (() => string); label?: string; center?: boolean }) {
   const id = useId();
   const state = useReaderState(id);
+  const unsupported = useUnsupported();
   // Stop when this control leaves the screen.
   useEffect(() => () => {
     if (active?.id === id) stopReading();
@@ -134,6 +151,7 @@ export function ReadAloud({ text, label = 'Listen', center }: { text: string | (
   const word = state === 'playing' ? 'Pause' : state === 'paused' ? 'Resume' : label;
 
   return (
+    <View style={center ? { alignSelf: 'center' } : undefined}>
     <View style={[st.row, center && { alignSelf: 'center' }]}>
       <Pressable
         onPress={press}
@@ -161,6 +179,12 @@ export function ReadAloud({ text, label = 'Listen', center }: { text: string | (
         </Pressable>
       ) : null}
     </View>
+    {unsupported ? (
+      <Text style={st.note}>
+        This screen has no voice to read with. Open the app in Chrome (Android) or Safari (iPhone), or add it to your home screen, and Listen will work.
+      </Text>
+    ) : null}
+    </View>
   );
 }
 
@@ -168,5 +192,6 @@ const st = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start' },
   btn: { flexDirection: 'row', alignItems: 'center', minHeight: 44, paddingRight: 6 },
   icon: { width: 28, height: 28, borderRadius: 14, borderWidth: 1, borderColor: colors.ember, alignItems: 'center', justifyContent: 'center', marginRight: 10, paddingLeft: 1 },
+  note: { fontFamily: fonts.italic, fontSize: 15, lineHeight: 21, color: colors.creamSoft, marginTop: 4, maxWidth: 420 },
   text: { fontFamily: fonts.italic, fontSize: 17, color: colors.ember },
 });

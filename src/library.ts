@@ -34,7 +34,7 @@ export type Entry = {
 export type Guide = { id: string; title: string; theme?: string; intro: string; steps: string[] };
 export type TimelineItem = { sort: number; date: string; kind: 'council' | 'father' | 'event'; title: string; summary: string; tradition_note?: string };
 
-export type SectionContent = { section: string; entries: Entry[]; guides?: Guide[]; timeline?: TimelineItem[] };
+export type SectionContent = { section: string; entries: Entry[]; guides?: Guide[]; timeline?: TimelineItem[]; themes?: { key: string; name: string }[] };
 
 export type Saint = {
   id: string;

@@ -101,18 +101,18 @@ export function clock(h: number): string {
 }
 
 // The Trisagion prayers, which open every hour, in the form a layperson uses
-// when praying alone. Ancient texts in their common traditional English wording.
+// when praying alone. Ancient texts in plain modern English (no thee/thou).
 const LAY_BLESSING = 'Through the prayers of our holy fathers, Lord Jesus Christ our God, have mercy on us. Amen.';
-const GLORY = 'Glory to the Father, and to the Son, and to the Holy Spirit, now and ever and unto ages of ages. Amen.';
+const GLORY = 'Glory to the Father, and to the Son, and to the Holy Spirit, now and ever, and to the ages of ages. Amen.';
 export const TRISAGION: string[] = [
   LAY_BLESSING,
-  'Glory to thee, our God, glory to thee.',
-  'O heavenly King, the Comforter, the Spirit of truth, who art everywhere present and fillest all things, treasury of blessings and giver of life: come and abide in us, cleanse us from every impurity, and save our souls, O good One.',
+  'Glory to you, our God, glory to you.',
+  'Heavenly King, Comforter, Spirit of truth, present everywhere and filling all things, treasury of blessings and giver of life: come and dwell in us, cleanse us from every impurity, and save our souls, O good One.',
   'Holy God, Holy Mighty, Holy Immortal, have mercy on us. (three times)',
   GLORY,
-  'O most holy Trinity, have mercy on us. O Lord, cleanse us from our sins. O Master, pardon our transgressions. O Holy One, visit and heal our infirmities, for thy name’s sake.',
+  'O most holy Trinity, have mercy on us. O Lord, cleanse us from our sins. O Master, pardon our transgressions. O Holy One, visit and heal our weaknesses, for your name’s sake.',
   'Lord, have mercy. (three times)',
   GLORY,
-  'Our Father, who art in heaven, hallowed be thy name; thy kingdom come; thy will be done, on earth as it is in heaven. Give us this day our daily bread; and forgive us our trespasses, as we forgive those who trespass against us; and lead us not into temptation, but deliver us from the evil one.',
+  'Our Father in heaven, holy is your name. Your kingdom come, your will be done, on earth as it is in heaven. Give us today our daily bread, and forgive us our sins, as we forgive those who sin against us. And do not lead us into temptation, but deliver us from the evil one.',
   LAY_BLESSING,
 ];

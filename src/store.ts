@@ -22,6 +22,7 @@ export const KEYS = {
   namesInPrayer: 'names-in-prayer',
   journal: 'journal',
   readingPlans: 'reading-plans',
+  books: 'books',
 } as const;
 
 const cache = new Map<string, unknown>();

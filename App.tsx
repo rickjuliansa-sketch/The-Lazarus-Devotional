@@ -11,7 +11,9 @@ import { EBGaramond_400Regular } from '@expo-google-fonts/eb-garamond/400Regular
 import { EBGaramond_500Medium } from '@expo-google-fonts/eb-garamond/500Medium';
 import { EBGaramond_400Regular_Italic } from '@expo-google-fonts/eb-garamond/400Regular_Italic';
 import { todayYMD, YMD } from './src/calendar';
-import { Section, SECTIONS } from './src/content';
+import { Section, SECTIONS, THEMES_SECTION } from './src/content';
+import { Invitation } from './src/invitations';
+import { LibraryItem } from './src/library-view';
 import {
   CalendarScreen, LibraryScreen, PRAY_PAGES, PrayPage, PrayScreen, SectionScreen, TodayScreen,
   TOGETHER_PAGES, TogetherPage, TogetherScreen,
@@ -35,7 +37,7 @@ const TABS: { key: Tab; label: string }[] = [
 // Web links open a place directly:
 //   ?tab=today|pray|together|library|calendar   (?tab=sections still opens the Library)
 //   ?tab=pray&page=hours|rope|sleep|names
-//   ?tab=together&page=bulletin|reading|journal
+//   ?tab=together&page=bulletin|reading|books|journal
 //   ?tab=library&section=<key>   ?tab=library&journey=nativity-fast|great-lent|holy-week
 function param(name: string): string | null {
   if (Platform.OS !== 'web' || typeof window === 'undefined') return null;
@@ -109,6 +111,18 @@ export default function App() {
   const openTogether = (p: TogetherPage | null) => { setTogetherPage(p); top(); };
   const openJourney = (id: string, day?: number) => { setSection(null); setJourney({ id, day }); setTab('library'); top(); };
   const libJourney = journey ? journeyById(journey.id) : undefined;
+  // Open one Library entry or guide straight from Today's "Going deeper".
+  const [libItem, setLibItem] = useState<{ key: number; item: LibraryItem } | null>(null);
+  const openInvitation = (inv: Invitation) => {
+    const sec = SECTIONS.find((x) => x.key === inv.section) ?? (inv.section === THEMES_SECTION.key ? THEMES_SECTION : null);
+    if (!sec) return;
+    const item: LibraryItem | null = inv.entry ? { kind: 'entry', entry: inv.entry } : inv.guide ? { kind: 'guide', guide: inv.guide } : null;
+    setJourney(null);
+    setLibItem(item ? { key: Date.now(), item } : null);
+    setSection(sec);
+    setTab('library');
+    top();
+  };
 
   // The Jesus Prayer and Before sleep fill the screen, without header or tabs.
   const focus = tab === 'pray' && (prayPage === 'rope' || prayPage === 'sleep');
@@ -137,6 +151,7 @@ export default function App() {
                 setDate={setDate}
                 openCalendar={() => go('calendar')}
                 openJourney={(j, day) => openJourney(j.id, day)}
+                openInvitation={openInvitation}
               />
             )}
             {tab === 'pray' && <PrayScreen page={prayPage} open={openPray} />}
@@ -151,9 +166,9 @@ export default function App() {
                   exit={() => { setJourney(null); top(); }}
                 />
               ) : section ? (
-                <SectionScreen section={section} back={() => { setSection(null); top(); }} top={top} />
+                <SectionScreen key={`${section.key}-${libItem?.key ?? ''}`} section={section} initialItem={libItem?.item ?? null} back={() => { setSection(null); setLibItem(null); top(); }} top={top} />
               ) : (
-                <LibraryScreen open={(x) => { setSection(x); top(); }} openJourney={(j) => openJourney(j.id)} />
+                <LibraryScreen open={(x) => { setLibItem(null); setSection(x); top(); }} openJourney={(j) => openJourney(j.id)} />
               ))}
             {tab === 'calendar' && <CalendarScreen pick={(d) => { setDate(d); go('today'); }} />}
           </Animated.View>
