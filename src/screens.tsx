@@ -12,6 +12,7 @@ import { ReadingTogether, useReadingPlans } from './reading-plans';
 import { Journal, useJournal } from './journal';
 import { Invitation, invitationFor, invitationTitle } from './invitations';
 import { Books, booksSummary, useBooks } from './books';
+import { MusicPage } from './music';
 import { bookByName } from './bible-books';
 import { fmtISO } from './store';
 import { readingsFor, Reading } from './readings';
@@ -211,10 +212,10 @@ function ReadingBlock({ reading }: { reading: Reading }) {
 
 /* ------------------------------- Pray ------------------------------ */
 
-export type PrayPage = 'hours' | 'rope' | 'sleep' | 'names';
-export const PRAY_PAGES: PrayPage[] = ['hours', 'rope', 'sleep', 'names'];
+export type PrayPage = 'hours' | 'rope' | 'sleep' | 'names' | 'music';
+export const PRAY_PAGES: PrayPage[] = ['hours', 'rope', 'sleep', 'names', 'music'];
 
-export function PrayScreen({ page, open }: { page: PrayPage | null; open: (p: PrayPage | null) => void }) {
+export function PrayScreen({ page, open, top }: { page: PrayPage | null; open: (p: PrayPage | null) => void; top: () => void }) {
   const now = useNow();
   const current = currentHour(now);
   const { items: names } = useNames();
@@ -231,6 +232,7 @@ export function PrayScreen({ page, open }: { page: PrayPage | null; open: (p: Pr
       </View>
     );
   }
+  if (page === 'music') return <MusicPage top={top} exit={() => open(null)} />;
   if (page === 'names') return <View>{back}<View style={{ marginTop: 10 }}><NamesPage /></View></View>;
 
   const evening = now.getHours() >= 20 || now.getHours() < 3;
@@ -253,6 +255,7 @@ export function PrayScreen({ page, open }: { page: PrayPage | null; open: (p: Pr
         sub={names.length ? `${living} for health and salvation · ${departed} for the repose` : 'For health and salvation · for the repose of'}
         onPress={() => open('names')}
       />
+      <PrayRow title="Music & hymns" sub="Chant and sacred song to pray with, and a hymnal in English, German and Dutch" onPress={() => open('music')} />
 
       <Rule mark="diamond" />
 

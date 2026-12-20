@@ -21,6 +21,7 @@ import {
 import { journeyById } from './src/journeys';
 import { JourneyView } from './src/journey-view';
 import { stopReading } from './src/speech';
+import { NowPlayingBar } from './src/music';
 import { TabIcon } from './src/ornaments';
 import { colors, fonts, glow } from './src/theme';
 
@@ -36,7 +37,7 @@ const TABS: { key: Tab; label: string }[] = [
 
 // Web links open a place directly:
 //   ?tab=today|pray|together|library|calendar   (?tab=sections still opens the Library)
-//   ?tab=pray&page=hours|rope|sleep|names
+//   ?tab=pray&page=hours|rope|sleep|names|music
 //   ?tab=together&page=bulletin|reading|books|journal
 //   ?tab=library&section=<key>   ?tab=library&journey=nativity-fast|great-lent|holy-week
 function param(name: string): string | null {
@@ -154,7 +155,7 @@ export default function App() {
                 openInvitation={openInvitation}
               />
             )}
-            {tab === 'pray' && <PrayScreen page={prayPage} open={openPray} />}
+            {tab === 'pray' && <PrayScreen page={prayPage} open={openPray} top={top} />}
             {tab === 'together' && <TogetherScreen page={togetherPage} open={openTogether} top={top} />}
             {tab === 'library' &&
               (libJourney ? (
@@ -173,6 +174,7 @@ export default function App() {
             {tab === 'calendar' && <CalendarScreen pick={(d) => { setDate(d); go('today'); }} />}
           </Animated.View>
         </ScrollView>
+        {focus ? null : <NowPlayingBar />}
         {focus ? null : <SafeAreaView edges={['bottom']} style={st.tabBar}>
           <View style={st.tabs} accessibilityRole="tablist">
             {TABS.map(({ key, label }) => {
