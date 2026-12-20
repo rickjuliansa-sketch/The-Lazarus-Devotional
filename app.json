@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "同行 · Walking Together",
+    "slug": "walking-together",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.walkingtogether.devotional"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#F7F1E6",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "app.walkingtogether.devotional"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "name": "Walking Together"
+    }
+  }
+}
