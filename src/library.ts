@@ -20,6 +20,7 @@ export type Entry = {
   title: string;
   length?: 'quick' | 'standard' | 'deep';
   theme?: string;
+  kind?: string; // 'science' for research-based pieces
   short_answer: string;
   where_it_comes_from: string;
   why_it_matters: string;

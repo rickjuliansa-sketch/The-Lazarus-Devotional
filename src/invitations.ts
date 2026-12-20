@@ -28,15 +28,15 @@ const RULES: Rule[] = [
   { pascha: [-56, -50], why: 'This Sunday the Church remembers the Last Judgment (Matthew 25).', items: [r('theology', 'hell')] },
   { pascha: [-49, -43], why: 'Lent begins with Forgiveness Sunday: asking and giving forgiveness.', items: [r('conflict', 'keeping-forgiveness-sunday')] },
   { pascha: [-42, -36], why: 'The first Sunday of Lent celebrates the restoring of the icons in 843.', items: [r('theology', 'icons')] },
-  { pascha: [-35, -7], why: 'For Great Lent: prayer, fasting and a fresh start.', items: [r('explorers', 'fasting'), r('explorers', 'confession'), r('themes', 'a-household-giving-plan'), r('family', 'feasts-and-fasts-at-home')] },
+  { pascha: [-35, -7], why: 'For Great Lent: prayer, fasting and a fresh start.', items: [r('explorers', 'fasting'), r('themes', 'confession-and-therapy'), r('themes', 'preparing-for-a-first-confession'), r('themes', 'a-household-giving-plan'), r('family', 'feasts-and-fasts-at-home')] },
   { julian: [[3, 22], [3, 28]], why: 'For the Annunciation (25 March): Mary’s yes to God.', items: [r('theology', 'theotokos')] },
   { julian: [[8, 1], [8, 9]], why: 'For the Transfiguration (6 August): Christ’s glory, and ours in him.', items: [r('theology', 'theosis')] },
   { julian: [[8, 10], [8, 16]], why: 'For the Dormition (15 August): how Christians face death in hope.', items: [r('theology', 'theotokos'), r('themes', 'grief-and-lament')] },
   { julian: [[9, 11], [9, 17]], why: 'For the Exaltation of the Cross (14 September).', items: [r('theology', 'cross-resurrection')] },
-  { julian: [[12, 18], [12, 31]], why: 'For the Nativity: why God became one of us.', items: [r('theology', 'incarnation')] },
+  { julian: [[12, 18], [12, 31]], why: 'For the Nativity: why God became one of us.', items: [r('theology', 'incarnation'), r('menwomen', 'parenthood-as-a-calling')] },
   { julian: [[1, 1], [1, 4]], why: 'For the Nativity season: why God became one of us.', items: [r('theology', 'incarnation')] },
   { julian: [[1, 5], [1, 13]], why: 'For Theophany (6 January): the baptism of Christ, and our own.', items: [r('theology', 'mysteries')] },
-  { julian: [[11, 15], [12, 17]], why: 'For the Nativity Fast: making room for Christ.', items: [r('family', 'feasts-and-fasts-at-home'), r('explorers', 'fasting'), r('themes', 'a-gentle-weekly-sabbath'), r('theology', 'theotokos'), r('family', 'praying-for-each-other')] },
+  { julian: [[11, 15], [12, 17]], why: 'For the Nativity Fast: making room for Christ.', items: [r('family', 'feasts-and-fasts-at-home'), r('explorers', 'fasting'), r('themes', 'a-gentle-weekly-sabbath'), r('theology', 'theotokos'), r('menwomen', 'blessing-your-children'), r('family', 'praying-for-each-other')] },
   { julian: [[6, 1], [6, 28]], why: 'For the Apostles’ Fast: the Church the apostles founded.', items: [r('theology', 'church'), r('explorers', 'what-we-share')] },
 ];
 
@@ -70,6 +70,13 @@ const ORDINARY: InviteRef[] = [
   r('friendship', 'spiritual-friendship'),
   r('theology', 'morality'),
   r('themes', 'a-household-giving-plan'),
+  r('menwomen', 'talking-about-roles-and-expectations'),
+  r('themes', 'why-go-to-church'),
+  r('society', 'talking-politics-as-a-couple'),
+  r('menwomen', 'yin-yang-and-christ'),
+  r('themes', 'when-to-see-a-counsellor'),
+  r('society', 'reading-the-times-together'),
+  r('menwomen', 'parenthood-as-a-calling'),
 ];
 const ORDINARY_WHY = 'This week, something to read together.';
 

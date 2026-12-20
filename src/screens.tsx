@@ -388,7 +388,7 @@ export function LibraryScreen({ open, openJourney }: { open: (s: Section) => voi
       >
         <Text style={st.numeral}>+</Text>
         <View style={{ flex: 1 }}>
-          <Text style={st.wordEn}>Further themes</Text>
+          <Text style={st.wordEn}>{THEMES_SECTION.title}</Text>
           <Text style={st.meaning}>{MORE_THEMES.join(' · ')}</Text>
         </View>
         <Text style={st.chev}>›</Text>

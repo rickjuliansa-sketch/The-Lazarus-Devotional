@@ -132,6 +132,14 @@ export const SECTIONS: Section[] = [
     planned: ['Faith and the modern world', 'The body and sexuality', 'Life, death and violence', 'Love, identity and relationships'],
   },
   {
+    key: 'society',
+    word: 'Zeitgeist',
+    meaning: 'the spirit of the age',
+    title: 'Faith & Society',
+    intro: 'Faith in public life and in the modern world: politics, government and justice, and how Christians have responded to the Enlightenment, modernism and postmodernism. Fair to different traditions, with research where it helps.',
+    planned: ['Politics and government', 'The Enlightenment, modernism and postmodernism'],
+  },
+  {
     key: 'saints',
     word: '見證',
     romanisation: 'gin3 zing3',
@@ -174,6 +182,15 @@ export const SECTIONS: Section[] = [
     planned: ['Singleness', 'Dating', 'Relationship', 'Engagement', 'Marriage (deep)', 'Family life'],
   },
   {
+    key: 'menwomen',
+    word: '陰陽',
+    romanisation: 'jam1 joeng4',
+    meaning: 'yin and yang: shade and sun',
+    title: 'Men & Women',
+    intro: 'Being a man, being a woman, and how the two belong together: Scripture, the Fathers and church history, insights from Chinese thought, and what psychology and sociology have found. Also parenthood, from waiting for a child to passing on the faith. Different Christian views are set out fairly.',
+    planned: ['Being a man', 'Being a woman', 'Man and woman together', 'Parenthood'],
+  },
+  {
     key: 'conflict',
     word: 'Versöhnung',
     meaning: 'reconciliation',
@@ -192,14 +209,14 @@ export const SECTIONS: Section[] = [
   },
 ];
 
-export const MORE_THEMES = ['Rest', 'Work', 'Money', 'Grief', 'Anxiety', 'Discernment', 'Scripture', 'Creation', 'Personality', 'Culture', 'Ministry', 'Evangelism'];
+export const MORE_THEMES = ['Church', 'Healing', 'Rest', 'Work', 'Money', 'Grief', 'Anxiety', 'Discernment', 'Scripture', 'Creation', 'Personality', 'Culture', 'Ministry', 'Evangelism'];
 
 export const THEMES_SECTION: Section = {
   key: 'themes',
   word: '',
   meaning: 'the Christian life, day to day',
   title: 'Life & Faith',
-  intro: 'The Christian life day to day: rest and work, money, grief and worry, making decisions, reading the Bible, caring for creation, how we are made, how faith meets culture, how we serve and how we share the faith.',
+  intro: 'The Christian life day to day: church and finding one, confession and counselling, rest and work, money, grief and worry, making decisions, reading the Bible, caring for creation, how we are made, how faith meets culture, how we serve and how we share the faith.',
   planned: [],
 };
 

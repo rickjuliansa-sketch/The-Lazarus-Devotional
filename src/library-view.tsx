@@ -35,7 +35,7 @@ function Row({ title, sub, onPress }: { title: string; sub?: string; onPress: ()
 
 // Display names for theme keys; a new key in the content shows up on its own,
 // capitalised, in the order it first appears.
-const THEME_LABELS: Record<string, string> = { scripture: 'Reading Scripture', creation: 'Creation & the seasons', money: 'Money & generosity' };
+const THEME_LABELS: Record<string, string> = { scripture: 'Reading Scripture', creation: 'Creation & the seasons', money: 'Money & generosity', church: 'Church', healing: 'Confession, therapy & counselling' };
 const themeLabel = (t: string, c?: SectionContent) => c?.themes?.find((x) => x.key === t)?.name ?? THEME_LABELS[t] ?? t.charAt(0).toUpperCase() + t.slice(1);
 function themeKeys(c: SectionContent): string[] {
   const keys: string[] = (c.themes ?? []).map((x) => x.key);
@@ -75,7 +75,7 @@ export function SectionItems({ sectionKey, open }: { sectionKey: string; open: (
         <View key={g.name} style={{ marginTop: 24 }}>
           <Label>{g.name}</Label>
           {g.entries.map((e) => (
-            <Row key={e.id} title={e.title} sub={e.length ? LENGTH_LABEL[e.length] : undefined} onPress={() => open({ kind: 'entry', entry: e })} />
+            <Row key={e.id} title={e.title} sub={[e.kind === 'science' ? 'Research' : '', e.length ? LENGTH_LABEL[e.length] : ''].filter(Boolean).join(' · ') || undefined} onPress={() => open({ kind: 'entry', entry: e })} />
           ))}
           {g.guides.map((x) => (
             <Row key={x.id} title={x.title} sub="Practical guide" onPress={() => open({ kind: 'guide', guide: x })} />
@@ -143,7 +143,7 @@ export function EntryView({ entry }: { entry: Entry }) {
   return (
     <View>
       <Text style={st.pageTitle} accessibilityRole="header">{entry.title}</Text>
-      {entry.length ? <Text style={st.meta}>{LENGTH_LABEL[entry.length]}</Text> : null}
+      {entry.length || entry.kind ? <Text style={st.meta}>{[entry.kind === 'science' ? 'Research' : '', entry.length ? LENGTH_LABEL[entry.length] : ''].filter(Boolean).join(' · ')}</Text> : null}
       <Rule />
       <ReadAloud
         text={() => [entry.title, entry.short_answer, 'Where it comes from.', entry.where_it_comes_from, 'Why it matters.', entry.why_it_matters, entry.other_traditions ? 'Other traditions.' : '', entry.other_traditions ?? ''].filter(Boolean).join('\n')}
