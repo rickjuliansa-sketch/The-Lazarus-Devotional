@@ -6,12 +6,13 @@ import { Body, Button, Field, Label, Note, PageHead, Reveal } from './components
 import { Rule } from './ornaments';
 import { fmtISO, KEYS, shiftISO, StoredRecord, todayISO, useRecords } from './store';
 import { colors, fonts } from './theme';
+import { byLine, myId, useSharing } from './sync/sync';
 
 export type PrayerRequest = StoredRecord & {
   text: string;
   forWhom?: string;
   addedOn: string; // "YYYY-MM-DD"
-  by: string; // who added it: "me" for now; kept for future sharing
+  by: string; // who added it: this phone's sharing id, or "me" before sharing
   status: 'praying' | 'answered' | 'archived';
   answeredOn?: string;
   answeredNote?: string;
@@ -62,6 +63,7 @@ function AnswerForm({ onSave, onCancel }: { onSave: (note: string, on: string) =
 
 function RequestCard({ r, api }: { r: PrayerRequest; api: ReturnType<typeof usePrayerRequests> }) {
   const [mode, setMode] = useState<'view' | 'menu' | 'edit' | 'answer'>('view');
+  const who = byLine(r.by, useSharing());
   if (mode === 'edit') {
     return (
       <Editor
@@ -84,7 +86,7 @@ function RequestCard({ r, api }: { r: PrayerRequest; api: ReturnType<typeof useP
         {r.forWhom ? <Text style={st.forWhom}>For {r.forWhom}</Text> : null}
         <Text style={st.text}>{r.text}</Text>
         <Text style={st.meta}>
-          Added {fmtISO(r.addedOn)}
+          Added {fmtISO(r.addedOn)}{who ? ` by ${who}` : ''}
           {r.status === 'answered' && r.answeredOn ? `  ·  answered ${fmtISO(r.answeredOn)}` : ''}
         </Text>
         {r.status === 'answered' && r.answeredNote ? <Text style={st.answer}>{r.answeredNote}</Text> : null}
@@ -110,6 +112,7 @@ function RequestCard({ r, api }: { r: PrayerRequest; api: ReturnType<typeof useP
 
 export function PrayerBulletin() {
   const api = usePrayerRequests();
+  const sharing = useSharing();
   const [adding, setAdding] = useState(false);
   const praying = api.items.filter((r) => r.status === 'praying');
   const answered = api.items.filter((r) => r.status === 'answered').sort((a, b) => (b.answeredOn ?? '').localeCompare(a.answeredOn ?? ''));
@@ -125,7 +128,7 @@ export function PrayerBulletin() {
           saveText="Add"
           onCancel={() => setAdding(false)}
           onSave={(text, forWhom) => {
-            api.add({ text, forWhom: forWhom || undefined, addedOn: todayISO(), by: 'me', status: 'praying' });
+            api.add({ text, forWhom: forWhom || undefined, addedOn: todayISO(), by: myId(), status: 'praying' });
             setAdding(false);
           }}
         />
@@ -150,7 +153,7 @@ export function PrayerBulletin() {
           </Reveal>
         </View>
       ) : null}
-      <Note>Tap a request to mark it answered, edit it or archive it. Kept on this device only.</Note>
+      <Note>Tap a request to mark it answered, edit it or archive it. {sharing.status === 'linked' ? `Shared with ${sharing.partnerName || 'your partner'}.` : 'Kept on this device only.'}</Note>
     </View>
   );
 }

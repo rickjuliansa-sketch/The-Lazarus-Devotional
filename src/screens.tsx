@@ -15,6 +15,8 @@ import { Books, booksSummary, useBooks } from './books';
 import { MusicPage } from './music';
 import { bookByName } from './bible-books';
 import { fmtISO } from './store';
+import { SharePage, sharingSummary } from './share';
+import { useSharing } from './sync/sync';
 import { readingsFor, Reading } from './readings';
 import { DailyEpistleGospel } from './lectionary-view';
 import { RemindersSettings } from './reminders-view';
@@ -407,20 +409,22 @@ export function LibraryScreen({ open, openJourney }: { open: (s: Section) => voi
 
 /* ----------------------------- Together ---------------------------- */
 
-export type TogetherPage = 'bulletin' | 'reading' | 'books' | 'journal';
-export const TOGETHER_PAGES: TogetherPage[] = ['bulletin', 'reading', 'books', 'journal'];
+export type TogetherPage = 'bulletin' | 'reading' | 'books' | 'journal' | 'share';
+export const TOGETHER_PAGES: TogetherPage[] = ['bulletin', 'reading', 'books', 'journal', 'share'];
 
 export function TogetherScreen({ page, open, top }: { page: TogetherPage | null; open: (p: TogetherPage | null) => void; top: () => void }) {
   const { items: requests } = usePrayerRequests();
   const { items: plans } = useReadingPlans();
   const { items: journal } = useJournal();
   const { items: books } = useBooks();
+  const sharing = useSharing();
   const back = <BackButton text="Together" onPress={() => open(null)} />;
 
   if (page === 'bulletin') return <View>{back}<View style={{ marginTop: 10 }}><PrayerBulletin /></View></View>;
   if (page === 'reading') return <ReadingTogether top={top} exit={() => open(null)} />;
   if (page === 'books') return <Books top={top} exit={() => open(null)} />;
   if (page === 'journal') return <View>{back}<View style={{ marginTop: 10 }}><Journal /></View></View>;
+  if (page === 'share') return <View>{back}<View style={{ marginTop: 10 }}><SharePage /></View></View>;
 
   const firstPlan = plans[0];
   const firstBook = firstPlan ? bookByName(firstPlan.book) : undefined;
@@ -440,7 +444,8 @@ export function TogetherScreen({ page, open, top }: { page: TogetherPage | null;
       <PrayRow title="Reading together" sub={planLine} onPress={() => open('reading')} />
       <PrayRow title="Books" sub={booksSummary(books)} onPress={() => open('books')} />
       <PrayRow title="Journal" sub={lastEntry ? `${journal.length} ${journal.length === 1 ? 'entry' : 'entries'} · last on ${fmtISO(lastEntry.date)}` : 'Short dated entries, kept private'} onPress={() => open('journal')} />
-      <View style={{ marginTop: 8 }}><Note center>Everything here is kept on this device.</Note></View>
+      <PrayRow title="Share with your partner" sub={sharingSummary(sharing)} onPress={() => open('share')} />
+      <View style={{ marginTop: 8 }}><Note center>{sharing.status === 'linked' ? 'The journal stays on this phone. Everything else here is shared.' : 'Everything here is kept on this device.'}</Note></View>
     </View>
   );
 }

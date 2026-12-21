@@ -1,0 +1,76 @@
+rules_version = '2';
+
+// Safety rules for sharing Together between two phones (src/sync/sync.ts).
+// Publish these in the Firebase console: Firestore Database → Rules → paste → Publish.
+//
+// - A space holds at most two people. Only its members can read or write it.
+// - Someone joins only with a valid, unexpired invite code for that space.
+// - Invite codes cannot be listed or searched, only looked up by the exact code.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function spaceDoc(space) {
+      return get(/databases/$(database)/documents/spaces/$(space));
+    }
+
+    function isMember(space) {
+      return signedIn() && request.auth.uid in spaceDoc(space).data.members;
+    }
+
+    function changedOnly(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+
+    match /spaces/{space} {
+      allow get: if signedIn() && request.auth.uid in resource.data.members;
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['members', 'names', 'created'])
+        && request.resource.data.members == [request.auth.uid];
+
+      allow update: if signedIn() && (
+        // A member changes the name they are shown by.
+        (request.auth.uid in resource.data.members
+          && changedOnly(['names']))
+        // A member leaves.
+        || (request.auth.uid in resource.data.members
+          && changedOnly(['members', 'names'])
+          && request.resource.data.members == resource.data.members.removeAll([request.auth.uid]))
+        // Someone joins with a valid invite code for this space.
+        || (!(request.auth.uid in resource.data.members)
+          && resource.data.members.size() < 2
+          && changedOnly(['members', 'names', 'joinCode'])
+          && request.resource.data.members == resource.data.members.concat([request.auth.uid])
+          && exists(/databases/$(database)/documents/invites/$(request.resource.data.joinCode))
+          && get(/databases/$(database)/documents/invites/$(request.resource.data.joinCode)).data.space == space
+          && get(/databases/$(database)/documents/invites/$(request.resource.data.joinCode)).data.expires > request.time)
+      );
+
+      match /records/{record} {
+        allow read: if isMember(space);
+        allow write: if isMember(space)
+          && request.resource.data.keys().hasOnly(['key', 'id', 'updatedAt', 'deleted', 'by', 'data'])
+          && request.resource.data.key in ['prayer-requests', 'reading-plans', 'books']
+          && record == request.resource.data.key + '~' + request.resource.data.id
+          && (!('data' in request.resource.data) || request.resource.data.data.size() < 200000);
+      }
+    }
+
+    match /invites/{code} {
+      allow get: if signedIn();
+      allow create: if signedIn()
+        && code.size() == 8
+        && request.resource.data.keys().hasOnly(['space', 'by', 'expires'])
+        && request.resource.data.by == request.auth.uid
+        && isMember(request.resource.data.space)
+        && request.resource.data.expires < request.time + duration.value(2, 'd');
+      allow delete: if signedIn()
+        && (resource.data.by == request.auth.uid || isMember(resource.data.space));
+    }
+  }
+}

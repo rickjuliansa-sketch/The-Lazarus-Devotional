@@ -1,5 +1,6 @@
 // A shared book list: books to read, being read and read, each with dated
-// notes, plus a shelf of recommendations to add from. Kept on this device.
+// notes, plus a shelf of recommendations to add from. Shared with a linked
+// partner's phone (src/sync/sync.ts), otherwise kept on this device.
 
 import React, { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
@@ -8,6 +9,7 @@ import { RECOMMENDED } from './book-list';
 import { Rule } from './ornaments';
 import { fmtISO, KEYS, newId, StoredRecord, todayISO, useRecords } from './store';
 import { colors, fonts } from './theme';
+import { useSharing } from './sync/sync';
 
 export type BookStatus = 'want' | 'reading' | 'read';
 export type BookNote = { id: string; date: string; text: string };
@@ -88,6 +90,7 @@ function BookDetail({ book, api, close }: { book: Book; api: ReturnType<typeof u
 
 export function Books({ exit, top }: { exit: () => void; top: () => void }) {
   const api = useBooks();
+  const sharing = useSharing();
   const [tab, setTab] = useState<'ours' | 'recommended'>(api.items.length ? 'ours' : 'recommended');
   const [openId, setOpenId] = useState<string | null>(null);
   const [title, setTitle] = useState('');
@@ -169,7 +172,7 @@ export function Books({ exit, top }: { exit: () => void; top: () => void }) {
           <Note>Recommendations from across the churches: Orthodox, evangelical, Anglican and the early Fathers.</Note>
         </View>
       )}
-      <Note>Kept on this device.</Note>
+      <Note>{sharing.status === 'linked' ? `Shared with ${sharing.partnerName || 'your partner'}.` : 'Kept on this device.'}</Note>
     </View>
   );
 }
