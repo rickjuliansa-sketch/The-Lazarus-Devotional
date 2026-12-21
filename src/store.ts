@@ -24,10 +24,15 @@ export const KEYS = {
   readingPlans: 'reading-plans',
   books: 'books',
   sharing: 'sharing',
+  calendar: 'calendar', // shared: events the partner may see (full, or as "Busy")
+  calendarPrivate: 'calendar-private', // this phone only: private events and the details of "Busy" ones
+  memories: 'memories', // shared: dates we logged, with notes and photos (photos: src/our-calendar/photos.ts)
+  locations: 'locations', // shared: "where I am", one record per person, only when they tap Share
+  couple: 'couple', // shared: "together since" and other settings for the two of you
 } as const;
 
-/** Lists that two linked phones share. Journal and names stay on this device. */
-export const SHARED_KEYS: readonly string[] = [KEYS.prayerRequests, KEYS.readingPlans, KEYS.books];
+/** Lists that two linked phones share. Journal, names and private calendar events stay on this device. */
+export const SHARED_KEYS: readonly string[] = [KEYS.prayerRequests, KEYS.readingPlans, KEYS.books, KEYS.calendar, KEYS.memories, KEYS.locations, KEYS.couple];
 
 type WriteHook = (key: string, prev: unknown, next: unknown) => void;
 let writeHook: WriteHook | null = null;
@@ -77,6 +82,13 @@ async function put<T>(key: string, value: T): Promise<void> {
   } catch {
     // Storage full or unavailable: the value still lives in memory for this session.
   }
+}
+
+/** Hear about every change to one key (local or from the partner). Returns a stop function. */
+export function subscribe(key: string, f: (v: unknown) => void): () => void {
+  if (!listeners.has(key)) listeners.set(key, new Set());
+  listeners.get(key)!.add(f);
+  return () => listeners.get(key)?.delete(f);
 }
 
 /**
@@ -143,7 +155,7 @@ export function useRecords<T extends StoredRecord>(key: string) {
   const update = (id: string, patch: Partial<T>) =>
     setItems((xs) => xs.map((x) => (x.id === id ? { ...x, ...patch, updatedAt: nowISO() } : x)));
   const remove = (id: string) => setItems((xs) => xs.filter((x) => x.id !== id));
-  return { items, add, update, remove, ready };
+  return { items, add, update, remove, ready, setItems };
 }
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
