@@ -2,10 +2,10 @@
 // journal, reading plans, settings). Everything stays on this device: AsyncStorage
 // on phones, localStorage on the web.
 //
-// SYNC: all reads and writes go through this file. A future sync layer (for
-// example, sharing the prayer bulletin between two phones) can be added here in
-// one place: listen in `write`, merge remote records in `load`, using each
-// record's `id` and `updatedAt`.
+// SYNC: all reads and writes go through this file. The shared parts of Together
+// (see SHARED_KEYS) are also sent to the couple's private online space by
+// src/sync/sync.ts, which listens here through `onLocalWrite` and puts the
+// partner's changes back with `applyRemote`.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -23,7 +23,19 @@ export const KEYS = {
   journal: 'journal',
   readingPlans: 'reading-plans',
   books: 'books',
+  sharing: 'sharing',
 } as const;
+
+/** Lists that two linked phones share. Journal and names stay on this device. */
+export const SHARED_KEYS: readonly string[] = [KEYS.prayerRequests, KEYS.readingPlans, KEYS.books];
+
+type WriteHook = (key: string, prev: unknown, next: unknown) => void;
+let writeHook: WriteHook | null = null;
+
+/** The sync layer registers here to hear about every local change. */
+export function onLocalWrite(hook: WriteHook | null): void {
+  writeHook = hook;
+}
 
 const cache = new Map<string, unknown>();
 const listeners = new Map<string, Set<(v: unknown) => void>>();
@@ -41,6 +53,23 @@ export async function load<T>(key: string, initial: T): Promise<T> {
 }
 
 export async function write<T>(key: string, value: T): Promise<void> {
+  const prev = cache.get(key);
+  await put(key, value);
+  if (writeHook) {
+    try {
+      writeHook(key, prev, value);
+    } catch {
+      // Sharing problems never stop the app from saving on this device.
+    }
+  }
+}
+
+/** Store a value that came from the partner's phone, without echoing it back. */
+export async function applyRemote<T>(key: string, value: T): Promise<void> {
+  await put(key, value);
+}
+
+async function put<T>(key: string, value: T): Promise<void> {
   cache.set(key, value);
   listeners.get(key)?.forEach((f) => f(value));
   try {

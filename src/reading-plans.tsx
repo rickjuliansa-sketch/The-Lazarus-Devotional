@@ -9,13 +9,14 @@ import { BackButton, Body, Button, Chip, ChipRow, Label, ListRow, Note, PageHead
 import { Rule } from './ornaments';
 import { daysBetween, fmtISO, KEYS, shiftISO, StoredRecord, todayISO, useRecords } from './store';
 import { colors, fonts } from './theme';
+import { myId } from './sync/sync';
 
 export type ReadingPlan = StoredRecord & {
   book: string;
   pace: { chapters: number; days: number }; // e.g. 1 chapter every 7 days
   startedOn: string; // "YYYY-MM-DD"
   read: Record<string, string>; // chapter number → date read
-  by: string; // "me" for now; kept for future sharing
+  by: string; // who started it: this phone's sharing id, or "me" before sharing
 };
 
 export function useReadingPlans() {
@@ -218,7 +219,7 @@ export function ReadingTogether({ top, exit }: { top: () => void; exit: () => vo
         <NewPlan
           onCancel={() => setCreating(false)}
           onCreate={(book, pace) => {
-            const p = api.add({ book, pace, startedOn: todayISO(), read: {}, by: 'me' });
+            const p = api.add({ book, pace, startedOn: todayISO(), read: {}, by: myId() });
             setCreating(false);
             setOpenId(p.id);
             top();

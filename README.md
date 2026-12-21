@@ -15,6 +15,26 @@ The same code also runs in a web browser, which is how previews are made.
 
 Design spec: `docs/design.md`.
 
+## Sharing Together between two phones
+
+Together → **Share with your partner** links two phones. The prayer bulletin, reading
+plans and books (with notes) then update on both phones within seconds; the journal and
+names list never leave the phone. One phone taps *Invite my partner* and gets an 8-letter
+code (one use, 24 hours); the other taps *I have a code*.
+
+- Engine: `src/sync/sync.ts` (Firebase anonymous sign-in + Cloud Firestore). Each record is
+  one document in `spaces/{space}/records`; the newer `updatedAt` wins; deletes leave a
+  marker. The app's own copy (`src/store.ts`) still opens offline; offline changes are
+  sent when back online. Which lists are shared: `SHARED_KEYS` in `src/store.ts`.
+- Security: `firestore.rules` (a space has at most two members; only members can read
+  or write it; joining needs a valid invite code; codes can't be listed).
+- Switching it on: create a Firebase project, enable Anonymous sign-in, create a
+  Firestore database, publish `firestore.rules`, register a web app and paste its
+  `firebaseConfig` into `src/sync/config.ts`. Until then the app keeps everything on the
+  phone and the Share page says sharing isn't switched on.
+- Testing locally: the Firebase emulators (`firebase emulators:start --only firestore,auth`)
+  with `connectAuthEmulator` / `connectFirestoreEmulator` added in `firebase()` in `sync.ts`.
+
 ## Sources and licences
 
 - Old Testament: the Modern Brenton English Septuagint (CC0): Brenton's 1844
