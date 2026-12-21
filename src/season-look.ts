@@ -43,21 +43,18 @@ export type Look = {
 
 const P: Record<string, Art | null> = {
   winter: { src: require('../assets/seasons/winter.jpg'), credit: 'Ivan Shishkin, Winter (1890). Public domain.' },
-  // Still to download (Wikimedia rate limits): Shishkin, Winter in the Forest (Hoarfrost);
-  // Levitan, March; Savrasov, The Rooks Have Come Back; Shishkin, Rye; Levitan, Golden Autumn.
-  frost: null,
-  march: null,
-  spring: null,
-  summer: null,
-  autumn: null,
+  frost: { src: require('../assets/seasons/winter-frost.jpg'), credit: 'Ivan Shishkin, Winter in the Forest (Hoarfrost) (1877). Public domain.' },
+  march: { src: require('../assets/seasons/march.jpg'), credit: 'Isaac Levitan, March (1895). Public domain.' },
+  spring: { src: require('../assets/seasons/spring.jpg'), credit: 'Alexei Savrasov, The Rooks Have Come Back (1871). Public domain.' },
+  summer: { src: require('../assets/seasons/summer.jpg'), credit: 'Ivan Shishkin, Rye (1878). Public domain.' },
+  autumn: { src: require('../assets/seasons/autumn.jpg'), credit: 'Isaac Levitan, Golden Autumn (1895). Public domain.' },
 };
-P.frost = P.winter;
 
 const I: Record<string, Icon | undefined> = {
   nativity: { name: 'The Nativity of Christ', src: require('../assets/seasons/icon-nativity.jpg'), credit: 'Nativity, Annunciation Cathedral, Moscow Kremlin (c. 1405). Public domain.' },
-  // Still to download: Baptism, Entry into Jerusalem, Crucifixion, Descent into Hades,
-  // Transfiguration (Annunciation Cathedral festal row).
-  theophany: undefined,
+  // Still to find (file names on Commons were wrong): Entry into Jerusalem, Crucifixion,
+  // Descent into Hades, Transfiguration.
+  theophany: { name: 'The Baptism of Christ', src: require('../assets/seasons/icon-theophany.jpg'), credit: 'Baptism, Annunciation Cathedral, Moscow Kremlin (c. 1405). Public domain.' },
   palms: undefined,
   crucifixion: undefined,
   pascha: undefined,
