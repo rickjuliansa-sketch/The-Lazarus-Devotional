@@ -364,7 +364,7 @@ export function LibraryScreen({ open, openJourney }: { open: (s: Section) => voi
     <View>
       <View style={{ alignItems: 'center' }}>
         <Label center>The Library</Label>
-        <Text style={st.pageTitle} accessibilityRole="header">Eight sections</Text>
+        <Text style={st.pageTitle} accessibilityRole="header">Read and go deeper</Text>
       </View>
       <Rule />
       {SECTIONS.map((x, i) => (
