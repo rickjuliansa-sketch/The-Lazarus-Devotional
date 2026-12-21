@@ -56,12 +56,12 @@ P.frost = P.winter;
 const I: Record<string, Icon | undefined> = {
   nativity: { name: 'The Nativity of Christ', src: require('../assets/seasons/icon-nativity.jpg'), credit: 'Nativity, Annunciation Cathedral, Moscow Kremlin (c. 1405). Public domain.' },
   // Still to download: Baptism, Entry into Jerusalem, Crucifixion, Descent into Hades,
-  // Transfiguration (Annunciation Cathedral festal row) and Rublev's Trinity.
+  // Transfiguration (Annunciation Cathedral festal row).
   theophany: undefined,
   palms: undefined,
   crucifixion: undefined,
   pascha: undefined,
-  trinity: undefined,
+  trinity: { name: 'The Holy Trinity', src: require('../assets/seasons/icon-trinity.jpg'), credit: 'The Trinity, Andrei Rublev (c. 1411–1425), Tretyakov Gallery. Public domain.' },
   transfiguration: undefined,
 };
 

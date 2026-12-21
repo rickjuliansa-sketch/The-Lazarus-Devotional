@@ -11,6 +11,7 @@ stored in `assets/seasons/`. Which season uses which picture is set in
 |---|---|---|---|---|---|
 | `winter.jpg` | Winter | Ivan Shishkin (1832–1898), 1890 | Russian Museum, St Petersburg | Public domain (PD-Art, PD-old-100) | https://commons.wikimedia.org/wiki/File:Ivan_Shishkin_-_Winter.JPG |
 | `icon-nativity.jpg` | The Nativity of Christ (festal row) | Unknown iconographer, c. 1405 (formerly attributed to Andrei Rublev) | Annunciation Cathedral, Moscow Kremlin | Public domain (PD-Art, PD-old-100) | https://commons.wikimedia.org/wiki/File:Nativity_(15th_c.,_Annunciation_Cathedral_in_Moscow).jpg |
+| `icon-trinity.jpg` | The Trinity (Hospitality of Abraham) | Andrei Rublev (c. 1360–c. 1430), c. 1411–1425 | Tretyakov Gallery, Moscow | Public domain (PD-Art, PD-old-100) | https://commons.wikimedia.org/wiki/File:Angelsatmamre-trinity-rublev-1410.jpg |
 
 ## Chosen, still to download
 
@@ -29,4 +30,3 @@ arrive, their seasons show a drawn scene in the season's colours instead.
 | `icon-crucifixion.jpg` | The Crucifixion (festal row) | as above, c. 1405 | Annunciation Cathedral, Moscow Kremlin | Public domain (PD-Art, PD-old-100) | https://commons.wikimedia.org/wiki/File:Crucifixion_(15th_c.,_Annunciation_Cathedral_in_Moscow).jpg |
 | `icon-pascha.jpg` | The Descent into Hades (Resurrection, festal row) | as above, c. 1405 | Annunciation Cathedral, Moscow Kremlin | Public domain (PD-Art, PD-old-100) | https://commons.wikimedia.org/wiki/File:Descent_into_Hell_(15th_c.,_Annunciation_Cathedral_in_Moscow).jpg |
 | `icon-transfiguration.jpg` | The Transfiguration (festal row) | as above, c. 1405 | Annunciation Cathedral, Moscow Kremlin | Public domain (PD-Art, PD-old-100) | https://commons.wikimedia.org/wiki/File:Transfiguration_(15th_c.,_Annunciation_Cathedral_in_Moscow).jpg |
-| `icon-trinity.jpg` | The Trinity (Hospitality of Abraham) | Andrei Rublev (c. 1360–c. 1430), c. 1411–1425 | Tretyakov Gallery, Moscow | Public domain (PD-Art, PD-old-100) | https://commons.wikimedia.org/wiki/File:Angelsatmamre-trinity-rublev-1410.jpg |
