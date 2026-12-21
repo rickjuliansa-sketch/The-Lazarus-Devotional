@@ -2,6 +2,8 @@ name: Fetch public-domain images
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 */3 * * *"
   push:
     paths:
       - scripts/images.json
@@ -22,6 +24,7 @@ jobs:
           python-version: "3.12"
       - run: pip install pillow
       - run: python scripts/fetch-images.py
+        continue-on-error: true
       - name: Commit new images
         run: |
           git config user.name "github-actions[bot]"

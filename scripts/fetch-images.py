@@ -16,21 +16,25 @@ def commons_url(name):
     return f"https://upload.wikimedia.org/wikipedia/commons/{h[0]}/{h[:2]}/{urllib.parse.quote(name)}"
 
 def get(url):
-    for attempt in range(6):
+    for attempt in range(4):
         try:
             return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90).read()
         except urllib.error.HTTPError as e:
             if e.code not in (429, 503):
                 print("  HTTP", e.code); return None
-            wait = min(int(e.headers.get("Retry-After") or 30), 300) + 10 * attempt
+            wait = min(int(e.headers.get("Retry-After") or 30), 120) + 10 * attempt
             print(f"  {e.code}, waiting {wait}s"); time.sleep(wait)
     return None
 
+START = time.time()
+BUDGET = 45 * 60  # stop before the job times out, so saved files get committed
 ok = failed = 0
 for item in json.load(open("scripts/images.json", encoding="utf-8"))["images"]:
     dest = item["dest"]
     if os.path.exists(dest):
         continue
+    if time.time() - START > BUDGET:
+        print("time budget used up; the rest next run"); break
     url = item.get("url") or commons_url(item["commons"])
     print("fetch", dest)
     data = get(url)
