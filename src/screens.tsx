@@ -22,7 +22,9 @@ import { EntryView, GuideView, LibraryItem, SaintBody, SaintView, SectionItems, 
 import { MORE_THEMES, saintsFor, Section, sectionTitle, SECTIONS, THEMES_SECTION, WEEKDAY_REFLECTIONS } from './content';
 import { BackButton, Body, Label, Note, PageHead, Panel, Passage, Reveal, Station, TextLink, Title, TrisagionPrayers } from './components';
 import { CandleGlow, Halo, OrthodoxCross, Rule, SeasonMotif } from './ornaments';
-import { colors, fonts, glow, seasonColor, type } from './theme';
+import { colors, fonts, glow, type } from './theme';
+import { useLook } from './season-art';
+import { lookFor, LookKey } from './season-look';
 
 function useNow(): Date {
   const [now, setNow] = useState(new Date());
@@ -37,6 +39,29 @@ const Prayers = () => <TrisagionPrayers />;
 
 const CLOSING = TRISAGION[TRISAGION.length - 1];
 
+/** Looks that belong to a Church season or feast (not just the time of year). */
+const CHURCH_LOOKS: LookKey[] = ['advent', 'nativity', 'theophany', 'lent', 'holyweek', 'pascha', 'pentecost', 'transfiguration'];
+
+/** The coloured line under calendar days, explained: one entry per Church season in the month. */
+function SeasonKey({ days }: { days: YMD[] }) {
+  const seen = new Map<string, { title: string; accent: string }>();
+  for (const d of days) {
+    const look = lookFor(dayInfo(d));
+    if (CHURCH_LOOKS.includes(look.key) && !seen.has(look.key)) seen.set(look.key, { title: look.title, accent: look.accent });
+  }
+  if (!seen.size) return null;
+  return (
+    <View style={st.seasonKey}>
+      {[...seen.entries()].map(([k, v]) => (
+        <View key={k} style={st.seasonKeyItem}>
+          <View style={[st.seasonKeyLine, { backgroundColor: v.accent }]} />
+          <Text style={[st.seasonKeyText, { color: v.accent }]}>{v.title}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
 /* ------------------------------ Today ------------------------------ */
 
 export function TodayScreen({ date, setDate, openCalendar, openJourney, openInvitation }: { date: YMD; setDate: (d: YMD) => void; openCalendar: () => void; openJourney: (j: Journey, day: number) => void; openInvitation: (inv: Invitation) => void }) {
@@ -46,7 +71,7 @@ export function TodayScreen({ date, setDate, openCalendar, openJourney, openInvi
   const hour = currentHour(now);
   const saints = saintsFor(day.julian.m, day.julian.d);
   const reflection = WEEKDAY_REFLECTIONS[day.weekday];
-  const accent = seasonColor(day.season);
+  const accent = useLook().accent;
   const journey = journeyDayFor(day);
   const invitation = invitationFor(day);
   const { items: names } = useNames();
@@ -151,9 +176,6 @@ function DateHeading({ day, isToday, accent, onMove, onCalendar }: { day: DayInf
       </View>
       <Arrow dir="‹" label="Previous day" onPress={() => onMove(-1)} />
       <View style={{ flex: 1, alignItems: 'center' }}>
-        <View style={{ marginBottom: 10 }}>
-          <SeasonMotif day={day} size={60} />
-        </View>
         <Pressable
           onPress={onCalendar}
           accessibilityRole="button"
@@ -518,6 +540,8 @@ export function CalendarScreen({ pick }: { pick: (d: YMD) => void }) {
           const info = dayInfo(c);
           const today = c.d === t.d && c.m === t.m && c.y === t.y;
           const feast = saintsFor(info.julian.m, info.julian.d).length > 0;
+          const look = lookFor(info);
+          const churchSeason = CHURCH_LOOKS.includes(look.key);
           return (
             <Pressable
               key={i}
@@ -531,10 +555,12 @@ export function CalendarScreen({ pick }: { pick: (d: YMD) => void }) {
               <View style={{ height: 12, justifyContent: 'center' }}>
                 {feast ? <OrthodoxCross size={10} color={colors.goldText} weight={2} /> : null}
               </View>
+              <View style={[st.cellSeason, churchSeason && { backgroundColor: look.accent }]} />
             </Pressable>
           );
         })}
       </View>
+      <SeasonKey days={cells.filter((c): c is YMD => !!c)} />
       <Note center>Large number: civil date. Small number: Old Calendar. A small cross marks a saint in this preview. Tap a day to open it.</Note>
       <Rule mark="diamond" />
       <Station label={`Pascha ${ym.y}`}>
@@ -582,6 +608,11 @@ const st = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
   gridHead: { width: `${100 / 7}%`, textAlign: 'center', fontFamily: fonts.caps, fontSize: 12, color: colors.creamSoft, paddingVertical: 8 },
   cell: { width: `${100 / 7}%`, alignItems: 'center', paddingTop: 6, paddingBottom: 2, minHeight: 58 },
+  cellSeason: { width: 18, height: 2, borderRadius: 1, marginTop: 2, opacity: 0.9 },
+  seasonKey: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', marginTop: 10, marginBottom: 2 },
+  seasonKeyItem: { flexDirection: 'row', alignItems: 'center', marginHorizontal: 9, marginVertical: 3 },
+  seasonKeyLine: { width: 18, height: 2, borderRadius: 1, marginRight: 7 },
+  seasonKeyText: { fontFamily: fonts.italic, fontSize: 14.5 },
   cellToday: { backgroundColor: colors.goldLeaf, borderWidth: 1, borderColor: colors.gold },
   cellG: { fontFamily: fonts.bodyMedium, fontSize: 19, color: colors.cream },
   cellJ: { fontFamily: fonts.body, fontSize: 12, color: colors.ember, marginTop: -2 },

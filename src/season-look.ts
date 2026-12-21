@@ -1,0 +1,170 @@
+// The seasonal look of the whole app: which picture, icon, colours and falling
+// particles suit the day. The candlelit base (theme.ts) never changes; a look is
+// layered on top of it. Church seasons come first (Nativity, Theophany, Lent,
+// Holy Week, Pascha, Pentecost), then the time of year in the northern hemisphere.
+// Image credits live in docs/image-credits.md.
+import { ImageSourcePropType, Platform } from 'react-native';
+import { DayInfo, gregorianToJDN } from './calendar';
+
+export type LookKey =
+  | 'advent' | 'nativity' | 'theophany' | 'winter' | 'lent' | 'holyweek'
+  | 'pascha' | 'pentecost' | 'spring' | 'summer' | 'transfiguration' | 'autumn';
+
+export type Particle = 'snow' | 'stars' | 'petals' | 'leaves' | 'fireflies' | 'motes' | null;
+
+export type Art = { src: ImageSourcePropType; credit: string };
+export type Icon = Art & { name: string };
+
+export type Look = {
+  key: LookKey;
+  /** Shown large on the Today picture. */
+  title: string;
+  /** A short line beneath it. */
+  line: string;
+  /** The time of year, for the small header line ("Winter"). */
+  nature: string;
+  /** null while a picture is not available yet: a drawn scene stands in. */
+  painting: Art | null;
+  icon?: Icon;
+  /** Text-safe accent on the dark ground (season line, labels, active tab). */
+  accent: string;
+  /** A deeper version for fills and rules. */
+  deep: string;
+  /** Colour washed over the top of every page, fading into the candlelit night. */
+  wash: string;
+  particle: Particle;
+  /** The star of Bethlehem shines over the picture. */
+  star?: boolean;
+  /** Where to focus the painting when it is cropped (0 = top, 1 = bottom). */
+  focusY?: number;
+};
+
+/* ------------------------------ Pictures ----------------------------- */
+
+const P: Record<string, Art | null> = {
+  winter: { src: require('../assets/seasons/winter.jpg'), credit: 'Ivan Shishkin, Winter (1890). Public domain.' },
+  // Still to download (Wikimedia rate limits): Shishkin, Winter in the Forest (Hoarfrost);
+  // Levitan, March; Savrasov, The Rooks Have Come Back; Shishkin, Rye; Levitan, Golden Autumn.
+  frost: null,
+  march: null,
+  spring: null,
+  summer: null,
+  autumn: null,
+};
+P.frost = P.winter;
+
+const I: Record<string, Icon | undefined> = {
+  nativity: { name: 'The Nativity of Christ', src: require('../assets/seasons/icon-nativity.jpg'), credit: 'Nativity, Annunciation Cathedral, Moscow Kremlin (c. 1405). Public domain.' },
+  // Still to download: Baptism, Entry into Jerusalem, Crucifixion, Descent into Hades,
+  // Transfiguration (Annunciation Cathedral festal row) and Rublev's Trinity.
+  theophany: undefined,
+  palms: undefined,
+  crucifixion: undefined,
+  pascha: undefined,
+  trinity: undefined,
+  transfiguration: undefined,
+};
+
+/* ------------------------------- Looks ------------------------------- */
+
+const LOOKS: Record<LookKey, Look> = {
+  advent: {
+    key: 'advent', title: 'The Nativity Fast', line: 'Waiting in the dark for the Light.', nature: 'Winter',
+    painting: P.winter, icon: I.nativity, accent: '#A9C4E4', deep: '#2A3A52', wash: '#1C2A3E', particle: 'snow', focusY: 0.55, star: true,
+  },
+  nativity: {
+    key: 'nativity', title: 'Christ is born!', line: 'Glorify him! The twelve days of Christmas.', nature: 'Winter',
+    painting: P.winter, icon: I.nativity, accent: '#F0C566', deep: '#7A1E26', wash: '#3A1418', particle: 'stars', focusY: 0.55, star: true,
+  },
+  theophany: {
+    key: 'theophany', title: 'Theophany', line: 'The waters of the Jordan, and the Spirit as a dove.', nature: 'Winter',
+    painting: P.frost, icon: I.theophany, accent: '#9FD0E0', deep: '#1F4250', wash: '#14303A', particle: 'snow', focusY: 0.5,
+  },
+  winter: {
+    key: 'winter', title: 'Winter', line: 'The quiet of snow, and a candle in the window.', nature: 'Winter',
+    painting: P.frost, accent: '#B4C8DE', deep: '#2C3A4C', wash: '#1A2533', particle: 'snow', focusY: 0.5,
+  },
+  lent: {
+    key: 'lent', title: 'Great Lent', line: 'The bright sadness. Snow melting, the first light of spring.', nature: 'Late winter',
+    painting: P.march, accent: '#C3A6D6', deep: '#3B2A4C', wash: '#241A30', particle: 'motes', focusY: 0.6,
+  },
+  holyweek: {
+    key: 'holyweek', title: 'Holy Week', line: 'Behold, the Bridegroom comes at midnight.', nature: 'Spring',
+    painting: P.march, icon: I.crucifixion, accent: '#D88A8A', deep: '#4A1A22', wash: '#2A0E14', particle: null, focusY: 0.6,
+  },
+  pascha: {
+    key: 'pascha', title: 'Christ is risen!', line: 'Truly he is risen! Spring and the empty tomb.', nature: 'Spring',
+    painting: P.spring, icon: I.pascha, accent: '#F08A70', deep: '#8A1E24', wash: '#3A1210', particle: 'petals', focusY: 0.5,
+  },
+  pentecost: {
+    key: 'pentecost', title: 'Pentecost', line: 'Green branches and the coming of the Holy Spirit.', nature: 'Early summer',
+    painting: P.summer, icon: I.trinity, accent: '#A9CC84', deep: '#2E4A22', wash: '#18261A', particle: 'petals', focusY: 0.5,
+  },
+  spring: {
+    key: 'spring', title: 'Spring', line: 'The earth wakes; the rooks come back.', nature: 'Spring',
+    painting: P.spring, accent: '#B9D08E', deep: '#34482A', wash: '#1C2618', particle: 'petals', focusY: 0.5,
+  },
+  summer: {
+    key: 'summer', title: 'Summer', line: 'Long light over the fields of rye.', nature: 'Summer',
+    painting: P.summer, accent: '#E3C36A', deep: '#4E4018', wash: '#2A2410', particle: 'fireflies', focusY: 0.55,
+  },
+  transfiguration: {
+    key: 'transfiguration', title: 'The Transfiguration', line: 'Light on the mountain; fruit and grain blessed.', nature: 'Late summer',
+    painting: P.summer, icon: I.transfiguration, accent: '#F2D27A', deep: '#5A4618', wash: '#2E2610', particle: 'fireflies', focusY: 0.55,
+  },
+  autumn: {
+    key: 'autumn', title: 'Autumn', line: 'Golden leaves, and the harvest gathered in.', nature: 'Autumn',
+    painting: P.autumn, accent: '#E8A05A', deep: '#5A2E12', wash: '#2E1A0C', particle: 'leaves', focusY: 0.55,
+  },
+};
+
+export const LOOK_KEYS = Object.keys(LOOKS) as LookKey[];
+
+/** The look for a day: Church season first, then the time of year (civil month). */
+export function lookFor(day: DayInfo): Look {
+  return LOOKS[lookKeyFor(day)];
+}
+
+function lookKeyFor(day: DayInfo): LookKey {
+  const override = previewOverride();
+  if (override) return override;
+  const { m, d } = day.julian;
+  const fromPascha = day.jdn - gregorianToJDN(day.pascha);
+  switch (day.season) {
+    case 'Lazarus Saturday':
+    case 'Palm Sunday':
+      return 'holyweek';
+    case 'Holy Week': return 'holyweek';
+    case 'Great Lent': return 'lent';
+    case 'Pascha':
+    case 'Bright Week':
+    case 'Paschal season':
+    case 'Ascension':
+      return 'pascha';
+    case 'Pentecost': return 'pentecost';
+    case 'Nativity season': return 'nativity';
+    case 'Nativity Fast': return 'advent';
+    case 'Theophany Eve (fast)': return 'theophany';
+  }
+  if (fromPascha > 39 && fromPascha <= 56) return 'pentecost';
+  if (m === 1 && d >= 6 && d <= 14) return 'theophany';
+  if (m === 8 && d >= 6 && d <= 13) return 'transfiguration';
+  const civil = day.gregorian.m;
+  if (civil === 12 || civil <= 2) return 'winter';
+  if (civil <= 5) return 'spring';
+  if (civil <= 8) return 'summer';
+  return 'autumn';
+}
+
+/** The icon of the day: the look's icon, but palms for Lazarus Saturday and Palm Sunday. */
+export function iconFor(day: DayInfo, look: Look): Look['icon'] {
+  if (day.season === 'Lazarus Saturday' || day.season === 'Palm Sunday') return I.palms;
+  return look.icon;
+}
+
+/** Web only: ?season=<look> shows another season's look, for previewing. */
+export function previewOverride(): LookKey | null {
+  if (Platform.OS !== 'web' || typeof window === 'undefined') return null;
+  const k = new URLSearchParams(window.location.search).get('season');
+  return k && k in LOOKS ? (k as LookKey) : null;
+}

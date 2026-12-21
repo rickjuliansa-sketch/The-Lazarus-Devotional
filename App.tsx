@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Platform, Pressable, ScrollView, ScrollViewInstance, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
@@ -10,7 +10,7 @@ import { CormorantGaramond_500Medium_Italic } from '@expo-google-fonts/cormorant
 import { EBGaramond_400Regular } from '@expo-google-fonts/eb-garamond/400Regular';
 import { EBGaramond_500Medium } from '@expo-google-fonts/eb-garamond/500Medium';
 import { EBGaramond_400Regular_Italic } from '@expo-google-fonts/eb-garamond/400Regular_Italic';
-import { todayYMD, YMD } from './src/calendar';
+import { dayInfo, todayYMD, YMD } from './src/calendar';
 import { Section, SECTIONS, THEMES_SECTION } from './src/content';
 import { Invitation } from './src/invitations';
 import { LibraryItem } from './src/library-view';
@@ -24,6 +24,14 @@ import { stopReading } from './src/speech';
 import { NowPlayingBar } from './src/music';
 import { TabIcon } from './src/ornaments';
 import { colors, fonts, glow } from './src/theme';
+import { Look, lookFor, previewOverride } from './src/season-look';
+import { SeasonBanner, SeasonContext, SeasonHero, SeasonParticles, SeasonWash } from './src/season-art';
+
+/** "Winter · Nativity Fast": the time of year, then the Church season or the look's title. */
+function headerSeason(look: Look, season: string | null): string {
+  const second = season ?? look.title;
+  return second === look.nature ? look.nature : `${look.nature} · ${second}`;
+}
 
 type Tab = 'today' | 'pray' | 'together' | 'library' | 'calendar';
 
@@ -83,6 +91,10 @@ export default function App() {
   const [prayPage, setPrayPage] = useState<PrayPage | null>(() => initialPage('pray', PRAY_PAGES));
   const [togetherPage, setTogetherPage] = useState<TogetherPage | null>(() => initialPage('together', TOGETHER_PAGES));
   const scroll = useRef<ScrollViewInstance>(null);
+  // The whole app wears the look of the day shown on Today (normally today).
+  const day = useMemo(() => dayInfo(date), [date]);
+  const look = useMemo(() => lookFor(day), [day]);
+  const [pageH, setPageH] = useState(0);
   const fade = useRef(new Animated.Value(1)).current;
 
   // A gentle fade whenever the page changes; any reading aloud stops.
@@ -132,7 +144,13 @@ export default function App() {
   // Calm dark ground until the fonts are ready.
   if (!loaded) return <View style={{ flex: 1, backgroundColor: colors.chrome }} />;
 
+  // A seasonal picture tops each tab's first page.
+  const rootPage =
+    (tab === 'pray' && !prayPage) || (tab === 'together' && !togetherPage) ||
+    (tab === 'library' && !section && !journey) || tab === 'calendar';
+
   return (
+    <SeasonContext.Provider value={look}>
     <SafeAreaProvider>
       <SafeAreaView style={st.root} edges={['top', 'left', 'right']}>
         <StatusBar style="light" />
@@ -140,12 +158,17 @@ export default function App() {
           <>
             <View style={st.header}>
               <Text style={st.brand} accessibilityRole="header">同行 · Walking Together</Text>
+              <Text style={[st.seasonLine, { color: look.accent }]}>{headerSeason(look, previewOverride() ? null : day.season)}</Text>
             </View>
-            <View style={st.headerRule} />
+            <View style={[st.headerRule, { borderBottomColor: look.accent }]} />
           </>
         )}
+        <View style={st.page} onLayout={(e) => setPageH(e.nativeEvent.layout.height)}>
+        {dim ? null : <SeasonWash />}
+        {dim || focus ? null : <SeasonParticles height={pageH} density={0.35} />}
         <ScrollView ref={scroll} style={[st.scroll, dim && { backgroundColor: colors.chrome }]} contentContainerStyle={st.content}>
           <Animated.View style={[st.inner, { opacity: fade }]}>
+            {tab === 'today' ? <SeasonHero day={day} /> : rootPage && !focus ? <SeasonBanner /> : null}
             {tab === 'today' && (
               <TodayScreen
                 date={date}
@@ -174,6 +197,7 @@ export default function App() {
             {tab === 'calendar' && <CalendarScreen pick={(d) => { setDate(d); go('today'); }} />}
           </Animated.View>
         </ScrollView>
+        </View>
         {focus ? null : <NowPlayingBar />}
         {focus ? null : <SafeAreaView edges={['bottom']} style={st.tabBar}>
           <View style={st.tabs} accessibilityRole="tablist">
@@ -189,7 +213,7 @@ export default function App() {
                   accessibilityLabel={label}
                   accessibilityState={{ selected: on }}
                 >
-                  <View style={[st.tabMark, on && { backgroundColor: colors.goldBright }]} />
+                  <View style={[st.tabMark, on && { backgroundColor: look.accent }]} />
                   <TabIcon name={key} color={color} />
                   <Text style={[st.tabLabel, { color }]}>{label}</Text>
                 </Pressable>
@@ -199,15 +223,18 @@ export default function App() {
         </SafeAreaView>}
       </SafeAreaView>
     </SafeAreaProvider>
+    </SeasonContext.Provider>
   );
 }
 
 const st = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.chrome },
-  header: { alignItems: 'center', justifyContent: 'center', height: 52 },
+  header: { alignItems: 'center', justifyContent: 'center', height: 58 },
+  seasonLine: { fontFamily: fonts.italic, fontSize: 13, marginTop: 1, opacity: 0.95 },
   brand: { fontFamily: fonts.caps, fontSize: 15, color: colors.goldBright, letterSpacing: 2, ...glow },
   headerRule: { height: 3, borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.gold, backgroundColor: colors.chrome, opacity: 0.8 },
-  scroll: { flex: 1, backgroundColor: colors.night },
+  page: { flex: 1, backgroundColor: colors.night },
+  scroll: { flex: 1, backgroundColor: 'transparent' },
   content: { paddingHorizontal: 22, paddingTop: 24, paddingBottom: 56 },
   inner: { width: '100%', maxWidth: 600, alignSelf: 'center' },
   tabBar: { backgroundColor: colors.chrome, borderTopWidth: 1, borderTopColor: colors.gold },
