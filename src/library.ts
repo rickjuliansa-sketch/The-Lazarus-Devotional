@@ -30,6 +30,8 @@ export type Entry = {
   read_more?: ReadMore[];
   countries?: { name: string; rank: number; summary: string }[];
   countries_note?: string;
+  at_a_glance?: { label: string; value: string }[]; // short facts for a church profile
+  compare?: { tradition: string; view: string }[]; // side-by-side views of the traditions
 };
 
 export type Guide = { id: string; title: string; theme?: string; intro: string; steps: string[] };
