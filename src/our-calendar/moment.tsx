@@ -135,7 +135,7 @@ export function MomentNudgeSetting() {
   const [s, setS] = useState<ReminderSettings | null>(null);
   useEffect(() => { loadSettings().then(setS); }, []);
   if (!remindersSupported) {
-    return <Note>In the web app there is no nudge at the surprise time: you will see the moment when you open the app. The phone-store version can nudge you.</Note>;
+    return <Note>For a nudge at the surprise time, turn on reminders in Pray → Reminders and switch on “Today’s moment”.</Note>;
   }
   if (!s) return null;
   return (

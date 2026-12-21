@@ -6,6 +6,7 @@ import { refreshReminders } from './src/reminders';
 import { KEYS, subscribe } from './src/store';
 import { clearOldLocation } from './src/our-calendar/data';
 import { sendWaitingPhotos } from './src/our-calendar/photos';
+import { sendSchedule } from './src/push';
 import { useFonts } from 'expo-font';
 import { Cinzel_600SemiBold } from '@expo-google-fonts/cinzel/600SemiBold';
 import { CormorantGaramond_600SemiBold } from '@expo-google-fonts/cormorant-garamond/600SemiBold';
@@ -105,9 +106,11 @@ export default function App() {
       clearTimeout(timer);
       timer = setTimeout(() => {
         refreshReminders().catch(() => {});
+        sendSchedule().catch(() => {});
         sendWaitingPhotos().catch(() => {});
       }, 4000);
     };
+    sendSchedule().catch(() => {}); // the web app's next 30 days of reminders, for the sender
     const stops = [KEYS.calendar, KEYS.calendarPrivate, KEYS.memories, KEYS.sharing].map((k) => subscribe(k, later));
     return () => { clearTimeout(timer); stops.forEach((f) => f()); };
   }, []);

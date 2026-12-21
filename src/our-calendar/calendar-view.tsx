@@ -421,7 +421,7 @@ function EventEditor({ cal, ev, draft, today, done }: { cal: ReturnType<typeof u
         <Note>
           {remindersSupported
             ? 'Your phone will remind you, even when the app is closed.'
-            : 'In the web app, open the event and tap “Add to my phone’s calendar”: your phone’s own calendar then gives the reminder, even when this app is closed.'}
+            : 'Turn on reminders in Pray → Reminders (once per phone), and the app reminds you, give or take 15 minutes. Or open the event and tap “Add to my phone’s calendar”.'}
         </Note>
       ) : null}
       {denied ? <Note>Reminders are turned off for this app in your phone’s settings. You can allow them there.</Note> : null}

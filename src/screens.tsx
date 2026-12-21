@@ -270,7 +270,7 @@ export function PrayScreen({ page, open, top }: { page: PrayPage | null; open: (
 
       <Rule mark="diamond" />
 
-      <Station label="Daily reminders">
+      <Station label="Reminders">
         <RemindersSettings />
       </Station>
     </View>

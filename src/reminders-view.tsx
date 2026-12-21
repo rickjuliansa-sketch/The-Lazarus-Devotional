@@ -7,30 +7,64 @@ import {
   remindersSupported, SAINT_HOURS, VERSE_HOURS,
 } from './reminders';
 import { colors, fonts } from './theme';
+import { needsHomeScreen, pushAvailable, pushIsOn, PushResult, sendSchedule, turnOffPush, turnOnPush } from './push';
+import { Button } from './components';
 
 type Kind = 'verse' | 'saint';
 
 export function RemindersSettings() {
   const [s, setS] = useState<ReminderSettings>(DEFAULT_SETTINGS);
   const [denied, setDenied] = useState(false);
+  const [web, setWeb] = useState<'checking' | 'off' | 'on'>('checking');
+  const [result, setResult] = useState<PushResult | null>(null);
 
   useEffect(() => {
     loadSettings().then(setS);
+    if (!remindersSupported) pushIsOn().then((on) => setWeb(on ? 'on' : 'off'));
   }, []);
 
   const update = async (kind: Kind, patch: Partial<ReminderSettings[Kind]>) => {
     const next = { ...s, [kind]: { ...s[kind], ...patch } };
-    if (patch.on) {
+    if (patch.on && remindersSupported) {
       const ok = await ensurePermission();
       setDenied(!ok);
       if (!ok) return;
     }
     setS(next);
     await applySettings(next);
+    if (!remindersSupported) sendSchedule().catch(() => {});
   };
 
   if (!remindersSupported) {
-    return <Body soft>Daily reminders work in the phone app (iPhone and Android). They can’t be set in this web preview.</Body>;
+    if (web === 'checking') return null;
+    if (web === 'off') {
+      return (
+        <View>
+          <Body>Get reminders on your phone: Our calendar, birthdays, today’s moment, memories, and if you like the verse and saint of the day.</Body>
+          {needsHomeScreen() || result === 'home-screen' ? (
+            <Note>On iPhone, first add the app to your home screen: in Safari tap Share, then “Add to Home Screen”. Open the app from the home screen and come back here.</Note>
+          ) : null}
+          {!pushAvailable() && !needsHomeScreen() ? (
+            <Note>This browser can’t show notifications. On iPhone use Safari (iOS 16.4 or newer) and add the app to your home screen; on Android use Chrome.</Note>
+          ) : (
+            <View style={{ marginTop: 10 }}>
+              <Button text="Turn on reminders" onPress={async () => { const r = await turnOnPush(); setResult(r); if (r === 'on') setWeb('on'); }} />
+            </View>
+          )}
+          {result === 'denied' ? <Note>Notifications are blocked for this app. You can allow them in your phone’s settings.</Note> : null}
+          {result === 'failed' ? <Note>That didn’t work just now. Check you are online and try again.</Note> : null}
+        </View>
+      );
+    }
+    return (
+      <View>
+        <Body soft>Reminders are on for this phone. Our calendar, birthdays, today’s moment and memories are included. They can arrive up to about 15 minutes early or late.</Body>
+        <Row title="Verse of the day" detail="The opening words of the day’s Gospel." on={s.verse.on} hour={s.verse.hour} hours={VERSE_HOURS} onToggle={(on) => update('verse', { on })} onHour={(hour) => update('verse', { hour })} />
+        <Row title="Saint of the day" detail="An invitation to read about the saint we remember." on={s.saint.on} hour={s.saint.hour} hours={SAINT_HOURS} onToggle={(on) => update('saint', { on })} onHour={(hour) => update('saint', { hour })} />
+        <Row title="Today’s moment" detail="A nudge at the day’s surprise time." on={!!s.moment?.on} hour={0} hours={[]} onToggle={async (on) => { const next = { ...s, moment: { on } }; setS(next); await applySettings(next); sendSchedule().catch(() => {}); }} onHour={() => {}} />
+        <Button quiet text="Turn off reminders on this phone" onPress={async () => { await turnOffPush(); setWeb('off'); }} />
+      </View>
+    );
   }
 
   return (
@@ -77,7 +111,7 @@ function Row(p: {
           accessibilityLabel={`${p.title} reminder`}
         />
       </View>
-      {p.on ? (
+      {p.on && p.hours.length ? (
         <View style={st.hours}>
           {p.hours.map((h) => (
             <Pressable

@@ -13,7 +13,7 @@ import { pericopeText, readingsForJDN } from './lectionary';
 import { saintsFor } from './content';
 import { load, KEYS } from './store';
 import { loadAllEvents, Memory } from './our-calendar/data';
-import { reminderAt, remindsMe, startsBetween } from './our-calendar/model';
+import { reminderAt, remindsMe, showTime, startsBetween } from './our-calendar/model';
 import { memoryReminders } from './our-calendar/memories-due';
 import { momentMinute } from './our-calendar/moment-time';
 
@@ -89,7 +89,7 @@ function verseFor(jdn: number): { title: string; body: string } | null {
   return { title: `Today’s ${r.kind.toLowerCase()} · ${r.display}`, body: shorten(first[2]) };
 }
 
-type Planned = { title: string; body: string; date: Date; channel: string };
+export type Planned = { title: string; body: string; date: Date; channel: string };
 const MAX_PENDING = 60;
 
 /** Cancel and re-create the next 30 days of reminders from the settings. */
@@ -101,7 +101,7 @@ export async function applySettings(s: ReminderSettings): Promise<void> {
 async function rescheduleAll(s: ReminderSettings): Promise<void> {
   if (!remindersSupported) return;
   await Notifications.cancelAllScheduledNotificationsAsync();
-  const planned: Planned[] = [...dailyReminders(s), ...(await calendarReminders()), ...(await memoryNotes())];
+  const planned = await planReminders(s);
   if (!planned.length) return;
   if (!(await Notifications.getPermissionsAsync()).granted) return;
 
@@ -109,8 +109,13 @@ async function rescheduleAll(s: ReminderSettings): Promise<void> {
     await Notifications.setNotificationChannelAsync('daily', { name: 'Daily reminders', importance: Notifications.AndroidImportance.DEFAULT });
     await Notifications.setNotificationChannelAsync('calendar', { name: 'Our calendar', importance: Notifications.AndroidImportance.HIGH });
   }
-  planned.sort((a, b) => a.date.getTime() - b.date.getTime());
   for (const p of planned.slice(0, MAX_PENDING)) await schedule(p.title, p.body, p.date, p.channel);
+}
+
+/** Every reminder for the next 30 days, soonest first (also sent to the web-push sender, src/push.ts). */
+export async function planReminders(s: ReminderSettings): Promise<Planned[]> {
+  const planned: Planned[] = [...dailyReminders(s), ...(await calendarReminders()), ...(await memoryNotes())];
+  return planned.sort((a, b) => a.date.getTime() - b.date.getTime());
 }
 
 function dailyReminders(s: ReminderSettings): Planned[] {
@@ -158,7 +163,7 @@ async function calendarReminders(): Promise<Planned[]> {
         const at = reminderAt(ev, start, min);
         const t = at.getTime();
         if (t <= now || t > horizon) continue;
-        const when = ev.allDay ? (min <= 0 ? 'Today' : min < 1440 ? 'Tomorrow' : 'Coming up') : min === 0 ? 'Now' : `At ${ev.start}`;
+        const when = ev.allDay ? (min <= 0 ? 'Today' : min < 1440 ? 'Tomorrow' : 'Coming up') : min === 0 ? 'Now' : `At ${showTime(ev.start)}`;
         out.push({ title: ev.title, body: `${when}${ev.place ? ` · ${ev.place}` : ''}`, date: at, channel: 'calendar' });
       }
     }

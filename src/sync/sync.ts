@@ -323,6 +323,23 @@ export async function removePhoto(id: string): Promise<void> {
   await deleteDoc(doc(firebase().db, 'spaces', space, PHOTOS, id)).catch(() => {});
 }
 
+/* --------------------------- Web reminders -------------------------- */
+// The web app's upcoming reminders, for the free reminder sender
+// (.github/workflows/reminders.yml). One document per phone, readable only by
+// that phone and the sender (see firestore.rules).
+
+export async function savePushQueue(data: { sub: string; items: { at: number; title: string; body: string }[] }): Promise<void> {
+  if (!FIREBASE_CONFIG) return;
+  const uid = await signIn();
+  await setDoc(doc(firebase().db, 'pushQueue', uid), { ...data, gone: false, updatedAt: nowISO() }, { merge: true });
+}
+
+export async function deletePushQueue(): Promise<void> {
+  if (!FIREBASE_CONFIG) return;
+  const uid = await signIn();
+  await deleteDoc(doc(firebase().db, 'pushQueue', uid)).catch(() => {});
+}
+
 /* ------------------------------ Actions ----------------------------- */
 
 function newCode(): string {
