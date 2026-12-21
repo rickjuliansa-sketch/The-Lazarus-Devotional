@@ -11,4 +11,11 @@
 
 import type { FirebaseOptions } from 'firebase/app';
 
-export const FIREBASE_CONFIG: FirebaseOptions | null = null;
+export const FIREBASE_CONFIG: FirebaseOptions | null = {
+  apiKey: 'AIzaSyBKOZbWgnZIQpMIEZvzL1CI0u78G204Mng',
+  authDomain: 'walking-together-950f3.firebaseapp.com',
+  projectId: 'walking-together-950f3',
+  storageBucket: 'walking-together-950f3.firebasestorage.app',
+  messagingSenderId: '978485357712',
+  appId: '1:978485357712:web:e9246363046f8b114e7c15',
+};

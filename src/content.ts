@@ -136,8 +136,8 @@ export const SECTIONS: Section[] = [
     word: 'Zeitgeist',
     meaning: 'the spirit of the age',
     title: 'Faith & Society',
-    intro: 'Faith in public life and in the modern world: politics, government and justice, and how Christians have responded to the Enlightenment, modernism and postmodernism. Fair to different traditions, with research where it helps.',
-    planned: ['Politics and government', 'The Enlightenment, modernism and postmodernism'],
+    intro: 'Faith in public life and in the modern world: politics and government, race, migration and belonging, artificial intelligence, and how Christians have responded to the Enlightenment, modernism and postmodernism. Fair to different traditions, with research where it helps.',
+    planned: ['Politics and government', 'Race, migration and belonging', 'AI and technology', 'The Enlightenment, modernism and postmodernism'],
   },
   {
     key: 'saints',
@@ -182,6 +182,15 @@ export const SECTIONS: Section[] = [
     planned: ['Singleness', 'Dating', 'Relationship', 'Engagement', 'Marriage (deep)', 'Family life'],
   },
   {
+    key: 'seasons',
+    word: '患難',
+    romanisation: 'waan6 naan6',
+    meaning: 'hardship (as in the saying: hardship shows true love)',
+    title: 'Hard Seasons',
+    intro: 'The hard seasons a couple walks through together: caring for ageing parents, disability, addiction, and grief and loss. Scripture, the Fathers and the Church\'s experience, with research where it helps, and practical steps for the days themselves.',
+    planned: ['Ageing parents', 'Disability', 'Addiction', 'Grief and loss'],
+  },
+  {
     key: 'menwomen',
     word: '陰陽',
     romanisation: 'jam1 joeng4',
@@ -189,6 +198,14 @@ export const SECTIONS: Section[] = [
     title: 'Men & Women',
     intro: 'Being a man, being a woman, and how the two belong together: Scripture, the Fathers and church history, insights from Chinese thought, and what psychology and sociology have found. Also parenthood, from waiting for a child to passing on the faith. Different Christian views are set out fairly.',
     planned: ['Being a man', 'Being a woman', 'Man and woman together', 'Parenthood'],
+  },
+  {
+    key: 'psychology',
+    word: 'Gemüt',
+    meaning: 'temperament, the heart and mind together',
+    title: 'Personality & Psychology',
+    intro: 'Personality types and what psychology has learned about the mind, emotions and love, read through a Christian lens. Research pieces are marked and cite the studies they rest on. Personality describes tendencies, never destiny.',
+    planned: ['Personality types', 'Personality in marriage', 'Mind, emotions and relationships'],
   },
   {
     key: 'conflict',

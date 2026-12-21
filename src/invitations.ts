@@ -31,7 +31,7 @@ const RULES: Rule[] = [
   { pascha: [-35, -7], why: 'For Great Lent: prayer, fasting and a fresh start.', items: [r('explorers', 'fasting'), r('themes', 'confession-and-therapy'), r('themes', 'preparing-for-a-first-confession'), r('themes', 'a-household-giving-plan'), r('family', 'feasts-and-fasts-at-home')] },
   { julian: [[3, 22], [3, 28]], why: 'For the Annunciation (25 March): Mary’s yes to God.', items: [r('theology', 'theotokos')] },
   { julian: [[8, 1], [8, 9]], why: 'For the Transfiguration (6 August): Christ’s glory, and ours in him.', items: [r('theology', 'theosis')] },
-  { julian: [[8, 10], [8, 16]], why: 'For the Dormition (15 August): how Christians face death in hope.', items: [r('theology', 'theotokos'), r('themes', 'grief-and-lament')] },
+  { julian: [[8, 10], [8, 16]], why: 'For the Dormition (15 August): how Christians face death in hope.', items: [r('theology', 'theotokos'), r('themes', 'grief-and-lament'), r('seasons', 'memory-eternal-praying-for-the-dead')] },
   { julian: [[9, 11], [9, 17]], why: 'For the Exaltation of the Cross (14 September).', items: [r('theology', 'cross-resurrection')] },
   { julian: [[12, 18], [12, 31]], why: 'For the Nativity: why God became one of us.', items: [r('theology', 'incarnation'), r('menwomen', 'parenthood-as-a-calling')] },
   { julian: [[1, 1], [1, 4]], why: 'For the Nativity season: why God became one of us.', items: [r('theology', 'incarnation')] },
@@ -77,6 +77,15 @@ const ORDINARY: InviteRef[] = [
   r('themes', 'when-to-see-a-counsellor'),
   r('society', 'reading-the-times-together'),
   r('menwomen', 'parenthood-as-a-calling'),
+  r('psychology', 'a-personality-evening-for-couples'),
+  r('seasons', 'honouring-ageing-parents'),
+  r('psychology', 'naming-feelings-together'),
+  r('society', 'the-stranger-in-scripture'),
+  r('psychology', 'what-makes-love-last-research'),
+  r('seasons', 'grieving-together-as-a-couple'),
+  r('psychology', 'introvert-and-extrovert-together'),
+  r('society', 'using-ai-wisely-at-home'),
+  r('psychology', 'a-simple-rule-of-life-for-two'),
 ];
 const ORDINARY_WHY = 'This week, something to read together.';
 
