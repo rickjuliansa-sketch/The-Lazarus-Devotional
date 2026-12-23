@@ -140,6 +140,276 @@
    "dest": "assets/saints/ephrem-the-syrian.jpg",
    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Ephrem_the_Syrian_%28mosaic_in_Nea_Moni%29.jpg",
    "kind": "icon"
+  },
+  {
+   "dest": "assets/feasts/nativity-theotokos.jpg",
+   "commons": "Nikola-Obrazopisov-Belyova-church-Nativity-of-the-Theotokos-icon-1863.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/feasts/exaltation-cross.jpg",
+   "commons": "Unknown_painter_-_Exaltation_of_the_Cross_-_WGA23497.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/feasts/entry-theotokos.jpg",
+   "commons": "Presentation_of_Mary,_II_Half_of_XIV_Century,_St_Mary_Perivleptos_Church,_Ohrid_Icon_Gallery.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/feasts/nativity.jpg",
+   "commons": "Nativity_of_christ.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/feasts/theophany.jpg",
+   "commons": "Baptism_of_Jesus_Christ,_Yemrehana_Kresos.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/feasts/meeting.jpg",
+   "commons": "The_Presentation_in_the_Temple_MET_DT242201.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/feasts/annunciation.jpg",
+   "commons": "Icon_of_the_Annunciation_from_Gomel_Region_(19th_century)_-_Gomel_Palace_and_Park_Ensemble.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/feasts/crucifixion.jpg",
+   "commons": "Coptic_Crucifixion_Icon.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/feasts/pascha.jpg",
+   "commons": "Resurrection_of_Jesus_(coptic_icon).jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/feasts/ascension.jpg",
+   "commons": "Ascension_from_Vasilyevskiy_chin_(15th_c.,_GTG).jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/feasts/transfiguration.jpg",
+   "commons": "Ethiopian_-_Leaf_from_Gunda_Gunde_Gospels_-_Walters_W85059V_-_Open_Reverse.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/feasts/dormition.jpg",
+   "commons": "Coptic_icon_of_the_Dormition_of_Virgin_Mary.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/feasts/protection.jpg",
+   "commons": "Icon_of_the_Intercession_of_the_Theotokos_from_Borba_village_(18th_century)_-_Vetka_Museum.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/feasts/trinity.jpg",
+   "commons": "Angelsatmamre-trinity-rublev-1410.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/olympias.jpg",
+   "commons": "Icon_of_Saint_Olympias_the_Deaconess.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/barbara.jpg",
+   "commons": "Piatnitsa,_Varvara,_Uliana_(14-15_c,_GTG).jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/ambrose-of-milan.jpg",
+   "commons": "Athonite_Fresco_Icon_of_Saint_Ambrose_of_Milan.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/symeon-the-stylite.jpg",
+   "commons": "Simeon_Stylites_icon_from_Svaneti_(Bernoville,_1875).JPG",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/simeon-the-stylite.jpg",
+   "commons": "Simeon_Stylites_icon_from_Svaneti_(Bernoville,_1875).JPG",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/theotokos-coptic.jpg",
+   "commons": "Coptic_-_Virgin_and_Child_-_Walters_71297.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/christ-coptic.jpg",
+   "commons": "Icon_of_friendship_luwr.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/peter-the-apostle.jpg",
+   "commons": "Saint_Peter-Sinai_(6th_Century).jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/paul-the-apostle.jpg",
+   "commons": "Apostol_Pavel_and_Arhangel_Gavriil._16th_century.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/polycarp-of-smyrna.jpg",
+   "commons": "Polycarp_of_Smyrna,_Menologion_of_Basil_II.png",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/justin-martyr.jpg",
+   "commons": "Saint_Justin_Martyr_by_Theophanes_the_Cretan.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/perpetua-and-felicity.jpg",
+   "commons": "Sanctae_Perpetua_Felicitas.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/agatha.jpg",
+   "commons": "Икона_Агафия_XIX.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/lucy-of-syracuse.jpg",
+   "commons": "Жития_Святых_(1903-1911)_-_икона_04133_Лукия.png",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/george.jpg",
+   "commons": "Icon_of_Saint_George_Great_Martyr.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/demetrius.jpg",
+   "commons": "Dimitirios_icon.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/agape-irene-chionia.jpg",
+   "commons": "Menologion_of_Basil_065.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/tatiana-of-rome.jpg",
+   "commons": "Tatiana_of_Rome_(Walters_Art_Museum_menologion)_page.jpeg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/marina-of-antioch.jpg",
+   "commons": "St.Marina_the_Martyr_holding_a_devil.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/paraskeva.jpg",
+   "commons": "Параскева_и_Двенадцать_Апостолов.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/anastasia.jpg",
+   "commons": "Martyrion_Agias_Anastasias_Dionysiou.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/forty-martyrs-of-sebaste.jpg",
+   "commons": "Hymnal,_Forty_Martyrs_of_Sebasteia,_Walters_Manuscript_W.547,_fol._73v.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/gregory-the-theologian.jpg",
+   "commons": "Gregory_of_Nazianzus.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/gregory-of-nyssa.jpg",
+   "commons": "St._Gregory_of_Nyssa,_prothesis.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/cyril-of-jerusalem.jpg",
+   "commons": "Serbian_Fresco_Icon_of_Saint_Cyril_of_Jerusalem_2.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/john-of-damascus.jpg",
+   "commons": "Athonite_Fresco_Icon_of_Saint_John_of_Damascus.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/isaac-the-syrian.jpg",
+   "commons": "Issac_Syrus_1389.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/john-climacus.jpg",
+   "commons": "The_Ladder_of_Divine_Ascent-Sinai.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/melania-the-younger.jpg",
+   "commons": "Melania_the_Younger,_nun_of_Rome_(Menologion_of_Basil_II).jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/pelagia-the-penitent.jpg",
+   "commons": "Pelagia_of_Antioch_(Menologion_of_Basil_II).jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/macarius-the-great.jpg",
+   "commons": "Macarius_the_Great.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/sabbas-the-sanctified.jpg",
+   "commons": "Sabbas_the_Sanctified_(Menologion_of_Basil_II).jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/benedict-of-nursia.jpg",
+   "commons": "Saint_Benedict_of_Nursia_Fresco._Patriarchate_of_Peć._Kosovo.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/seraphim-of-sarov.jpg",
+   "commons": "Жития_Святых_(1903-1911)_-_икона_05021_Серафим.png",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/juliana-of-lazarevo.jpg",
+   "commons": "Saint_Juliana_of_Murom.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/peter-and-fevronia.jpg",
+   "commons": "Icon_of_Murom_Saints.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/frumentius.jpg",
+   "commons": "Жития_Святых_(1903-1911)_-_икона_03302_Фрументий.png",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/gregory-the-illuminator.jpg",
+   "commons": "Անհայտ_հայ_նկարիչ,_18-րդ_դար_Սուրբ_Գրիգոր_Լուսավորիչ.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/cosmas-and-damian.jpg",
+   "commons": "Holy_Unmercenaries,_Vogatsiko_02.jpg",
+   "kind": "icon"
+  },
+  {
+   "dest": "assets/saints/gregory-palamas.jpg",
+   "commons": "Gregory_Palamas_Fresco_from_Three_Saints_Church_in_Kastoria,_1401.jpg",
+   "kind": "icon"
   }
  ]
 }
