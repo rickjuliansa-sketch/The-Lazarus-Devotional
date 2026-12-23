@@ -14,6 +14,11 @@ import { CormorantGaramond_500Medium_Italic } from '@expo-google-fonts/cormorant
 import { EBGaramond_400Regular } from '@expo-google-fonts/eb-garamond/400Regular';
 import { EBGaramond_500Medium } from '@expo-google-fonts/eb-garamond/500Medium';
 import { EBGaramond_400Regular_Italic } from '@expo-google-fonts/eb-garamond/400Regular_Italic';
+import { Marcellus_400Regular } from '@expo-google-fonts/marcellus/400Regular';
+import { Inter_500Medium } from '@expo-google-fonts/inter/500Medium';
+import { Inter_600SemiBold } from '@expo-google-fonts/inter/600SemiBold';
+import { CelestialClock, hourIndex } from './src/office';
+import { currentHour } from './src/hours';
 import { dayInfo, todayYMD, YMD } from './src/calendar';
 import { Section, SECTIONS, THEMES_SECTION } from './src/content';
 import { Invitation } from './src/invitations';
@@ -41,7 +46,7 @@ type Tab = 'today' | 'pray' | 'together' | 'library' | 'calendar';
 
 const TABS: { key: Tab; label: string }[] = [
   { key: 'today', label: 'Today' },
-  { key: 'pray', label: 'Pray' },
+  { key: 'pray', label: 'Prayer' },
   { key: 'together', label: 'Together' },
   { key: 'library', label: 'Library' },
   { key: 'calendar', label: 'Calendar' },
@@ -87,6 +92,9 @@ export default function App() {
     EBGaramond_400Regular,
     EBGaramond_500Medium,
     EBGaramond_400Regular_Italic,
+    Marcellus_400Regular,
+    Inter_500Medium,
+    Inter_600SemiBold,
   });
   const [tab, setTab] = useState<Tab>(initialTab);
   const [date, setDate] = useState<YMD>(todayYMD());
@@ -175,10 +183,10 @@ export default function App() {
         {focus ? null : (
           <>
             <View style={st.header}>
-              <Text style={st.brand} accessibilityRole="header">同行 · Walking Together</Text>
-              <Text style={[st.seasonLine, { color: look.accent }]}>{headerSeason(look, previewOverride() ? null : day.season)}</Text>
+              <CelestialClock size={26} hourIndex={hourIndex(currentHour(new Date()))} color={look.gold} />
+              <Text style={[st.brand, { color: look.gold }]} accessibilityRole="header">同行 · Walking Together</Text>
             </View>
-            <View style={[st.headerRule, { borderBottomColor: look.accent }]} />
+            <View style={[st.headerRule, { borderColor: look.hairline }]} />
           </>
         )}
         <View style={st.page} onLayout={(e) => setPageH(e.nativeEvent.layout.height)}>
@@ -186,7 +194,7 @@ export default function App() {
         {dim || focus ? null : <SeasonParticles height={pageH} density={0.35} />}
         <ScrollView ref={scroll} style={[st.scroll, dim && { backgroundColor: colors.chrome }]} contentContainerStyle={st.content}>
           <Animated.View style={[st.inner, { opacity: fade }]}>
-            {tab === 'today' ? <SeasonHero day={day} /> : rootPage && !focus ? <SeasonBanner /> : null}
+            {tab !== 'today' && rootPage && !focus ? <SeasonBanner /> : null}
             {tab === 'today' && (
               <TodayScreen
                 date={date}
@@ -195,6 +203,7 @@ export default function App() {
                 openJourney={(j, day) => openJourney(j.id, day)}
                 openInvitation={openInvitation}
                 openMoments={() => { setTogetherPage('moment'); setTab('together'); top(); }}
+                openTogether={() => { setTogetherPage(null); setTab('together'); top(); }}
               />
             )}
             {tab === 'pray' && <PrayScreen page={prayPage} open={openPray} top={top} />}
@@ -222,7 +231,7 @@ export default function App() {
           <View style={st.tabs} accessibilityRole="tablist">
             {TABS.map(({ key, label }) => {
               const on = tab === key;
-              const color = on ? colors.goldBright : colors.onChrome;
+              const color = on ? look.gold : colors.onChrome;
               return (
                 <Pressable
                   key={key}
@@ -232,7 +241,7 @@ export default function App() {
                   accessibilityLabel={label}
                   accessibilityState={{ selected: on }}
                 >
-                  <View style={[st.tabMark, on && { backgroundColor: look.accent }]} />
+                  <View style={[st.tabMark, on && { backgroundColor: look.gold }]} />
                   <TabIcon name={key} color={color} />
                   <Text style={[st.tabLabel, { color }]}>{label}</Text>
                 </Pressable>
@@ -248,17 +257,17 @@ export default function App() {
 
 const st = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.chrome },
-  header: { alignItems: 'center', justifyContent: 'center', height: 58 },
-  seasonLine: { fontFamily: fonts.italic, fontSize: 13, marginTop: 1, opacity: 0.95 },
-  brand: { fontFamily: fonts.caps, fontSize: 15, color: colors.goldBright, letterSpacing: 2, ...glow },
-  headerRule: { height: 3, borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.gold, backgroundColor: colors.chrome, opacity: 0.8 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 54, paddingHorizontal: 16, maxWidth: 640, width: '100%', alignSelf: 'center' },
+  seasonLine: { fontFamily: fonts.italic, fontSize: 13, marginLeft: 'auto', flexShrink: 1, opacity: 0.95 },
+  brand: { fontFamily: fonts.inscription, fontSize: 16, color: colors.goldBright, letterSpacing: 1 },
+  headerRule: { height: 1, borderTopWidth: 1, borderColor: colors.gold },
   page: { flex: 1, backgroundColor: colors.night },
   scroll: { flex: 1, backgroundColor: 'transparent' },
   content: { paddingHorizontal: 22, paddingTop: 24, paddingBottom: 56 },
   inner: { width: '100%', maxWidth: 600, alignSelf: 'center' },
-  tabBar: { backgroundColor: colors.chrome, borderTopWidth: 1, borderTopColor: colors.gold },
+  tabBar: { backgroundColor: colors.chrome, borderTopWidth: 1, borderTopColor: 'rgba(201,164,91,0.35)' },
   tabs: { flexDirection: 'row', maxWidth: 600, width: '100%', alignSelf: 'center' },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 60, paddingBottom: 6 },
   tabMark: { width: 22, height: 2, marginBottom: 6, backgroundColor: 'transparent' },
-  tabLabel: { fontFamily: fonts.caps, fontSize: 10.5, letterSpacing: 0.6, marginTop: 4 },
+  tabLabel: { fontFamily: fonts.ui, fontSize: 11, marginTop: 4 },
 });

@@ -37,6 +37,12 @@ export type Look = {
   star?: boolean;
   /** Where to focus the painting when it is cropped (0 = top, 1 = bottom). */
   focusY?: number;
+  /** Arch frame colour, the season's gold, button colours and hairlines. */
+  frame: string;
+  gold: string;
+  btn: string;
+  btnInk: string;
+  hairline: string;
 };
 
 /* ------------------------------ Pictures ----------------------------- */
@@ -68,50 +74,62 @@ const LOOKS: Record<LookKey, Look> = {
   advent: {
     key: 'advent', title: 'The Nativity Fast', line: 'Waiting in the dark for the Light.', nature: 'Winter',
     painting: P.winter, icon: I.nativity, accent: '#A9C4E4', deep: '#2A3A52', wash: '#1C2A3E', particle: 'snow', focusY: 0.55, star: true,
+    frame: '#2A4C80', gold: '#D9B45E', btn: '#B3323A', btnInk: '#FFF6E4', hairline: 'rgba(217,180,94,0.35)',
   },
   nativity: {
     key: 'nativity', title: 'Christ is born!', line: 'Glorify him! The twelve days of Christmas.', nature: 'Winter',
     painting: P.winter, icon: I.nativity, accent: '#F0C566', deep: '#7A1E26', wash: '#3A1418', particle: 'stars', focusY: 0.55, star: true,
+    frame: '#7A1E26', gold: '#F0C566', btn: '#B3323A', btnInk: '#FFF6E4', hairline: 'rgba(240,197,102,0.4)',
   },
   theophany: {
     key: 'theophany', title: 'Theophany', line: 'The waters of the Jordan, and the Spirit as a dove.', nature: 'Winter',
     painting: P.frost, icon: I.theophany, accent: '#9FD0E0', deep: '#1F4250', wash: '#14303A', particle: 'snow', focusY: 0.5,
+    frame: '#1F4E72', gold: '#D8E2EA', btn: '#2A6A8E', btnInk: '#FFFFFF', hairline: 'rgba(216,226,234,0.35)',
   },
   winter: {
     key: 'winter', title: 'Winter', line: 'The quiet of snow, and a candle in the window.', nature: 'Winter',
     painting: P.frost, accent: '#B4C8DE', deep: '#2C3A4C', wash: '#1A2533', particle: 'snow', focusY: 0.5,
+    frame: '#2C4462', gold: '#D9B45E', btn: '#8E2A30', btnInk: '#FFF6E4', hairline: 'rgba(217,180,94,0.3)',
   },
   lent: {
     key: 'lent', title: 'Great Lent', line: 'The bright sadness. Snow melting, the first light of spring.', nature: 'Late winter',
     painting: P.march, accent: '#C3A6D6', deep: '#3B2A4C', wash: '#241A30', particle: 'motes', focusY: 0.6,
+    frame: '#4E3358', gold: '#B79A68', btn: '#6E4A7A', btnInk: '#FFF6E4', hairline: 'rgba(183,154,104,0.3)',
   },
   holyweek: {
     key: 'holyweek', title: 'Holy Week', line: 'Behold, the Bridegroom comes at midnight.', nature: 'Spring',
     painting: P.march, icon: I.crucifixion, accent: '#D88A8A', deep: '#4A1A22', wash: '#2A0E14', particle: null, focusY: 0.6,
+    frame: '#2B1612', gold: '#A8874A', btn: '#7A1A22', btnInk: '#FFF6E4', hairline: 'rgba(168,135,74,0.28)',
   },
   pascha: {
     key: 'pascha', title: 'Christ is risen!', line: 'Truly he is risen! Spring and the empty tomb.', nature: 'Spring',
-    painting: P.spring, icon: I.pascha, accent: '#F08A70', deep: '#8A1E24', wash: '#3A1210', particle: 'petals', focusY: 0.5,
+    painting: P.spring, icon: I.pascha, accent: '#F7B07A', deep: '#8A1E24', wash: '#7A1A17', particle: 'petals', focusY: 0.5,
+    frame: '#B8261F', gold: '#F7D67A', btn: '#FFF6E4', btnInk: '#8E1A1A', hairline: 'rgba(255,230,160,0.45)',
   },
   pentecost: {
     key: 'pentecost', title: 'Pentecost', line: 'Green branches and the coming of the Holy Spirit.', nature: 'Early summer',
     painting: P.summer, icon: I.trinity, accent: '#A9CC84', deep: '#2E4A22', wash: '#18261A', particle: 'petals', focusY: 0.5,
+    frame: '#1F5A38', gold: '#E2C065', btn: '#E2C065', btnInk: '#173D2A', hairline: 'rgba(226,192,101,0.35)',
   },
   spring: {
     key: 'spring', title: 'Spring', line: 'The earth wakes; the rooks come back.', nature: 'Spring',
     painting: P.spring, accent: '#B9D08E', deep: '#34482A', wash: '#1C2618', particle: 'petals', focusY: 0.5,
+    frame: '#3E6A34', gold: '#E8C878', btn: '#4E8A44', btnInk: '#FFF6E4', hairline: 'rgba(232,200,120,0.35)',
   },
   summer: {
     key: 'summer', title: 'Summer', line: 'Long light over the fields of rye.', nature: 'Summer',
     painting: P.summer, accent: '#E3C36A', deep: '#4E4018', wash: '#2A2410', particle: 'fireflies', focusY: 0.55,
+    frame: '#5A6A2A', gold: '#E8C25A', btn: '#2F6FA0', btnInk: '#FFF6E4', hairline: 'rgba(232,194,90,0.35)',
   },
   transfiguration: {
     key: 'transfiguration', title: 'The Transfiguration', line: 'Light on the mountain; fruit and grain blessed.', nature: 'Late summer',
     painting: P.summer, icon: I.transfiguration, accent: '#F2D27A', deep: '#5A4618', wash: '#2E2610', particle: 'fireflies', focusY: 0.55,
+    frame: '#24507A', gold: '#F2D27A', btn: '#F2D27A', btnInk: '#1E2E44', hairline: 'rgba(242,210,122,0.4)',
   },
   autumn: {
     key: 'autumn', title: 'Autumn', line: 'Golden leaves, and the harvest gathered in.', nature: 'Autumn',
     painting: P.autumn, accent: '#E8A05A', deep: '#5A2E12', wash: '#2E1A0C', particle: 'leaves', focusY: 0.55,
+    frame: '#5A2E12', gold: '#E2A54E', btn: '#A8461E', btnInk: '#FFF6E4', hairline: 'rgba(226,165,78,0.35)',
   },
 };
 
