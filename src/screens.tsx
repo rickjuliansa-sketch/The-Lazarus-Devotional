@@ -448,7 +448,6 @@ export function LibraryScreen({ open, openJourney, openInvitation }: { open: (s:
       <View style={{ marginTop: 22 }}>
         <Label>The shelf for this season{today.season ? ` · ${today.season}` : ''}</Label>
         {jd ? <ListRow first title={jd.journey.title} sub={`Day ${jd.day.day}: ${jd.day.title}`} onPress={() => openJourney(jd.journey)} /> : null}
-        {inv ? <ListRow first={!jd} title={invitationTitle(inv)} sub={inv.why} onPress={() => openInvitation?.(inv)} /> : null}
       </View>
       <View style={{ marginTop: 22 }}>
         <Label>Collections</Label>
