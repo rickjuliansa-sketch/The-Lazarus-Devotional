@@ -32,4 +32,5 @@ jobs:
           git add assets
           git diff --cached --quiet && echo "No new images" && exit 0
           git commit -m "Add downloaded public-domain images"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
           git push

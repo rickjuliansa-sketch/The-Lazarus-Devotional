@@ -1,0 +1,31 @@
+name: Find icon candidates
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/icon-subjects.json
+      - scripts/find-icons.py
+
+permissions:
+  contents: write
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/find-icons.py
+      - name: Commit the candidate list
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git add docs/icon-candidates.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Icon candidates from Wikimedia Commons"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
