@@ -151,6 +151,18 @@ export function EntryView({ entry }: { entry: Entry }) {
       />
       <Text style={st.lead}>{entry.short_answer}</Text>
 
+      {entry.at_a_glance?.length ? (
+        <View style={st.glance}>
+          <Label color={colors.goldText}>At a glance</Label>
+          {entry.at_a_glance.map((g) => (
+            <View key={g.label} style={st.glanceRow}>
+              <Text style={st.glanceLabel}>{g.label}</Text>
+              <Text style={st.glanceValue}>{g.value}</Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
+
       {entry.quotes?.[0] ? <QuoteBlock q={entry.quotes[0]} /> : null}
 
       <Heading>Where it comes from</Heading>
@@ -179,6 +191,18 @@ export function EntryView({ entry }: { entry: Entry }) {
             </View>
           ))}
           {entry.countries_note ? <Note>{entry.countries_note}</Note> : null}
+        </View>
+      ) : null}
+
+      {entry.compare?.length ? (
+        <View style={{ marginTop: 6 }}>
+          <Heading>Side by side</Heading>
+          {entry.compare.map((c) => (
+            <View key={c.tradition} style={st.compareRow}>
+              <Text style={st.countryName}>{c.tradition}</Text>
+              <Text style={st.countryText}>{c.view}</Text>
+            </View>
+          ))}
         </View>
       ) : null}
 
@@ -304,6 +328,11 @@ const st = StyleSheet.create({
   countryRank: { width: 34, fontFamily: fonts.caps, fontSize: 16, color: colors.ember, paddingTop: 2 },
   countryName: { fontFamily: fonts.display, fontSize: 19, color: colors.cream },
   countryText: { fontFamily: fonts.body, fontSize: 16, lineHeight: 23, color: colors.cream, marginTop: 2 },
+  glance: { marginTop: 20, paddingVertical: 12, paddingHorizontal: 16, borderWidth: 1, borderColor: colors.rule, backgroundColor: colors.panel },
+  glanceRow: { flexDirection: 'row', paddingVertical: 6, borderTopWidth: 1, borderTopColor: colors.rule },
+  glanceLabel: { width: 118, paddingRight: 10, fontFamily: fonts.caps, fontSize: 12, letterSpacing: 1, color: colors.goldText, paddingTop: 3 },
+  glanceValue: { flex: 1, fontFamily: fonts.body, fontSize: 16, lineHeight: 23, color: colors.cream },
+  compareRow: { paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: colors.rule },
   step: { flexDirection: 'row', marginTop: 18 },
   stepNo: { width: 34, fontFamily: fonts.caps, fontSize: 18, color: colors.ember },
   stepText: { flex: 1, fontFamily: fonts.body, fontSize: type.body, lineHeight: 26, color: colors.cream },

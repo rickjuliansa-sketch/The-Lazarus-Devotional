@@ -1,0 +1,104 @@
+rules_version = '2';
+
+// Safety rules for sharing Together between two phones (src/sync/sync.ts).
+// Publish these in the Firebase console: Firestore Database → Rules → paste → Publish.
+//
+// - A space holds at most two people. Only its members can read or write it.
+// - Someone joins only with a valid, unexpired invite code for that space.
+// - Invite codes cannot be listed or searched, only looked up by the exact code.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function spaceDoc(space) {
+      return get(/databases/$(database)/documents/spaces/$(space));
+    }
+
+    function isMember(space) {
+      return signedIn() && request.auth.uid in spaceDoc(space).data.members;
+    }
+
+    function changedOnly(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+
+    match /spaces/{space} {
+      allow get: if signedIn() && request.auth.uid in resource.data.members;
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['members', 'names', 'created'])
+        && request.resource.data.members == [request.auth.uid];
+
+      allow update: if signedIn() && (
+        // A member changes the name they are shown by.
+        (request.auth.uid in resource.data.members
+          && changedOnly(['names']))
+        // A member leaves.
+        || (request.auth.uid in resource.data.members
+          && changedOnly(['members', 'names'])
+          && request.resource.data.members == resource.data.members.removeAll([request.auth.uid]))
+        // Someone joins with a valid invite code for this space.
+        || (!(request.auth.uid in resource.data.members)
+          && resource.data.members.size() < 2
+          && changedOnly(['members', 'names', 'joinCode'])
+          && request.resource.data.members == resource.data.members.concat([request.auth.uid])
+          && exists(/databases/$(database)/documents/invites/$(request.resource.data.joinCode))
+          && get(/databases/$(database)/documents/invites/$(request.resource.data.joinCode)).data.space == space
+          && get(/databases/$(database)/documents/invites/$(request.resource.data.joinCode)).data.expires > request.time)
+      );
+
+      match /records/{record} {
+        allow read: if isMember(space);
+        allow write: if isMember(space)
+          && request.resource.data.keys().hasOnly(['key', 'id', 'updatedAt', 'deleted', 'by', 'data'])
+          && request.resource.data.key in ['prayer-requests', 'reading-plans', 'books', 'calendar', 'memories', 'locations', 'couple']
+          && record == request.resource.data.key + '~' + request.resource.data.id
+          && (!('data' in request.resource.data) || request.resource.data.data.size() < 200000);
+      }
+
+      // Photos for logged dates: one small picture per document, fetched one at a time.
+      match /photos/{photo} {
+        allow read, delete: if isMember(space);
+        allow create, update: if isMember(space)
+          && request.resource.data.keys().hasOnly(['id', 'by', 'data', 'updatedAt'])
+          && request.resource.data.id == photo
+          && request.resource.data.data is string
+          && request.resource.data.data.size() < 1000000;
+      }
+    }
+
+    // Web-app reminders: each phone keeps its next reminders and push address
+    // here; only that phone and the reminder sender (a fixed sign-in used by
+    // .github/workflows/reminders.yml) can read it. The sender may only mark
+    // what it has sent.
+    function isSender() {
+      return signedIn() && request.auth.uid == 'n0l4akQyaPWMOBQptx42pkUzN9y2';
+    }
+
+    match /pushQueue/{uid} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['sub', 'items', 'updatedAt', 'sentUntil', 'gone'])
+        && request.resource.data.items is list
+        && request.resource.data.items.size() <= 200;
+      allow list, get: if isSender();
+      allow update: if isSender() && changedOnly(['sentUntil', 'gone']);
+    }
+
+    match /invites/{code} {
+      allow get: if signedIn();
+      allow create: if signedIn()
+        && code.size() == 8
+        && request.resource.data.keys().hasOnly(['space', 'by', 'expires'])
+        && request.resource.data.by == request.auth.uid
+        && isMember(request.resource.data.space)
+        && request.resource.data.expires < request.time + duration.value(2, 'd');
+      allow delete: if signedIn()
+        && (resource.data.by == request.auth.uid || isMember(resource.data.space));
+    }
+  }
+}
