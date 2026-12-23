@@ -39,6 +39,26 @@ for s in json.load(open("scripts/icon-subjects.json", encoding="utf-8"))["subjec
                              desc=g("ImageDescription"), credit=g("Credit"), query=q,
                              page="https://commons.wikimedia.org/wiki/" + urllib.parse.quote(t.replace(" ", "_"))))
         time.sleep(1.5)
+    # Categories work better than full-text search: find the subject's category,
+    # then list the image files in it (and in an "Icons of ..." subcategory).
+    for cq in s.get("cat", [s["id"].replace("feast-", "").replace("-", " ")]):
+        r = api(action="query", list="search", srsearch=cq, srnamespace=14, srlimit=4)
+        cats = [c["title"] for c in r.get("query", {}).get("search", [])]
+        for cat in cats[:3]:
+            r = api(action="query", generator="categorymembers", gcmtitle=cat, gcmtype="file", gcmlimit=40,
+                    prop="imageinfo", iiprop="url|size|extmetadata")
+            for page in (r.get("query", {}) or {}).get("pages", []):
+                t = page["title"]
+                if t in seen or "imageinfo" not in page:
+                    continue
+                seen.add(t)
+                ii = page["imageinfo"][0]; m = ii.get("extmetadata", {})
+                g = lambda k: strip(m.get(k, {}).get("value", ""))
+                rows.append(dict(title=t, url=ii.get("url"), w=ii.get("width"), h=ii.get("height"),
+                                 license=g("LicenseShortName"), artist=g("Artist"), date=g("DateTimeOriginal"),
+                                 desc=g("ImageDescription"), credit=g("Credit"), query=cat,
+                                 page="https://commons.wikimedia.org/wiki/" + urllib.parse.quote(t.replace(" ", "_"))))
+            time.sleep(1)
     out[s["id"]] = rows
     print(s["id"], len(rows))
 json.dump(out, open("docs/icon-candidates.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
