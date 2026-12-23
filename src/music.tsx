@@ -17,10 +17,10 @@ import { colors, fonts } from './theme';
 export type Track = {
   id: string; title: string; language?: string; tradition?: string; group: string; performer?: string;
   duration_sec?: number; description?: string; license: string; license_url?: string; attribution: string;
-  commons_page?: string; mp3?: string; ogg?: string;
+  commons_page?: string; mp3?: string; ogg?: string; loop?: boolean;
 };
 type Version = { lang: string; title: string; author?: string; author_years?: string; translator?: string; translator_years?: string; year?: number; stanzas: string[][]; refrain?: string[]; stanzas_omitted?: string };
-type Hymn = { id: string; theme?: string; note?: string; tune: { name?: string; composer?: string; year?: number }; versions: Version[] };
+type Hymn = { id: string; theme?: string; note?: string; tune: { name?: string; composer?: string; year?: number }; versions: Version[]; melody?: { file: string; plays?: string; credit: string } };
 
 const D = data as unknown as { groups: { id: string; title: string; subtitle: string }[]; tracks: Track[]; hymns: Hymn[] };
 export const TRACKS = D.tracks;
@@ -84,6 +84,7 @@ export function playTrack(t: Track) {
     return;
   }
   set({ track: t, playing: false, loading: true, failed: false });
+  a.loop = !!t.loop;
   a.src = t.mp3 || t.ogg || '';
   mediaSession(t);
   a.play().catch(() => {
@@ -171,6 +172,10 @@ const THEME_ORDER = ['eastern-church', 'praise', 'trust', 'comfort', 'thanksgivi
 function HymnView({ hymn, close }: { hymn: Hymn; close: () => void }) {
   const [lang, setLang] = useState(hymn.versions[0].lang);
   const v = hymn.versions.find((x) => x.lang === lang) ?? hymn.versions[0];
+  // The piano melody plays one verse and repeats, so you can keep singing.
+  const melody: Track | undefined = hymn.melody
+    ? { id: `melody-${hymn.id}`, title: `Melody · ${hymn.versions[0].title}`, language: 'Piano · repeats so you can sing every verse', group: 'melody', license: 'CC0', attribution: hymn.melody.credit, mp3: `./${hymn.melody.file}`, loop: true }
+    : undefined;
   const tuneTrack = hymn.tune.name ? TRACK_BY_ID[`tune-${hymn.tune.name.toLowerCase().replace(/\s+/g, '-')}`] : undefined;
   return (
     <View>
@@ -178,6 +183,7 @@ function HymnView({ hymn, close }: { hymn: Hymn; close: () => void }) {
       <View style={{ marginTop: 10 }} />
       <PageHead label="Hymn" title={v.title} sub={[v.author && `${v.author}${v.author_years ? ` (${v.author_years})` : ''}`, v.translator && `tr. ${v.translator}`, v.year].filter(Boolean).join(' · ')} />
       <Rule />
+      {melody ? <View style={{ marginBottom: 6 }}><TrackRow t={melody} /></View> : null}
       {hymn.versions.length > 1 ? (
         <ChipRow>{hymn.versions.map((x) => <Chip key={x.lang} text={LANG[x.lang] ?? x.lang} on={x.lang === lang} onPress={() => setLang(x.lang)} />)}</ChipRow>
       ) : null}
@@ -192,7 +198,12 @@ function HymnView({ hymn, close }: { hymn: Hymn; close: () => void }) {
       ))}
       {v.stanzas_omitted ? <Note>{v.stanzas_omitted}</Note> : null}
       {hymn.tune.name ? <Note>Tune: {hymn.tune.name}{hymn.tune.composer ? `, ${hymn.tune.composer}` : ''}{hymn.tune.year ? ` (${hymn.tune.year})` : ''}</Note> : null}
-      {tuneTrack ? <View style={{ marginTop: 10 }}><Label>Sing along</Label><TrackRow t={tuneTrack} /></View> : null}
+      {tuneTrack ? (
+        <View style={{ marginTop: 10 }}>
+          <Label>Sing along</Label>
+          {tuneTrack ? <TrackRow t={tuneTrack} /> : null}
+        </View>
+      ) : null}
       {hymn.note ? <View style={{ marginTop: 14 }}><Body soft italic>{hymn.note}</Body></View> : null}
       <Note>Words in the public domain, in their original wording.</Note>
     </View>
@@ -244,7 +255,7 @@ export function MusicPage({ top, exit }: { top: () => void; exit: () => void }) 
                   <Pressable key={h.id} onPress={() => { setHymn(h); top(); }} accessibilityRole="button" style={({ pressed }) => [st.hymnRow, pressed && { backgroundColor: colors.panel }]}>
                     <View style={{ flex: 1 }}>
                       <Text style={st.trackTitle}>{h.versions[0].title}</Text>
-                      <Text style={st.trackSub}>{h.versions.map((v) => LANG[v.lang] ?? v.lang).join(' · ')}</Text>
+                      <Text style={st.trackSub}>{[...h.versions.map((v) => LANG[v.lang] ?? v.lang), h.melody ? 'melody to sing along' : ''].filter(Boolean).join(' · ')}</Text>
                     </View>
                     <Text style={st.chev}>›</Text>
                   </Pressable>

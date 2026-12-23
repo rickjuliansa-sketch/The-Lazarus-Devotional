@@ -124,6 +124,15 @@ export const SECTIONS: Section[] = [
     planned: ['Why pray to saints?', 'Mary', 'Icons', 'Your first visit to a service'],
   },
   {
+    key: 'traditions',
+    word: '和而不同',
+    romanisation: 'wo4 ji4 bat1 tung4',
+    meaning: 'in harmony, yet not the same (Confucius, Analects 13.23)',
+    title: 'Christian Traditions',
+    intro: 'The great families of Christians, one by one: the Church of the East, the Coptic, Ethiopian, Armenian and Syriac churches, the Eastern Orthodox and Catholic churches, and Lutherans, Reformed, Anglicans, Anabaptists, Baptists, Methodists, Pentecostals and evangelicals. Then where they differ, side by side, and what they share. Each is described as its own members would recognise it.',
+    planned: ['The family tree', 'Where they differ', 'What unites us', 'Visiting other churches'],
+  },
+  {
     key: 'questions',
     word: 'Gewissen',
     meaning: 'conscience',

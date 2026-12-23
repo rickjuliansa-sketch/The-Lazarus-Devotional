@@ -22,4 +22,7 @@ html = html.replace('href="/favicon.ico"', 'href="./favicon.ico"')
 html = re.sub(r"<title>.*?</title>", '<title>Walking Together – app preview</title>\n    <meta name="claude:search" content="A phone-sized preview of an Orthodox Christian devotional app in an icon-inspired style of gold, cinnabar and lapis. It shows the day on the Julian and civil calendars, a prayer for the current canonical hour, the saint of the day, the daily Epistle and Gospel, Psalter readings and a short reflection, with a prayer page, a library of sections and a month calendar." />', html, flags=re.S)
 open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(html)
 shutil.copy(os.path.join(src, "favicon.ico"), out)
+# Hymn melodies are plain files the app loads by relative URL.
+if os.path.isdir(os.path.join(src, "melodies")):
+    shutil.copytree(os.path.join(src, "melodies"), os.path.join(out, "melodies"))
 print("ok", os.listdir(os.path.join(out, "fonts")))

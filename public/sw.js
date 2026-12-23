@@ -18,6 +18,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  // Audio is fetched in ranges (iPhone needs real partial responses): leave it to the network.
+  if (req.headers.has('range') || /\.(mp3|ogg)$/i.test(new URL(req.url).pathname)) return;
   const isPage = req.mode === 'navigate';
   if (isPage) {
     event.respondWith(
