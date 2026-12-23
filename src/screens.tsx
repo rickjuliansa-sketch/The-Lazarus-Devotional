@@ -635,7 +635,7 @@ export function CalendarScreen({ pick }: { pick: (d: YMD) => void }) {
       <View style={st.dateRow}>
         <Arrow dir="‹" label="Previous month" onPress={() => move(-1)} />
         <View style={{ flex: 1, alignItems: 'center' }}>
-          <Label center color={colors.creamSoft}>The Calendar</Label>
+          <Label center>The Calendar</Label>
           <Text style={st.pageTitle} accessibilityRole="header">{MONTHS[ym.m - 1]} {ym.y}</Text>
         </View>
         <Arrow dir="›" label="Next month" onPress={() => move(1)} />
