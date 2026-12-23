@@ -8,7 +8,7 @@ import { Rule } from './ornaments';
 import { cleanCode, invitePartner, joinWithCode, setMyName, Sharing, showCode, stopSharing, useSharing } from './sync/sync';
 import { colors, fonts } from './theme';
 
-const WHAT = 'The prayer bulletin, Reading together and Books (with your notes) are shared. Your journal and names list stay on this phone only.';
+const WHAT = 'Our calendar, Our story (with photos), today’s moment, where you are (only when you tap Share), the prayer bulletin, Reading together and Books are shared. Your journal, names list and anything in the calendar marked “just me” stay on this phone only.';
 
 /** One line for the Together page. */
 export function sharingSummary(s: Sharing): string {
@@ -49,7 +49,7 @@ export function SharePage() {
 
   return (
     <View>
-      <PageHead label="Together" title="Share with your partner" sub="Two phones, one bulletin, one reading plan, one shelf of books." />
+      <PageHead label="Together" title="Share with your partner" sub="Two phones, one calendar, one story, one bulletin and one shelf of books." />
       <Rule />
 
       {s.status === 'off' ? (

@@ -65,7 +65,7 @@ export type Sharing = {
 };
 
 /** What this phone remembers about sharing (kept on the device, never shared). */
-type Saved = { space: string | null; name: string; invite: { code: string; expires: number } | null };
+type Saved = { space: string | null; name: string; invite: { code: string; expires: number } | null; me?: string };
 
 let state: Sharing = {
   status: FIREBASE_CONFIG ? 'starting' : 'off',
@@ -140,6 +140,7 @@ async function signIn(): Promise<string> {
   if (!auth.currentUser) await signInAnonymously(auth);
   const uid = auth.currentUser!.uid;
   if (state.me !== uid) setState({ me: uid });
+  if (saved.me !== uid) remember({ me: uid }).catch(() => {});
   return uid;
 }
 
@@ -154,7 +155,7 @@ export async function startSync(): Promise<void> {
   started = true;
   saved = { ...saved, ...(await load<Saved>(KEYS.sharing, saved)) };
   const invite = saved.invite && saved.invite.expires > Date.now() ? saved.invite : null;
-  setState({ myName: saved.name, invite });
+  setState({ myName: saved.name, invite, me: saved.me ?? null });
   onLocalWrite(sendLocalChange);
   if (!saved.space) {
     setState({ status: 'unlinked' });
@@ -238,8 +239,10 @@ function recordRef(key: string, id: string) {
   return doc(firebase().db, 'spaces', space!, RECORDS, `${key}~${id}`);
 }
 
-function upload(key: string, r: StoredRecord) {
+function upload(key: string, rec: StoredRecord) {
   if (!space) return;
+  // Records made before sharing say by "me": send them with this phone's id.
+  const r = (rec as { by?: string }).by === 'me' && state.me ? { ...rec, by: state.me } : rec;
   setDoc(recordRef(key, r.id), { key, id: r.id, updatedAt: r.updatedAt, deleted: false, by: state.me ?? '', data: JSON.stringify(r) }).catch(() => {});
 }
 
@@ -288,6 +291,53 @@ async function merge(key: string, remote: Map<string, RemoteRecord>) {
   const next = [...added, ...kept];
   if (JSON.stringify(next) !== JSON.stringify(local)) await applyRemote(key, next);
   toSend.forEach((r) => upload(key, r));
+}
+
+/* ------------------------------ Photos ------------------------------ */
+// Photos of logged dates are too big for the shared lists, so each one is its
+// own document in the space: sent once when added, fetched only when shown.
+
+const PHOTOS = 'photos';
+
+export function canSharePhotos(): boolean {
+  return space != null;
+}
+
+export async function sendPhoto(id: string, data: string): Promise<void> {
+  if (!space) return;
+  await setDoc(doc(firebase().db, 'spaces', space, PHOTOS, id), { id, by: state.me ?? '', data, updatedAt: nowISO() });
+}
+
+export async function fetchPhoto(id: string): Promise<string | null> {
+  if (!space) return null;
+  try {
+    const snap = await getDoc(doc(firebase().db, 'spaces', space, PHOTOS, id));
+    return snap.exists() ? (snap.data().data as string) : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function removePhoto(id: string): Promise<void> {
+  if (!space) return;
+  await deleteDoc(doc(firebase().db, 'spaces', space, PHOTOS, id)).catch(() => {});
+}
+
+/* --------------------------- Web reminders -------------------------- */
+// The web app's upcoming reminders, for the free reminder sender
+// (.github/workflows/reminders.yml). One document per phone, readable only by
+// that phone and the sender (see firestore.rules).
+
+export async function savePushQueue(data: { sub: string; items: { at: number; title: string; body: string }[] }): Promise<void> {
+  if (!FIREBASE_CONFIG) return;
+  const uid = await signIn();
+  await setDoc(doc(firebase().db, 'pushQueue', uid), { ...data, gone: false, updatedAt: nowISO() }, { merge: true });
+}
+
+export async function deletePushQueue(): Promise<void> {
+  if (!FIREBASE_CONFIG) return;
+  const uid = await signIn();
+  await deleteDoc(doc(firebase().db, 'pushQueue', uid)).catch(() => {});
 }
 
 /* ------------------------------ Actions ----------------------------- */

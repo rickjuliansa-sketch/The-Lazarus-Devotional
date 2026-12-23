@@ -3,6 +3,10 @@ import { Animated, Platform, Pressable, ScrollView, ScrollViewInstance, StyleShe
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { refreshReminders } from './src/reminders';
+import { KEYS, subscribe } from './src/store';
+import { clearOldLocation } from './src/our-calendar/data';
+import { sendWaitingPhotos } from './src/our-calendar/photos';
+import { sendSchedule } from './src/push';
 import { useFonts } from 'expo-font';
 import { Cinzel_600SemiBold } from '@expo-google-fonts/cinzel/600SemiBold';
 import { CormorantGaramond_600SemiBold } from '@expo-google-fonts/cormorant-garamond/600SemiBold';
@@ -38,7 +42,7 @@ const TABS: { key: Tab; label: string }[] = [
 // Web links open a place directly:
 //   ?tab=today|pray|together|library|calendar   (?tab=sections still opens the Library)
 //   ?tab=pray&page=hours|rope|sleep|names|music
-//   ?tab=together&page=bulletin|reading|books|journal
+//   ?tab=together&page=calendar|story|moment|where|looking|bulletin|reading|books|journal|share
 //   ?tab=library&section=<key>   ?tab=library&journey=nativity-fast|great-lent|holy-week
 function param(name: string): string | null {
   if (Platform.OS !== 'web' || typeof window === 'undefined') return null;
@@ -92,9 +96,23 @@ export default function App() {
     Animated.timing(fade, { toValue: 1, duration: 180, useNativeDriver: Platform.OS !== 'web' }).start();
   }, [tab, section, journey, prayPage, togetherPage, fade]);
 
-  // Keep the next 30 days of daily reminders scheduled.
+  // Keep the next 30 days of reminders scheduled, and re-plan them when Our
+  // calendar or Our story changes (here or on the partner's phone).
   useEffect(() => {
     refreshReminders().catch(() => {});
+    clearOldLocation().catch(() => {});
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const later = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        refreshReminders().catch(() => {});
+        sendSchedule().catch(() => {});
+        sendWaitingPhotos().catch(() => {});
+      }, 4000);
+    };
+    sendSchedule().catch(() => {}); // the web app's next 30 days of reminders, for the sender
+    const stops = [KEYS.calendar, KEYS.calendarPrivate, KEYS.memories, KEYS.sharing].map((k) => subscribe(k, later));
+    return () => { clearTimeout(timer); stops.forEach((f) => f()); };
   }, []);
 
   const top = () => scroll.current?.scrollTo({ y: 0, animated: false });
@@ -153,6 +171,7 @@ export default function App() {
                 openCalendar={() => go('calendar')}
                 openJourney={(j, day) => openJourney(j.id, day)}
                 openInvitation={openInvitation}
+                openMoments={() => { setTogetherPage('moment'); setTab('together'); top(); }}
               />
             )}
             {tab === 'pray' && <PrayScreen page={prayPage} open={openPray} top={top} />}

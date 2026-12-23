@@ -14,8 +14,15 @@ import { Invitation, invitationFor, invitationTitle } from './invitations';
 import { Books, booksSummary, useBooks } from './books';
 import { MusicPage } from './music';
 import { bookByName } from './bible-books';
-import { fmtISO } from './store';
+import { fmtISO, todayISO as fmtToday } from './store';
 import { SharePage, sharingSummary } from './share';
+import { OurCalendar } from './our-calendar/calendar-view';
+import { LogStart, OurStory, storySummary } from './our-calendar/story';
+import { TodaysMoment, MomentNudgeSetting } from './our-calendar/moment';
+import { locationSummary, WhereWeAre } from './our-calendar/location';
+import { LookingBack } from './our-calendar/insights';
+import { useCalendar, useCouple, useLocations, useMemories } from './our-calendar/data';
+import { calendarSummary } from './our-calendar/summary';
 import { useSharing } from './sync/sync';
 import { readingsFor, Reading } from './readings';
 import { DailyEpistleGospel } from './lectionary-view';
@@ -41,7 +48,7 @@ const CLOSING = TRISAGION[TRISAGION.length - 1];
 
 /* ------------------------------ Today ------------------------------ */
 
-export function TodayScreen({ date, setDate, openCalendar, openJourney, openInvitation }: { date: YMD; setDate: (d: YMD) => void; openCalendar: () => void; openJourney: (j: Journey, day: number) => void; openInvitation: (inv: Invitation) => void }) {
+export function TodayScreen({ date, setDate, openCalendar, openJourney, openInvitation, openMoments }: { date: YMD; setDate: (d: YMD) => void; openCalendar: () => void; openJourney: (j: Journey, day: number) => void; openInvitation: (inv: Invitation) => void; openMoments?: () => void }) {
   const now = useNow();
   const day = dayInfo(date);
   const isToday = gregorianToJDN(date) === gregorianToJDN(todayYMD(now));
@@ -75,6 +82,8 @@ export function TodayScreen({ date, setDate, openCalendar, openJourney, openInvi
         ) : null}
         <Passage book="Psalms" ch={hour.featured} heading={`Psalm ${hour.featured}`} preview={3} more="Read the whole psalm" listen />
       </Panel>
+
+      {isToday ? <TodaysMoment quiet open={openMoments} /> : null}
 
       <Rule mark="diamond" />
 
@@ -261,7 +270,7 @@ export function PrayScreen({ page, open, top }: { page: PrayPage | null; open: (
 
       <Rule mark="diamond" />
 
-      <Station label="Daily reminders">
+      <Station label="Reminders">
         <RemindersSettings />
       </Station>
     </View>
@@ -409,8 +418,8 @@ export function LibraryScreen({ open, openJourney }: { open: (s: Section) => voi
 
 /* ----------------------------- Together ---------------------------- */
 
-export type TogetherPage = 'bulletin' | 'reading' | 'books' | 'journal' | 'share';
-export const TOGETHER_PAGES: TogetherPage[] = ['bulletin', 'reading', 'books', 'journal', 'share'];
+export type TogetherPage = 'calendar' | 'story' | 'moment' | 'where' | 'looking' | 'bulletin' | 'reading' | 'books' | 'journal' | 'share';
+export const TOGETHER_PAGES: TogetherPage[] = ['calendar', 'story', 'moment', 'where', 'looking', 'bulletin', 'reading', 'books', 'journal', 'share'];
 
 export function TogetherScreen({ page, open, top }: { page: TogetherPage | null; open: (p: TogetherPage | null) => void; top: () => void }) {
   const { items: requests } = usePrayerRequests();
@@ -418,7 +427,28 @@ export function TogetherScreen({ page, open, top }: { page: TogetherPage | null;
   const { items: journal } = useJournal();
   const { items: books } = useBooks();
   const sharing = useSharing();
+  const cal = useCalendar();
+  const { items: memories } = useMemories();
+  const { info: couple } = useCouple();
+  const { items: places } = useLocations();
+  const [logStart, setLogStart] = useState<LogStart | null>(null);
   const back = <BackButton text="Together" onPress={() => open(null)} />;
+
+  if (page === 'calendar') return <OurCalendar top={top} exit={() => open(null)} logDate={(ev, day) => { setLogStart({ ev, day }); open('story'); }} />;
+  if (page === 'story') return <OurStory key={logStart ? `${logStart.ev.id}-${logStart.day}` : 'story'} top={top} start={logStart} exit={() => { setLogStart(null); open(null); }} />;
+  if (page === 'moment') {
+    return (
+      <View>
+        {back}
+        <View style={{ marginTop: 10 }}><PageHead label="Together" title="Today’s moment" sub="Once a day, at a surprise time, a photo of whatever is in front of you, just for each other." /></View>
+        <Rule spacing={18} />
+        <TodaysMoment open={() => open('story')} />
+        <MomentNudgeSetting />
+      </View>
+    );
+  }
+  if (page === 'where') return <WhereWeAre exit={() => open(null)} />;
+  if (page === 'looking') return <LookingBack exit={() => open(null)} />;
 
   if (page === 'bulletin') return <View>{back}<View style={{ marginTop: 10 }}><PrayerBulletin /></View></View>;
   if (page === 'reading') return <ReadingTogether top={top} exit={() => open(null)} />;
@@ -440,12 +470,19 @@ export function TogetherScreen({ page, open, top }: { page: TogetherPage | null;
     <View>
       <PageHead label="Together" title="Walking together" sub="“Where two or three are gathered together in my name, there I am in the middle of them.” (Matthew 18:20)" />
       <Rule />
+      <Label>Our life</Label>
+      <PrayRow first title="Our calendar" sub={calendarSummary(cal.events, cal.me)} onPress={() => open('calendar')} />
+      <PrayRow title="Our story" sub={storySummary(memories, couple.togetherSince, fmtToday())} onPress={() => open('story')} />
+      <PrayRow title="Today’s moment" sub="A photo a day, at a surprise time, just for the two of you" onPress={() => open('moment')} />
+      <PrayRow title="Where we are" sub={locationSummary(places, sharing.me, sharing.partnerName)} onPress={() => open('where')} />
+      <PrayRow title="Looking back" sub="How your time went, gently: no streaks, no scores" onPress={() => open('looking')} />
+      <View style={{ marginTop: 26 }}><Label>Our faith</Label></View>
       <PrayRow first title="Prayer bulletin" sub={bulletinSummary(requests)} onPress={() => open('bulletin')} />
       <PrayRow title="Reading together" sub={planLine} onPress={() => open('reading')} />
       <PrayRow title="Books" sub={booksSummary(books)} onPress={() => open('books')} />
       <PrayRow title="Journal" sub={lastEntry ? `${journal.length} ${journal.length === 1 ? 'entry' : 'entries'} · last on ${fmtISO(lastEntry.date)}` : 'Short dated entries, kept private'} onPress={() => open('journal')} />
       <PrayRow title="Share with your partner" sub={sharingSummary(sharing)} onPress={() => open('share')} />
-      <View style={{ marginTop: 8 }}><Note center>{sharing.status === 'linked' ? 'The journal stays on this phone. Everything else here is shared.' : 'Everything here is kept on this device.'}</Note></View>
+      <View style={{ marginTop: 8 }}><Note center>{sharing.status === 'linked' ? 'The journal and anything marked “just me” stay on this phone. Everything else here is shared.' : 'Everything here is kept on this device.'}</Note></View>
     </View>
   );
 }
