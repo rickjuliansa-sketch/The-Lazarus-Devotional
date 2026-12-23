@@ -103,6 +103,7 @@ export default function App() {
   const [prayPage, setPrayPage] = useState<PrayPage | null>(() => initialPage('pray', PRAY_PAGES));
   const [togetherPage, setTogetherPage] = useState<TogetherPage | null>(() => initialPage('together', TOGETHER_PAGES));
   const scroll = useRef<ScrollViewInstance>(null);
+  const [walkRequest, setWalkRequest] = useState<{ at: number; station: number } | null>(null);
   // The whole app wears the look of the day shown on Today (normally today).
   const day = useMemo(() => dayInfo(date), [date]);
   const look = useMemo(() => lookFor(day), [day]);
@@ -204,10 +205,11 @@ export default function App() {
                 openInvitation={openInvitation}
                 openMoments={() => { setTogetherPage('moment'); setTab('together'); top(); }}
                 openTogether={() => { setTogetherPage(null); setTab('together'); top(); }}
+                walkRequest={walkRequest}
               />
             )}
             {tab === 'pray' && <PrayScreen page={prayPage} open={openPray} top={top} />}
-            {tab === 'together' && <TogetherScreen page={togetherPage} open={openTogether} top={top} />}
+            {tab === 'together' && <TogetherScreen page={togetherPage} open={openTogether} top={top} walkTogether={() => { setWalkRequest({ at: Date.now(), station: 2 }); setTab('today'); top(); }} />}
             {tab === 'library' &&
               (libJourney ? (
                 <JourneyView
@@ -220,7 +222,7 @@ export default function App() {
               ) : section ? (
                 <SectionScreen key={`${section.key}-${libItem?.key ?? ''}`} section={section} initialItem={libItem?.item ?? null} back={() => { setSection(null); setLibItem(null); top(); }} top={top} />
               ) : (
-                <LibraryScreen open={(x) => { setLibItem(null); setSection(x); top(); }} openJourney={(j) => openJourney(j.id)} />
+                <LibraryScreen open={(x) => { setLibItem(null); setSection(x); top(); }} openJourney={(j) => openJourney(j.id)} openInvitation={openInvitation} />
               ))}
             {tab === 'calendar' && <CalendarScreen pick={(d) => { setDate(d); go('today'); }} />}
           </Animated.View>
