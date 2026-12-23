@@ -58,7 +58,7 @@ export function RemindersSettings() {
     }
     return (
       <View>
-        <Body soft>Reminders are on for this phone. Our calendar, birthdays, today’s moment and memories are included. They can arrive up to about 15 minutes early or late.</Body>
+        <Body soft>Reminders are on for this phone. Our calendar, birthdays, today’s moment and memories are included. They can arrive a few minutes early or late.</Body>
         <Row title="Verse of the day" detail="The opening words of the day’s Gospel." on={s.verse.on} hour={s.verse.hour} hours={VERSE_HOURS} onToggle={(on) => update('verse', { on })} onHour={(hour) => update('verse', { hour })} />
         <Row title="Saint of the day" detail="An invitation to read about the saint we remember." on={s.saint.on} hour={s.saint.hour} hours={SAINT_HOURS} onToggle={(on) => update('saint', { on })} onHour={(hour) => update('saint', { hour })} />
         <Row title="Today’s moment" detail="A nudge at the day’s surprise time." on={!!s.moment?.on} hour={0} hours={[]} onToggle={async (on) => { const next = { ...s, moment: { on } }; setS(next); await applySettings(next); sendSchedule().catch(() => {}); }} onHour={() => {}} />

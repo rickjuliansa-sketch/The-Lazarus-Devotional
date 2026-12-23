@@ -1,8 +1,8 @@
 // The free reminder sender for the web app (run by .github/workflows/reminders.yml
-// about every 30 minutes). Each phone that turned on reminders keeps its next
+// about every 10 minutes). Each phone that turned on reminders keeps its next
 // reminders and its push address in pushQueue/{its sign-in id} (src/push.ts).
 // This signs in as the fixed sender account, sends everything due between the
-// last run and 15 minutes from now, and records how far it has sent.
+// last run and 5 minutes from now, and records how far it has sent.
 //
 // Needs the GitHub secret REMINDER_SENDER: {"refreshToken": "...", "vapidPublic": "...", "vapidPrivate": "..."}
 // Run by hand: REMINDER_SENDER='…' node scripts/push-bot.mjs   (npm i web-push first)
@@ -14,7 +14,7 @@ const PROJECT = process.env.FIREBASE_PROJECT ?? 'walking-together-950f3';
 const TOKEN_URL = process.env.TOKEN_URL ?? `https://securetoken.googleapis.com/v1/token?key=${API_KEY}`;
 const DB = process.env.FIRESTORE_URL ?? `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
 const ROOT = DB.slice(0, DB.indexOf('/projects/') + 1); // …/v1/
-const AHEAD_MS = 15 * 60_000; // send up to 15 minutes early, since runs are ~30 minutes apart
+const AHEAD_MS = 5 * 60_000; // send up to 5 minutes early, since runs are ~10 minutes apart
 const TOO_LATE_MS = 3 * 3600_000; // after a long gap, skip reminders more than 3 hours old
 
 const raw = process.env.REMINDER_SENDER;

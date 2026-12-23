@@ -4,8 +4,8 @@
 // Instead the app works out the next 30 days of reminders (the same list the
 // phone-store app schedules, src/reminders.ts) and keeps it, with this phone's
 // push address, in a private document in the online space. A free GitHub job
-// (.github/workflows/reminders.yml, scripts/push-bot.mjs) runs about every 30
-// minutes and sends whatever is due, so a reminder can come up to ~15 minutes
+// (.github/workflows/reminders.yml, scripts/push-bot.mjs) runs about every 10
+// minutes and sends whatever is due, so a reminder can come a few minutes
 // early or late.
 //
 // iPhone: works from iOS 16.4 once the app is added to the home screen.
