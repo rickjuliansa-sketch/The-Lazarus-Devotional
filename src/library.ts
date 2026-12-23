@@ -65,13 +65,29 @@ export function sectionContent(key: string): SectionContent | null {
 
 export const SAINTS: Saint[] = D.saints;
 
-function julianOf(f: Saint['feasts'][number]): { month: number; day: number } | null {
+export function julianOf(f: Saint['feasts'][number]): { month: number; day: number } | null {
   if (!f.julian) return null;
   if (typeof f.julian === 'string') {
     const m = /^(\d{1,2})-(\d{1,2})$/.exec(f.julian);
     return m ? { month: Number(m[1]), day: Number(m[2]) } : null;
   }
   return f.julian;
+}
+
+/** Saints grouped by the month (Julian) of their main feast, in calendar order. */
+export function saintsByMonth(): { month: number; saints: Saint[] }[] {
+  const keyOf = (s: Saint) => {
+    const j = s.feasts.map(julianOf).find(Boolean);
+    return j ? j.month * 100 + j.day : 1300;
+  };
+  const sorted = [...SAINTS].sort((a, b) => keyOf(a) - keyOf(b) || a.name.localeCompare(b.name));
+  const groups: { month: number; saints: Saint[] }[] = [];
+  for (const s of sorted) {
+    const m = Math.floor(keyOf(s) / 100);
+    if (!groups.length || groups[groups.length - 1].month !== m) groups.push({ month: m, saints: [] });
+    groups[groups.length - 1].saints.push(s);
+  }
+  return groups;
 }
 
 /** Library saints with a feast on this Julian date. */
