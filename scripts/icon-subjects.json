@@ -7,6 +7,10 @@
     "Nativity of the Theotokos icon",
     "Coptic icon birth of Virgin Mary",
     "Ethiopian nativity of Mary"
+   ],
+   "cat": [
+    "Icons of the Nativity of the Theotokos",
+    "Nativity of Mary in Ethiopian art"
    ]
   },
   {
@@ -14,6 +18,9 @@
    "q": [
     "Exaltation of the Cross icon",
     "Elevation of the Holy Cross icon"
+   ],
+   "cat": [
+    "Icons of the Exaltation of the Holy Cross"
    ]
   },
   {
@@ -22,6 +29,9 @@
     "Presentation of Mary icon",
     "Entry of the Theotokos into the Temple icon",
     "Coptic icon presentation of the Virgin"
+   ],
+   "cat": [
+    "Icons of the Presentation of Mary"
    ]
   },
   {
@@ -30,6 +40,10 @@
     "Coptic icon Nativity",
     "Ethiopian Nativity painting",
     "Nativity of Christ icon"
+   ],
+   "cat": [
+    "Coptic icons of the Nativity",
+    "Icons of the Nativity of Jesus"
    ]
   },
   {
@@ -38,6 +52,10 @@
     "Coptic icon Baptism of Christ",
     "Ethiopian Baptism of Christ",
     "Theophany icon"
+   ],
+   "cat": [
+    "Icons of the Baptism of Christ",
+    "Baptism of Christ in Coptic art"
    ]
   },
   {
@@ -46,6 +64,9 @@
     "Presentation of Jesus at the Temple icon",
     "Meeting of the Lord icon",
     "Coptic icon Presentation in the Temple"
+   ],
+   "cat": [
+    "Icons of the Presentation of Jesus at the Temple"
    ]
   },
   {
@@ -54,6 +75,10 @@
     "Coptic icon Annunciation",
     "Ethiopian Annunciation",
     "Annunciation icon Novgorod"
+   ],
+   "cat": [
+    "Icons of the Annunciation",
+    "Annunciation in Coptic art"
    ]
   },
   {
@@ -62,6 +87,9 @@
     "Coptic icon Entry into Jerusalem",
     "Ethiopian Entry into Jerusalem",
     "Entry into Jerusalem icon"
+   ],
+   "cat": [
+    "Icons of the Entry into Jerusalem"
    ]
   },
   {
@@ -70,6 +98,10 @@
     "Coptic icon Crucifixion",
     "Ethiopian Crucifixion painting",
     "Crucifixion icon Dionisy"
+   ],
+   "cat": [
+    "Icons of the Crucifixion",
+    "Coptic icons"
    ]
   },
   {
@@ -79,6 +111,10 @@
     "Ethiopian Resurrection",
     "Anastasis icon",
     "Descent into Hell icon"
+   ],
+   "cat": [
+    "Icons of the Descent into Hell",
+    "Icons of the Resurrection of Jesus"
    ]
   },
   {
@@ -87,6 +123,9 @@
     "Coptic icon Ascension",
     "Ethiopian Ascension",
     "Ascension icon Rublev"
+   ],
+   "cat": [
+    "Icons of the Ascension of Jesus"
    ]
   },
   {
@@ -95,6 +134,10 @@
     "Coptic icon Pentecost",
     "Ethiopian Pentecost",
     "Pentecost icon"
+   ],
+   "cat": [
+    "Icons of the Pentecost",
+    "Pentecost in Coptic art"
    ]
   },
   {
@@ -103,6 +146,9 @@
     "Coptic icon Transfiguration",
     "Ethiopian Transfiguration",
     "Transfiguration icon Theophanes"
+   ],
+   "cat": [
+    "Icons of the Transfiguration of Jesus"
    ]
   },
   {
@@ -111,6 +157,10 @@
     "Coptic icon Dormition",
     "Ethiopian Dormition of Mary",
     "Dormition icon"
+   ],
+   "cat": [
+    "Icons of the Dormition of the Theotokos",
+    "Dormition in Ethiopian art"
    ]
   },
   {
@@ -118,12 +168,18 @@
    "q": [
     "Pokrov icon",
     "Intercession of the Theotokos icon"
+   ],
+   "cat": [
+    "Icons of the Intercession of the Theotokos"
    ]
   },
   {
    "id": "feast-trinity",
    "q": [
     "Rublev Trinity"
+   ],
+   "cat": [
+    "Trinity (Andrei Rublev)"
    ]
   },
   {
@@ -131,6 +187,10 @@
    "q": [
     "Coptic icon Moses the Black",
     "Moses the Black icon"
+   ],
+   "cat": [
+    "Icons of Moses the Black",
+    "Moses the Black"
    ]
   },
   {
@@ -138,12 +198,20 @@
    "q": [
     "Coptic icon Mary of Egypt",
     "Mary of Egypt icon"
+   ],
+   "cat": [
+    "Icons of Mary of Egypt",
+    "Mary of Egypt"
    ]
   },
   {
    "id": "herman-of-alaska",
    "q": [
     "Herman of Alaska icon",
+    "Herman of Alaska"
+   ],
+   "cat": [
+    "Icons of Herman of Alaska",
     "Herman of Alaska"
    ]
   },
@@ -152,6 +220,10 @@
    "q": [
     "Innocent of Alaska icon",
     "Innocent of Moscow Veniaminov"
+   ],
+   "cat": [
+    "Icons of Innocent of Alaska",
+    "Innocent of Alaska"
    ]
   },
   {
@@ -159,6 +231,10 @@
    "q": [
     "Nicholas of Japan icon",
     "Nikolai Kasatkin"
+   ],
+   "cat": [
+    "Icons of Nicholas of Japan",
+    "Nicholas of Japan"
    ]
   },
   {
@@ -166,12 +242,20 @@
    "q": [
     "Coptic icon Saint Nicholas",
     "Nicholas of Myra icon"
+   ],
+   "cat": [
+    "Icons of Nicholas of Myra",
+    "Nicholas of Myra"
    ]
   },
   {
    "id": "mary-magdalene",
    "q": [
     "Coptic icon Mary Magdalene",
+    "Mary Magdalene icon myrrhbearer"
+   ],
+   "cat": [
+    "Icons of Mary Magdalene icon myrrhbearer",
     "Mary Magdalene icon myrrhbearer"
    ]
   },
@@ -180,12 +264,20 @@
    "q": [
     "Coptic Saint Thecla",
     "Thecla icon"
+   ],
+   "cat": [
+    "Icons of Thecla",
+    "Thecla"
    ]
   },
   {
    "id": "macrina-the-younger",
    "q": [
     "Macrina the Younger icon"
+   ],
+   "cat": [
+    "Icons of Macrina the Younger",
+    "Macrina the Younger"
    ]
   },
   {
@@ -193,6 +285,10 @@
    "q": [
     "Coptic icon Basil the Great",
     "Basil the Great icon"
+   ],
+   "cat": [
+    "Icons of Basil the Great",
+    "Basil the Great"
    ]
   },
   {
@@ -201,6 +297,10 @@
     "Coptic icon Saint Anthony",
     "Anthony the Great icon",
     "Ethiopian Saint Anthony"
+   ],
+   "cat": [
+    "Icons of Anthony the Great",
+    "Anthony the Great"
    ]
   },
   {
@@ -208,6 +308,10 @@
    "q": [
     "Coptic icon Athanasius",
     "Athanasius of Alexandria icon"
+   ],
+   "cat": [
+    "Icons of Athanasius of Alexandria",
+    "Athanasius of Alexandria"
    ]
   },
   {
@@ -215,6 +319,10 @@
    "q": [
     "Coptic icon John Chrysostom",
     "John Chrysostom icon"
+   ],
+   "cat": [
+    "Icons of John Chrysostom",
+    "John Chrysostom"
    ]
   },
   {
@@ -222,12 +330,20 @@
    "q": [
     "Saint Nino icon",
     "Nino of Georgia icon"
+   ],
+   "cat": [
+    "Icons of Saint Nino",
+    "Saint Nino"
    ]
   },
   {
    "id": "catherine-of-alexandria",
    "q": [
     "Coptic icon Saint Catherine",
+    "Catherine of Alexandria icon Sinai"
+   ],
+   "cat": [
+    "Icons of Catherine of Alexandria icon Sinai",
     "Catherine of Alexandria icon Sinai"
    ]
   },
@@ -236,6 +352,10 @@
    "q": [
     "Photini Samaritan woman icon",
     "Samaritan woman at the well icon"
+   ],
+   "cat": [
+    "Icons of Photini Samaritan woman",
+    "Photini Samaritan woman"
    ]
   },
   {
@@ -243,6 +363,10 @@
    "q": [
     "Ignatius of Antioch icon",
     "Ignatius Theophorus"
+   ],
+   "cat": [
+    "Icons of Ignatius of Antioch",
+    "Ignatius of Antioch"
    ]
   },
   {
@@ -250,6 +374,10 @@
    "q": [
     "Syncletica icon",
     "Amma Syncletica"
+   ],
+   "cat": [
+    "Icons of Syncletica",
+    "Syncletica"
    ]
   },
   {
@@ -257,6 +385,10 @@
    "q": [
     "Olympias the Deaconess icon",
     "Saint Olympias"
+   ],
+   "cat": [
+    "Icons of Olympias the Deaconess",
+    "Olympias the Deaconess"
    ]
   },
   {
@@ -264,6 +396,10 @@
    "q": [
     "Ephrem the Syrian icon",
     "Syriac Ephrem"
+   ],
+   "cat": [
+    "Icons of Ephrem the Syrian",
+    "Ephrem the Syrian"
    ]
   },
   {
@@ -271,6 +407,10 @@
    "q": [
     "Coptic icon Saint Barbara",
     "Barbara great martyr icon"
+   ],
+   "cat": [
+    "Icons of Barbara great martyr",
+    "Barbara great martyr"
    ]
   },
   {
@@ -278,12 +418,20 @@
    "q": [
     "Ambrose of Milan mosaic",
     "Ambrose of Milan icon"
+   ],
+   "cat": [
+    "Icons of Ambrose of Milan",
+    "Ambrose of Milan"
    ]
   },
   {
    "id": "spyridon",
    "q": [
     "Spyridon of Trimythous icon"
+   ],
+   "cat": [
+    "Icons of Spyridon of Trimythous",
+    "Spyridon of Trimythous"
    ]
   },
   {
@@ -291,6 +439,10 @@
    "q": [
     "Coptic Symeon Stylite",
     "Symeon the Stylite icon"
+   ],
+   "cat": [
+    "Icons of Symeon the Stylite",
+    "Symeon the Stylite"
    ]
   },
   {
@@ -299,6 +451,11 @@
     "Coptic icon Virgin and Child",
     "Yuhanna al-Armani icon",
     "Ethiopian Virgin and Child painting"
+   ],
+   "cat": [
+    "Coptic icons",
+    "Icons by Yuhanna al-Armani",
+    "Ethiopian icons"
    ]
   },
   {
@@ -307,6 +464,10 @@
     "Christ and Abbot Mena",
     "Coptic icon Christ Pantocrator",
     "Ethiopian icon Christ"
+   ],
+   "cat": [
+    "Coptic icons",
+    "Ethiopian icons"
    ]
   },
   {
@@ -314,6 +475,10 @@
    "q": [
     "Coptic icon John the Baptist (the Forerunner)",
     "John the Baptist (the Forerunner) icon",
+    "John the Baptist (the Forerunner)"
+   ],
+   "cat": [
+    "Icons of John the Baptist (the Forerunner)",
     "John the Baptist (the Forerunner)"
    ]
   },
@@ -323,6 +488,10 @@
     "Coptic icon Apostle Peter",
     "Apostle Peter icon",
     "Apostle Peter"
+   ],
+   "cat": [
+    "Icons of Apostle Peter",
+    "Apostle Peter"
    ]
   },
   {
@@ -330,6 +499,10 @@
    "q": [
     "Coptic icon Apostle Paul",
     "Apostle Paul icon",
+    "Apostle Paul"
+   ],
+   "cat": [
+    "Icons of Apostle Paul",
     "Apostle Paul"
    ]
   },
@@ -339,6 +512,10 @@
     "Coptic icon Apostle Andrew the First-called",
     "Apostle Andrew the First-called icon",
     "Apostle Andrew the First-called"
+   ],
+   "cat": [
+    "Icons of Apostle Andrew the First-called",
+    "Apostle Andrew the First-called"
    ]
   },
   {
@@ -346,6 +523,10 @@
    "q": [
     "Coptic icon Apostle John the Theologian",
     "Apostle John the Theologian icon",
+    "Apostle John the Theologian"
+   ],
+   "cat": [
+    "Icons of Apostle John the Theologian",
     "Apostle John the Theologian"
    ]
   },
@@ -355,6 +536,10 @@
     "Coptic icon Stephen the Protomartyr",
     "Stephen the Protomartyr icon",
     "Stephen the Protomartyr"
+   ],
+   "cat": [
+    "Icons of Stephen the Protomartyr",
+    "Stephen the Protomartyr"
    ]
   },
   {
@@ -362,6 +547,10 @@
    "q": [
     "Coptic icon James the Brother of the Lord",
     "James the Brother of the Lord icon",
+    "James the Brother of the Lord"
+   ],
+   "cat": [
+    "Icons of James the Brother of the Lord",
     "James the Brother of the Lord"
    ]
   },
@@ -371,6 +560,10 @@
     "Coptic icon Luke the Evangelist",
     "Luke the Evangelist icon",
     "Luke the Evangelist"
+   ],
+   "cat": [
+    "Icons of Luke the Evangelist",
+    "Luke the Evangelist"
    ]
   },
   {
@@ -378,6 +571,10 @@
    "q": [
     "Coptic icon Joseph the Betrothed",
     "Joseph the Betrothed icon",
+    "Joseph the Betrothed"
+   ],
+   "cat": [
+    "Icons of Joseph the Betrothed",
     "Joseph the Betrothed"
    ]
   },
@@ -387,6 +584,10 @@
     "Coptic icon Joachim and Anna, parents of the Theotokos",
     "Joachim and Anna, parents of the Theotokos icon",
     "Joachim and Anna, parents of the Theotokos"
+   ],
+   "cat": [
+    "Icons of Joachim and Anna, parents of the Theotokos",
+    "Joachim and Anna, parents of the Theotokos"
    ]
   },
   {
@@ -394,6 +595,10 @@
    "q": [
     "Coptic icon Righteous Elizabeth, mother of John the Baptist (with Zechariah)",
     "Righteous Elizabeth, mother of John the Baptist (with Zechariah) icon",
+    "Righteous Elizabeth, mother of John the Baptist (with Zechariah)"
+   ],
+   "cat": [
+    "Icons of Righteous Elizabeth, mother of John the Baptist (with Zechariah)",
     "Righteous Elizabeth, mother of John the Baptist (with Zechariah)"
    ]
   },
@@ -403,6 +608,10 @@
     "Coptic icon Junia (with Andronicus), apostles",
     "Junia (with Andronicus), apostles icon",
     "Junia (with Andronicus), apostles"
+   ],
+   "cat": [
+    "Icons of Junia (with Andronicus), apostles",
+    "Junia (with Andronicus), apostles"
    ]
   },
   {
@@ -410,6 +619,10 @@
    "q": [
     "Coptic icon Lydia of Thyatira",
     "Lydia of Thyatira icon",
+    "Lydia of Thyatira"
+   ],
+   "cat": [
+    "Icons of Lydia of Thyatira",
     "Lydia of Thyatira"
    ]
   },
@@ -419,6 +632,10 @@
     "Coptic icon Martha and Mary of Bethany",
     "Martha and Mary of Bethany icon",
     "Martha and Mary of Bethany"
+   ],
+   "cat": [
+    "Icons of Martha and Mary of Bethany",
+    "Martha and Mary of Bethany"
    ]
   },
   {
@@ -426,6 +643,10 @@
    "q": [
     "Coptic icon Lazarus of Bethany (the Four-days dead), bishop of Kition",
     "Lazarus of Bethany (the Four-days dead), bishop of Kition icon",
+    "Lazarus of Bethany (the Four-days dead), bishop of Kition"
+   ],
+   "cat": [
+    "Icons of Lazarus of Bethany (the Four-days dead), bishop of Kition",
     "Lazarus of Bethany (the Four-days dead), bishop of Kition"
    ]
   },
@@ -435,6 +656,10 @@
     "Coptic icon Priscilla and Aquila",
     "Priscilla and Aquila icon",
     "Priscilla and Aquila"
+   ],
+   "cat": [
+    "Icons of Priscilla and Aquila",
+    "Priscilla and Aquila"
    ]
   },
   {
@@ -442,6 +667,10 @@
    "q": [
     "Coptic icon Phoebe the Deaconess",
     "Phoebe the Deaconess icon",
+    "Phoebe the Deaconess"
+   ],
+   "cat": [
+    "Icons of Phoebe the Deaconess",
     "Phoebe the Deaconess"
    ]
   },
@@ -451,6 +680,10 @@
     "Coptic icon Joanna the Myrrh-bearer",
     "Joanna the Myrrh-bearer icon",
     "Joanna the Myrrh-bearer"
+   ],
+   "cat": [
+    "Icons of Joanna the Myrrh-bearer",
+    "Joanna the Myrrh-bearer"
    ]
   },
   {
@@ -458,6 +691,10 @@
    "q": [
     "Coptic icon Polycarp of Smyrna",
     "Polycarp of Smyrna icon",
+    "Polycarp of Smyrna"
+   ],
+   "cat": [
+    "Icons of Polycarp of Smyrna",
     "Polycarp of Smyrna"
    ]
   },
@@ -467,6 +704,10 @@
     "Coptic icon Justin Martyr",
     "Justin Martyr icon",
     "Justin Martyr"
+   ],
+   "cat": [
+    "Icons of Justin Martyr",
+    "Justin Martyr"
    ]
   },
   {
@@ -474,6 +715,10 @@
    "q": [
     "Coptic icon Perpetua and Felicity",
     "Perpetua and Felicity icon",
+    "Perpetua and Felicity"
+   ],
+   "cat": [
+    "Icons of Perpetua and Felicity",
     "Perpetua and Felicity"
    ]
   },
@@ -483,6 +728,10 @@
     "Coptic icon Blandina and the Martyrs of Lyons",
     "Blandina and the Martyrs of Lyons icon",
     "Blandina and the Martyrs of Lyons"
+   ],
+   "cat": [
+    "Icons of Blandina and the Martyrs of Lyons",
+    "Blandina and the Martyrs of Lyons"
    ]
   },
   {
@@ -490,6 +739,10 @@
    "q": [
     "Coptic icon Agnes of Rome",
     "Agnes of Rome icon",
+    "Agnes of Rome"
+   ],
+   "cat": [
+    "Icons of Agnes of Rome",
     "Agnes of Rome"
    ]
   },
@@ -499,6 +752,10 @@
     "Coptic icon Agatha of Sicily",
     "Agatha of Sicily icon",
     "Agatha of Sicily"
+   ],
+   "cat": [
+    "Icons of Agatha of Sicily",
+    "Agatha of Sicily"
    ]
   },
   {
@@ -506,6 +763,10 @@
    "q": [
     "Coptic icon Lucy of Syracuse",
     "Lucy of Syracuse icon",
+    "Lucy of Syracuse"
+   ],
+   "cat": [
+    "Icons of Lucy of Syracuse",
     "Lucy of Syracuse"
    ]
   },
@@ -515,6 +776,10 @@
     "Coptic icon Great-martyr George",
     "Great-martyr George icon",
     "Great-martyr George"
+   ],
+   "cat": [
+    "Icons of Great-martyr George",
+    "Great-martyr George"
    ]
   },
   {
@@ -522,6 +787,10 @@
    "q": [
     "Coptic icon Great-martyr Demetrius of Thessalonica",
     "Great-martyr Demetrius of Thessalonica icon",
+    "Great-martyr Demetrius of Thessalonica"
+   ],
+   "cat": [
+    "Icons of Great-martyr Demetrius of Thessalonica",
     "Great-martyr Demetrius of Thessalonica"
    ]
   },
@@ -531,6 +800,10 @@
     "Coptic icon Great-martyr Panteleimon the Healer",
     "Great-martyr Panteleimon the Healer icon",
     "Great-martyr Panteleimon the Healer"
+   ],
+   "cat": [
+    "Icons of Great-martyr Panteleimon the Healer",
+    "Great-martyr Panteleimon the Healer"
    ]
   },
   {
@@ -538,6 +811,10 @@
    "q": [
     "Coptic icon Agape, Irene and Chionia of Thessalonica",
     "Agape, Irene and Chionia of Thessalonica icon",
+    "Agape, Irene and Chionia of Thessalonica"
+   ],
+   "cat": [
+    "Icons of Agape, Irene and Chionia of Thessalonica",
     "Agape, Irene and Chionia of Thessalonica"
    ]
   },
@@ -547,6 +824,10 @@
     "Coptic icon Faith, Hope, Love and their mother Sophia",
     "Faith, Hope, Love and their mother Sophia icon",
     "Faith, Hope, Love and their mother Sophia"
+   ],
+   "cat": [
+    "Icons of Faith, Hope, Love and their mother Sophia",
+    "Faith, Hope, Love and their mother Sophia"
    ]
   },
   {
@@ -554,6 +835,10 @@
    "q": [
     "Coptic icon Tatiana of Rome",
     "Tatiana of Rome icon",
+    "Tatiana of Rome"
+   ],
+   "cat": [
+    "Icons of Tatiana of Rome",
     "Tatiana of Rome"
    ]
   },
@@ -563,6 +848,10 @@
     "Coptic icon Great-martyr Marina (Margaret) of Antioch",
     "Great-martyr Marina (Margaret) of Antioch icon",
     "Great-martyr Marina (Margaret) of Antioch"
+   ],
+   "cat": [
+    "Icons of Great-martyr Marina (Margaret) of Antioch",
+    "Great-martyr Marina (Margaret) of Antioch"
    ]
   },
   {
@@ -570,6 +859,10 @@
    "q": [
     "Coptic icon Great-martyr Euphemia the All-praised",
     "Great-martyr Euphemia the All-praised icon",
+    "Great-martyr Euphemia the All-praised"
+   ],
+   "cat": [
+    "Icons of Great-martyr Euphemia the All-praised",
     "Great-martyr Euphemia the All-praised"
    ]
   },
@@ -579,6 +872,10 @@
     "Coptic icon Great-martyr Paraskeva of Iconium (Friday)",
     "Great-martyr Paraskeva of Iconium (Friday) icon",
     "Great-martyr Paraskeva of Iconium (Friday)"
+   ],
+   "cat": [
+    "Icons of Great-martyr Paraskeva of Iconium (Friday)",
+    "Great-martyr Paraskeva of Iconium (Friday)"
    ]
   },
   {
@@ -586,6 +883,10 @@
    "q": [
     "Coptic icon Great-martyr Anastasia the Deliverer from Bonds",
     "Great-martyr Anastasia the Deliverer from Bonds icon",
+    "Great-martyr Anastasia the Deliverer from Bonds"
+   ],
+   "cat": [
+    "Icons of Great-martyr Anastasia the Deliverer from Bonds",
     "Great-martyr Anastasia the Deliverer from Bonds"
    ]
   },
@@ -595,6 +896,10 @@
     "Coptic icon Cyprian of Carthage",
     "Cyprian of Carthage icon",
     "Cyprian of Carthage"
+   ],
+   "cat": [
+    "Icons of Cyprian of Carthage",
+    "Cyprian of Carthage"
    ]
   },
   {
@@ -602,6 +907,10 @@
    "q": [
     "Coptic icon The Forty Martyrs of Sebaste",
     "The Forty Martyrs of Sebaste icon",
+    "The Forty Martyrs of Sebaste"
+   ],
+   "cat": [
+    "Icons of The Forty Martyrs of Sebaste",
     "The Forty Martyrs of Sebaste"
    ]
   },
@@ -611,6 +920,10 @@
     "Coptic icon Irenaeus of Lyons",
     "Irenaeus of Lyons icon",
     "Irenaeus of Lyons"
+   ],
+   "cat": [
+    "Icons of Irenaeus of Lyons",
+    "Irenaeus of Lyons"
    ]
   },
   {
@@ -618,6 +931,10 @@
    "q": [
     "Coptic icon Gregory the Theologian (of Nazianzus)",
     "Gregory the Theologian (of Nazianzus) icon",
+    "Gregory the Theologian (of Nazianzus)"
+   ],
+   "cat": [
+    "Icons of Gregory the Theologian (of Nazianzus)",
     "Gregory the Theologian (of Nazianzus)"
    ]
   },
@@ -627,6 +944,10 @@
     "Coptic icon Gregory of Nyssa",
     "Gregory of Nyssa icon",
     "Gregory of Nyssa"
+   ],
+   "cat": [
+    "Icons of Gregory of Nyssa",
+    "Gregory of Nyssa"
    ]
   },
   {
@@ -634,6 +955,10 @@
    "q": [
     "Coptic icon Cyril of Alexandria",
     "Cyril of Alexandria icon",
+    "Cyril of Alexandria"
+   ],
+   "cat": [
+    "Icons of Cyril of Alexandria",
     "Cyril of Alexandria"
    ]
   },
@@ -643,6 +968,10 @@
     "Coptic icon Cyril of Jerusalem",
     "Cyril of Jerusalem icon",
     "Cyril of Jerusalem"
+   ],
+   "cat": [
+    "Icons of Cyril of Jerusalem",
+    "Cyril of Jerusalem"
    ]
   },
   {
@@ -650,6 +979,10 @@
    "q": [
     "Coptic icon Blessed Augustine of Hippo",
     "Blessed Augustine of Hippo icon",
+    "Blessed Augustine of Hippo"
+   ],
+   "cat": [
+    "Icons of Blessed Augustine of Hippo",
     "Blessed Augustine of Hippo"
    ]
   },
@@ -659,6 +992,10 @@
     "Coptic icon Martin of Tours",
     "Martin of Tours icon",
     "Martin of Tours"
+   ],
+   "cat": [
+    "Icons of Martin of Tours",
+    "Martin of Tours"
    ]
   },
   {
@@ -666,6 +1003,10 @@
    "q": [
     "Coptic icon Patrick of Ireland",
     "Patrick of Ireland icon",
+    "Patrick of Ireland"
+   ],
+   "cat": [
+    "Icons of Patrick of Ireland",
     "Patrick of Ireland"
    ]
   },
@@ -675,6 +1016,10 @@
     "Coptic icon Brigid of Kildare",
     "Brigid of Kildare icon",
     "Brigid of Kildare"
+   ],
+   "cat": [
+    "Icons of Brigid of Kildare",
+    "Brigid of Kildare"
    ]
   },
   {
@@ -682,6 +1027,10 @@
    "q": [
     "Coptic icon Gregory the Dialogist (Gregory the Great, Pope of Rome)",
     "Gregory the Dialogist (Gregory the Great, Pope of Rome) icon",
+    "Gregory the Dialogist (Gregory the Great, Pope of Rome)"
+   ],
+   "cat": [
+    "Icons of Gregory the Dialogist (Gregory the Great, Pope of Rome)",
     "Gregory the Dialogist (Gregory the Great, Pope of Rome)"
    ]
   },
@@ -691,6 +1040,10 @@
     "Coptic icon Maximus the Confessor",
     "Maximus the Confessor icon",
     "Maximus the Confessor"
+   ],
+   "cat": [
+    "Icons of Maximus the Confessor",
+    "Maximus the Confessor"
    ]
   },
   {
@@ -698,6 +1051,10 @@
    "q": [
     "Coptic icon John of Damascus",
     "John of Damascus icon",
+    "John of Damascus"
+   ],
+   "cat": [
+    "Icons of John of Damascus",
     "John of Damascus"
    ]
   },
@@ -707,6 +1064,10 @@
     "Coptic icon Isaac the Syrian",
     "Isaac the Syrian icon",
     "Isaac the Syrian"
+   ],
+   "cat": [
+    "Icons of Isaac the Syrian",
+    "Isaac the Syrian"
    ]
   },
   {
@@ -714,6 +1075,10 @@
    "q": [
     "Coptic icon John Climacus (of the Ladder)",
     "John Climacus (of the Ladder) icon",
+    "John Climacus (of the Ladder)"
+   ],
+   "cat": [
+    "Icons of John Climacus (of the Ladder)",
     "John Climacus (of the Ladder)"
    ]
   },
@@ -723,6 +1088,10 @@
     "Coptic icon Cyril and Methodius, Enlighteners of the Slavs",
     "Cyril and Methodius, Enlighteners of the Slavs icon",
     "Cyril and Methodius, Enlighteners of the Slavs"
+   ],
+   "cat": [
+    "Icons of Cyril and Methodius, Enlighteners of the Slavs",
+    "Cyril and Methodius, Enlighteners of the Slavs"
    ]
   },
   {
@@ -730,6 +1099,10 @@
    "q": [
     "Coptic icon Melania the Younger",
     "Melania the Younger icon",
+    "Melania the Younger"
+   ],
+   "cat": [
+    "Icons of Melania the Younger",
     "Melania the Younger"
    ]
   },
@@ -739,6 +1112,10 @@
     "Coptic icon Pelagia the Penitent",
     "Pelagia the Penitent icon",
     "Pelagia the Penitent"
+   ],
+   "cat": [
+    "Icons of Pelagia the Penitent",
+    "Pelagia the Penitent"
    ]
   },
   {
@@ -746,6 +1123,10 @@
    "q": [
     "Coptic icon Genevieve of Paris",
     "Genevieve of Paris icon",
+    "Genevieve of Paris"
+   ],
+   "cat": [
+    "Icons of Genevieve of Paris",
     "Genevieve of Paris"
    ]
   },
@@ -755,6 +1136,10 @@
     "Coptic icon Constantine and Helen, Equal-to-the-Apostles",
     "Constantine and Helen, Equal-to-the-Apostles icon",
     "Constantine and Helen, Equal-to-the-Apostles"
+   ],
+   "cat": [
+    "Icons of Constantine and Helen, Equal-to-the-Apostles",
+    "Constantine and Helen, Equal-to-the-Apostles"
    ]
   },
   {
@@ -762,6 +1147,10 @@
    "q": [
     "Coptic icon Empress Theodora, restorer of the icons",
     "Empress Theodora, restorer of the icons icon",
+    "Empress Theodora, restorer of the icons"
+   ],
+   "cat": [
+    "Icons of Empress Theodora, restorer of the icons",
     "Empress Theodora, restorer of the icons"
    ]
   },
@@ -771,6 +1160,10 @@
     "Coptic icon Olga of Kiev",
     "Olga of Kiev icon",
     "Olga of Kiev"
+   ],
+   "cat": [
+    "Icons of Olga of Kiev",
+    "Olga of Kiev"
    ]
   },
   {
@@ -778,6 +1171,10 @@
    "q": [
     "Coptic icon Kassiani the Hymnographer",
     "Kassiani the Hymnographer icon",
+    "Kassiani the Hymnographer"
+   ],
+   "cat": [
+    "Icons of Kassiani the Hymnographer",
     "Kassiani the Hymnographer"
    ]
   },
@@ -787,6 +1184,10 @@
     "Coptic icon Pachomius the Great",
     "Pachomius the Great icon",
     "Pachomius the Great"
+   ],
+   "cat": [
+    "Icons of Pachomius the Great",
+    "Pachomius the Great"
    ]
   },
   {
@@ -794,6 +1195,10 @@
    "q": [
     "Coptic icon Macarius the Great of Egypt",
     "Macarius the Great of Egypt icon",
+    "Macarius the Great of Egypt"
+   ],
+   "cat": [
+    "Icons of Macarius the Great of Egypt",
     "Macarius the Great of Egypt"
    ]
   },
@@ -803,6 +1208,10 @@
     "Coptic icon Sabbas the Sanctified",
     "Sabbas the Sanctified icon",
     "Sabbas the Sanctified"
+   ],
+   "cat": [
+    "Icons of Sabbas the Sanctified",
+    "Sabbas the Sanctified"
    ]
   },
   {
@@ -810,6 +1219,10 @@
    "q": [
     "Coptic icon Simeon the Stylite",
     "Simeon the Stylite icon",
+    "Simeon the Stylite"
+   ],
+   "cat": [
+    "Icons of Simeon the Stylite",
     "Simeon the Stylite"
    ]
   },
@@ -819,6 +1232,10 @@
     "Coptic icon Benedict of Nursia",
     "Benedict of Nursia icon",
     "Benedict of Nursia"
+   ],
+   "cat": [
+    "Icons of Benedict of Nursia",
+    "Benedict of Nursia"
    ]
   },
   {
@@ -826,6 +1243,10 @@
    "q": [
     "Coptic icon Sergius of Radonezh",
     "Sergius of Radonezh icon",
+    "Sergius of Radonezh"
+   ],
+   "cat": [
+    "Icons of Sergius of Radonezh",
     "Sergius of Radonezh"
    ]
   },
@@ -835,6 +1256,10 @@
     "Coptic icon Seraphim of Sarov",
     "Seraphim of Sarov icon",
     "Seraphim of Sarov"
+   ],
+   "cat": [
+    "Icons of Seraphim of Sarov",
+    "Seraphim of Sarov"
    ]
   },
   {
@@ -842,6 +1267,10 @@
    "q": [
     "Coptic icon Xenia of Petersburg",
     "Xenia of Petersburg icon",
+    "Xenia of Petersburg"
+   ],
+   "cat": [
+    "Icons of Xenia of Petersburg",
     "Xenia of Petersburg"
    ]
   },
@@ -851,6 +1280,10 @@
     "Coptic icon Juliana of Lazarevo (the Merciful)",
     "Juliana of Lazarevo (the Merciful) icon",
     "Juliana of Lazarevo (the Merciful)"
+   ],
+   "cat": [
+    "Icons of Juliana of Lazarevo (the Merciful)",
+    "Juliana of Lazarevo (the Merciful)"
    ]
   },
   {
@@ -858,6 +1291,10 @@
    "q": [
     "Coptic icon Peter and Fevronia of Murom",
     "Peter and Fevronia of Murom icon",
+    "Peter and Fevronia of Murom"
+   ],
+   "cat": [
+    "Icons of Peter and Fevronia of Murom",
     "Peter and Fevronia of Murom"
    ]
   },
@@ -867,6 +1304,10 @@
     "Coptic icon Grand Duchess Elizabeth the New Martyr",
     "Grand Duchess Elizabeth the New Martyr icon",
     "Grand Duchess Elizabeth the New Martyr"
+   ],
+   "cat": [
+    "Icons of Grand Duchess Elizabeth the New Martyr",
+    "Grand Duchess Elizabeth the New Martyr"
    ]
   },
   {
@@ -874,6 +1315,10 @@
    "q": [
     "Coptic icon Sava of Serbia",
     "Sava of Serbia icon",
+    "Sava of Serbia"
+   ],
+   "cat": [
+    "Icons of Sava of Serbia",
     "Sava of Serbia"
    ]
   },
@@ -883,6 +1328,10 @@
     "Coptic icon Nektarios of Aegina",
     "Nektarios of Aegina icon",
     "Nektarios of Aegina"
+   ],
+   "cat": [
+    "Icons of Nektarios of Aegina",
+    "Nektarios of Aegina"
    ]
   },
   {
@@ -890,6 +1339,10 @@
    "q": [
     "Coptic icon John of Shanghai and San Francisco",
     "John of Shanghai and San Francisco icon",
+    "John of Shanghai and San Francisco"
+   ],
+   "cat": [
+    "Icons of John of Shanghai and San Francisco",
     "John of Shanghai and San Francisco"
    ]
   },
@@ -899,6 +1352,10 @@
     "Coptic icon Frumentius, Enlightener of Ethiopia",
     "Frumentius, Enlightener of Ethiopia icon",
     "Frumentius, Enlightener of Ethiopia"
+   ],
+   "cat": [
+    "Icons of Frumentius, Enlightener of Ethiopia",
+    "Frumentius, Enlightener of Ethiopia"
    ]
   },
   {
@@ -906,6 +1363,10 @@
    "q": [
     "Coptic icon Gregory the Illuminator of Armenia",
     "Gregory the Illuminator of Armenia icon",
+    "Gregory the Illuminator of Armenia"
+   ],
+   "cat": [
+    "Icons of Gregory the Illuminator of Armenia",
     "Gregory the Illuminator of Armenia"
    ]
   },
@@ -915,6 +1376,10 @@
     "Coptic icon Cosmas and Damian, the Unmercenaries",
     "Cosmas and Damian, the Unmercenaries icon",
     "Cosmas and Damian, the Unmercenaries"
+   ],
+   "cat": [
+    "Icons of Cosmas and Damian, the Unmercenaries",
+    "Cosmas and Damian, the Unmercenaries"
    ]
   },
   {
@@ -922,6 +1387,10 @@
    "q": [
     "Coptic icon Gregory Palamas",
     "Gregory Palamas icon",
+    "Gregory Palamas"
+   ],
+   "cat": [
+    "Icons of Gregory Palamas",
     "Gregory Palamas"
    ]
   }
