@@ -14,7 +14,7 @@ import { Invitation, invitationFor, invitationTitle } from './invitations';
 import { Books, booksSummary, useBooks } from './books';
 import { MusicPage } from './music';
 import { bookByName } from './bible-books';
-import { fmtISO, todayISO as fmtToday } from './store';
+import { fmtISO, todayISO as fmtToday, useStored } from './store';
 import { SharePage, sharingSummary } from './share';
 import { OurCalendar } from './our-calendar/calendar-view';
 import { LogStart, OurStory, storySummary } from './our-calendar/story';
@@ -34,7 +34,7 @@ import { CandleGlow, Halo, OrthodoxCross, Rule, SeasonMotif } from './ornaments'
 import { colors, fonts, glow, type } from './theme';
 import { useLook } from './season-art';
 import { lookFor, LookKey } from './season-look';
-import { CelestialClock, DailyOffice, DailyWalk, hourIndex, saintIcon, TwoCandles, WalkStation } from './office';
+import { CelestialClock, SeasonWelcome, DailyOffice, DailyWalk, hourIndex, saintIcon, TwoCandles, WalkStation } from './office';
 import { IconAbout } from './data/icons';
 
 function useNow(): Date {
@@ -86,6 +86,7 @@ export function TodayScreen({ date, setDate, openCalendar, openJourney, openInvi
   const journey = journeyDayFor(day);
   const invitation = invitationFor(day);
   const { items: names } = useNames();
+  const [seenSeason, setSeenSeason, seasonLoaded] = useStored<string>('seenSeason', '');
   const [walk, setWalk] = useState<number | null>(walkRequest ? walkRequest.station : null);
   useEffect(() => { if (walkRequest) setWalk(walkRequest.station); }, [walkRequest]);
 
@@ -153,6 +154,7 @@ export function TodayScreen({ date, setDate, openCalendar, openJourney, openInvi
   return (
     <View>
       {!isToday ? <TextLink center text="Return to today" onPress={() => setDate(todayYMD())} /> : null}
+      {isToday && seasonLoaded && seenSeason !== look.key ? <SeasonWelcome look={look} onClose={() => setSeenSeason(look.key)} /> : null}
       <DailyOffice
         day={day}
         hour={hour}

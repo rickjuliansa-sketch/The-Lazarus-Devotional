@@ -111,7 +111,10 @@ export function DailyOffice({ day, hour, saints, gospel, reflection, onWalk, onT
   return (
     <View>
       <View style={{ alignItems: 'center' }}>
-        <Text style={[st.seasonLabel, { color: look.gold }]}>{((previewOverride() ? null : day.season) ?? look.title).toUpperCase()}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+          <SeasonSeal look={look} />
+          <Text style={[st.seasonLabel, { color: look.gold, marginBottom: 0 }]}>{((previewOverride() ? null : day.season) ?? look.title).toUpperCase()}</Text>
+        </View>
         <Text style={st.date} accessibilityRole="header">{day.gregorian.d} {MONTHS[day.gregorian.m - 1]}</Text>
         <Text style={st.osDate}>{WEEKDAYS[day.weekday]} · {fmt(day.julian, false)}, Old Style</Text>
         <Ornament color={look.gold} />
@@ -230,7 +233,56 @@ export function DailyWalk({ stations, start, onLeave }: { stations: WalkStation[
   );
 }
 
+/** One character per season, stamped like a small red seal: a quiet nod to Cantonese. */
+export const SEAL: Record<string, { ch: string; jp: string; en: string }> = {
+  advent: { ch: '待', jp: 'doi6', en: 'waiting' },
+  nativity: { ch: '生', jp: 'sang1', en: 'born' },
+  theophany: { ch: '顯', jp: 'hin2', en: 'revealed' },
+  winter: { ch: '冬', jp: 'dung1', en: 'winter' },
+  lent: { ch: '齋', jp: 'zaai1', en: 'fasting' },
+  holyweek: { ch: '苦', jp: 'fu2', en: 'the Passion' },
+  pascha: { ch: '活', jp: 'wut6', en: 'alive' },
+  pentecost: { ch: '靈', jp: 'ling4', en: 'the Spirit' },
+  spring: { ch: '春', jp: 'ceon1', en: 'spring' },
+  summer: { ch: '夏', jp: 'haa6', en: 'summer' },
+  transfiguration: { ch: '光', jp: 'gwong1', en: 'light' },
+  autumn: { ch: '秋', jp: 'cau1', en: 'autumn' },
+};
+
+export function SeasonSeal({ look, size = 22 }: { look: Look; size?: number }) {
+  const seal = SEAL[look.key];
+  if (!seal) return null;
+  return (
+    <View accessibilityLabel={`${seal.ch}, ${seal.jp}: ${seal.en}`} style={{ width: size, height: size, borderRadius: 3, backgroundColor: '#A8262B', alignItems: 'center', justifyContent: 'center', transform: [{ rotate: '-4deg' }] }}>
+      <Text style={{ color: '#F7E7C8', fontSize: size * 0.62, lineHeight: size * 0.8 }}>{seal.ch}</Text>
+    </View>
+  );
+}
+
+/** Shown once when a new season begins, then dismissed. */
+export function SeasonWelcome({ look, onClose }: { look: Look; onClose: () => void }) {
+  const seal = SEAL[look.key];
+  return (
+    <View style={[st.welcome, { borderColor: look.gold }]}>
+      <SeasonSeal look={look} size={40} />
+      <Text style={[st.welcomeKicker, { color: look.gold }]}>A new season begins</Text>
+      <Text style={st.welcomeTitle}>{look.title}</Text>
+      <Text style={st.welcomeLine}>{look.line}</Text>
+      {seal ? <Text style={st.welcomeSeal}>{seal.ch} · {seal.jp} · “{seal.en}”</Text> : null}
+      <Pressable onPress={onClose} accessibilityRole="button" style={[st.welcomeBtn, { backgroundColor: look.btn }]}>
+        <Text style={{ fontFamily: fonts.uiBold, fontSize: 14, color: look.btnInk }}>Enter the season</Text>
+      </Pressable>
+    </View>
+  );
+}
+
 const st = StyleSheet.create({
+  welcome: { borderWidth: 1, borderRadius: 8, padding: 20, alignItems: 'center', marginBottom: 18, backgroundColor: 'rgba(0,0,0,0.3)' },
+  welcomeKicker: { fontFamily: fonts.ui, fontSize: 11, letterSpacing: 1.6, marginTop: 12, textTransform: 'uppercase' },
+  welcomeTitle: { fontFamily: fonts.display, fontSize: 28, color: colors.cream, marginTop: 4, textAlign: 'center' },
+  welcomeLine: { fontFamily: fonts.italic, fontSize: 16, color: colors.creamSoft, textAlign: 'center', marginTop: 6 },
+  welcomeSeal: { fontFamily: fonts.ui, fontSize: 12, color: colors.creamSoft, marginTop: 10 },
+  welcomeBtn: { marginTop: 16, minHeight: 44, paddingHorizontal: 24, borderRadius: 4, alignItems: 'center', justifyContent: 'center' },
   fill: { width: '100%', height: '100%' },
   seasonLabel: { fontFamily: fonts.ui, fontSize: 11, letterSpacing: 1.8, marginBottom: 4 },
   date: { fontFamily: fonts.display, fontSize: 34, color: colors.cream, textAlign: 'center' },
