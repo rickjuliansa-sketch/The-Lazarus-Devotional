@@ -58,15 +58,23 @@ const P: Record<string, Art | null> = {
 
 const I: Record<string, Icon | undefined> = {
   nativity: { name: 'The Nativity of Christ', src: require('../assets/seasons/icon-nativity.jpg'), credit: 'Nativity, Annunciation Cathedral, Moscow Kremlin (c. 1405). Public domain.' },
-  // Still to find (file names on Commons were wrong): Entry into Jerusalem, Crucifixion,
-  // Descent into Hades, Transfiguration.
   theophany: { name: 'The Baptism of Christ', src: require('../assets/seasons/icon-theophany.jpg'), credit: 'Baptism, Annunciation Cathedral, Moscow Kremlin (c. 1405). Public domain.' },
   palms: undefined,
-  crucifixion: undefined,
-  pascha: undefined,
+  crucifixion: { name: 'The Crucifixion', src: require('../assets/feasts/crucifixion.jpg'), credit: 'Coptic icon of the Crucifixion (before the 18th century). Public domain.' },
+  pascha: { name: 'The Resurrection', src: require('../assets/feasts/pascha.jpg'), credit: 'Coptic icon of the Resurrection (late 18th–early 19th century). Public domain.' },
   trinity: { name: 'The Holy Trinity', src: require('../assets/seasons/icon-trinity.jpg'), credit: 'The Trinity, Andrei Rublev (c. 1411–1425), Tretyakov Gallery. Public domain.' },
-  transfiguration: undefined,
+  transfiguration: { name: 'The Transfiguration', src: require('../assets/feasts/transfiguration.jpg'), credit: 'Gunda Gunde Gospels, Ethiopia (c. 1540), Walters Art Museum. Public domain.' },
 };
+
+/** Great feasts on fixed dates of the Church (Julian) calendar, month-day → icon. */
+const FIXED_FEASTS: Record<string, Icon> = {
+  '9-8': { name: 'The Nativity of the Mother of God', src: require('../assets/feasts/nativity-theotokos.jpg'), credit: 'Nikola Obrazopisov (1863), Bulgaria. Public domain.' },
+  '11-21': { name: 'The Entry of the Mother of God into the Temple', src: require('../assets/feasts/entry-theotokos.jpg'), credit: 'Icon, second half of the 14th century, Ohrid. Public domain.' },
+  '12-25': { name: 'The Nativity of Christ', src: require('../assets/feasts/nativity.jpg'), credit: 'Icon, 15th century. Public domain.' },
+  '2-2': { name: 'The Meeting of the Lord', src: require('../assets/feasts/meeting.jpg'), credit: 'Icon, 15th century, Metropolitan Museum of Art. Public domain (CC0).' },
+  '8-15': { name: 'The Dormition of the Mother of God', src: require('../assets/feasts/dormition.jpg'), credit: 'Coptic icon, 19th century. Public domain.' },
+};
+const ASCENSION: Icon = { name: 'The Ascension', src: require('../assets/feasts/ascension.jpg'), credit: 'Vasilyevsky tier, 1408, Tretyakov Gallery. Public domain.' };
 
 /* ------------------------------- Looks ------------------------------- */
 
@@ -173,8 +181,9 @@ function lookKeyFor(day: DayInfo): LookKey {
 
 /** The icon of the day: the look's icon, but palms for Lazarus Saturday and Palm Sunday. */
 export function iconFor(day: DayInfo, look: Look): Look['icon'] {
-  if (day.season === 'Lazarus Saturday' || day.season === 'Palm Sunday') return I.palms;
-  return look.icon;
+  if (day.season === 'Lazarus Saturday' || day.season === 'Palm Sunday') return I.palms ?? look.icon;
+  if (day.season === 'Ascension') return ASCENSION;
+  return FIXED_FEASTS[`${day.julian.m}-${day.julian.d}`] ?? look.icon;
 }
 
 /** Web only: ?season=<look> shows another season's look, for previewing. */

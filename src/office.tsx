@@ -9,7 +9,7 @@ import React, { useState } from 'react';
 import { Image, ImageSourcePropType, Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Line, Path, Rect } from 'react-native-svg';
 import { DayInfo, fmt, MONTHS, WEEKDAYS } from './calendar';
-import { previewOverride } from './season-look';
+import { iconFor, previewOverride } from './season-look';
 import { Hour } from './hours';
 import { SaintStub } from './content';
 import { ICONS, IconAbout } from './data/icons';
@@ -106,6 +106,7 @@ export function DailyOffice({ day, hour, saints, gospel, reflection, onWalk, onT
   seasonal: { title: string; sub: string; onPress: () => void } | null;
 }) {
   const look = useLook();
+  const dayIcon = previewOverride() ? look.icon : iconFor(day, look);
   const saint = saints[0];
   const sIcon = saintIcon(saint);
   return (
@@ -122,7 +123,7 @@ export function DailyOffice({ day, hour, saints, gospel, reflection, onWalk, onT
 
       <View style={st.niches}>
         <ArchNiche kicker="Prayer of the hour" title={hour.name} sub={hour.theme.split('.')[0]} onPress={() => onWalk(0)} label={`Prayer of the hour: ${hour.name}. Begin the walk here`}>
-          {look.icon ? <Image source={look.icon.src} style={st.fill} resizeMode="cover" accessibilityLabel={look.icon.name} /> : <DrawnIcon robe={look.deep} mantle={look.accent} />}
+          {dayIcon ? <Image source={dayIcon.src} style={st.fill} resizeMode="cover" accessibilityLabel={dayIcon.name} /> : <DrawnIcon robe={look.deep} mantle={look.accent} />}
         </ArchNiche>
         <ArchNiche kicker="Saint of the day" title={saint ? saint.name.replace(/\s*\(.*\)$/, '') : 'All saints'} sub={saint?.saint?.title ?? undefined} onPress={() => onWalk(1)} label={`Saint of the day: ${saint?.name ?? 'all saints'}`}>
           {sIcon ? <Image source={sIcon.src} style={st.fill} resizeMode="cover" accessibilityLabel={sIcon.about?.title ?? `Icon of ${saint?.name}`} /> : <DrawnIcon robe={look.frame} mantle={look.accent} />}
