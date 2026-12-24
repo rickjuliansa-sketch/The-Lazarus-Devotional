@@ -72,6 +72,8 @@ const FIXED_FEASTS: Record<string, Icon> = {
   '11-21': { name: 'The Entry of the Mother of God into the Temple', src: require('../assets/feasts/entry-theotokos.jpg'), credit: 'Icon, second half of the 14th century, Ohrid. Public domain.' },
   '12-25': { name: 'The Nativity of Christ', src: require('../assets/feasts/nativity.jpg'), credit: 'Icon, 15th century. Public domain.' },
   '2-2': { name: 'The Meeting of the Lord', src: require('../assets/feasts/meeting.jpg'), credit: 'Icon, 15th century, Metropolitan Museum of Art. Public domain (CC0).' },
+  '9-14': { name: 'The Exaltation of the Cross', src: require('../assets/feasts/exaltation-cross.jpg'), credit: 'Russian icon, 1490s. Public domain.' },
+  '3-25': { name: 'The Annunciation', src: require('../assets/feasts/annunciation.jpg'), credit: 'Icon, 19th century, Gomel region. Public domain.' },
   '8-15': { name: 'The Dormition of the Mother of God', src: require('../assets/feasts/dormition.jpg'), credit: 'Coptic icon, 19th century. Public domain.' },
 };
 const ASCENSION: Icon = { name: 'The Ascension', src: require('../assets/feasts/ascension.jpg'), credit: 'Vasilyevsky tier, 1408, Tretyakov Gallery. Public domain.' };
