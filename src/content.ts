@@ -154,7 +154,7 @@ export const SECTIONS: Section[] = [
     romanisation: 'gin3 zing3',
     meaning: 'witness',
     title: 'Saints',
-    intro: 'One hundred saints to begin with, mostly from the first thousand years, with many women among them.',
+    intro: 'More than one hundred saints, mostly from the first thousand years, with many women among them. New lives are added every month.',
     planned: ['St Moses the Black', 'St Mary of Egypt', 'St Herman of Alaska', 'St Innocent of Alaska', 'St Nicholas of Japan', '…and 95 more'],
   },
   {
