@@ -5,7 +5,7 @@ drops working notes (sources_checked, verify) and writes src/data/library.json."
 import glob, json, os, sys
 
 lib_dir, saints_dir = sys.argv[1], sys.argv[2]
-DROP = {"sources_checked", "verify", "timeline_sources_checked", "icon", "checked", "gregorian"}
+DROP = {"sources_checked", "verify", "remaining_uncertainty", "timeline_sources_checked", "icon", "checked", "gregorian"}
 
 def clean(x):
     if isinstance(x, dict):

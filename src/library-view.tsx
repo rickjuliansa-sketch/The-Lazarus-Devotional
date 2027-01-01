@@ -4,7 +4,7 @@ import { Body, Label, Note, Reveal } from './components';
 import { Rule } from './ornaments';
 import { ReadAloud } from './speech';
 import {
-  Entry, Guide, LENGTH_LABEL, Quote, quoteSource, ReadMore, readMoreText, Saint, SAINTS, sectionContent, SectionContent, TimelineItem,
+  Entry, Guide, LENGTH_LABEL, Quote, quoteSource, ReadMore, readMoreText, Saint, SAINTS, saintsByMonth, sectionContent, SectionContent, TimelineItem,
 } from './library';
 import { colors, fonts, glow, type } from './theme';
 
@@ -43,16 +43,22 @@ function themeKeys(c: SectionContent): string[] {
   return keys;
 }
 
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
 /** Everything a section holds, as a calm list of things to read. */
 export function SectionItems({ sectionKey, open }: { sectionKey: string; open: (item: LibraryItem) => void }) {
   if (sectionKey === 'saints') {
     return (
       <View style={{ marginTop: 24 }}>
-        <Label>Lives of the saints</Label>
-        {SAINTS.map((s) => (
-          <Row key={s.id} title={s.name} sub={[s.title, s.lived].filter(Boolean).join(' · ')} onPress={() => open({ kind: 'saint', saint: s })} />
+        <Note>{SAINTS.length} lives, in the order of the church year (Julian calendar).</Note>
+        {saintsByMonth().map((g) => (
+          <View key={g.month} style={{ marginTop: 16 }}>
+            <Label>{MONTHS[g.month - 1] ?? 'Other days'}</Label>
+            {g.saints.map((s) => (
+              <Row key={s.id} title={s.name} sub={[s.title, s.lived].filter(Boolean).join(' · ')} onPress={() => open({ kind: 'saint', saint: s })} />
+            ))}
+          </View>
         ))}
-        <Note>{SAINTS.length} of 100 lives so far. More are being written.</Note>
       </View>
     );
   }

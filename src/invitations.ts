@@ -35,7 +35,7 @@ const RULES: Rule[] = [
   { julian: [[9, 11], [9, 17]], why: 'For the Exaltation of the Cross (14 September).', items: [r('theology', 'cross-resurrection')] },
   { julian: [[12, 18], [12, 31]], why: 'For the Nativity: why God became one of us.', items: [r('theology', 'incarnation'), r('menwomen', 'parenthood-as-a-calling')] },
   { julian: [[1, 1], [1, 4]], why: 'For the Nativity season: why God became one of us.', items: [r('theology', 'incarnation')] },
-  { julian: [[1, 5], [1, 13]], why: 'For Theophany (6 January): the baptism of Christ, and our own.', items: [r('theology', 'mysteries')] },
+  { julian: [[1, 5], [1, 13]], why: 'For Theophany (6 January): the baptism of Christ, and our own.', items: [r('theology', 'theophany'), r('theology', 'mysteries')] },
   { julian: [[11, 15], [12, 17]], why: 'For the Nativity Fast: making room for Christ.', items: [r('family', 'feasts-and-fasts-at-home'), r('explorers', 'fasting'), r('themes', 'a-gentle-weekly-sabbath'), r('theology', 'theotokos'), r('menwomen', 'blessing-your-children'), r('family', 'praying-for-each-other')] },
   { julian: [[6, 1], [6, 28]], why: 'For the Apostles’ Fast: the Church the apostles founded.', items: [r('theology', 'church'), r('explorers', 'what-we-share')] },
 ];
@@ -88,6 +88,8 @@ const ORDINARY: InviteRef[] = [
   r('psychology', 'introvert-and-extrovert-together'),
   r('society', 'using-ai-wisely-at-home'),
   r('psychology', 'a-simple-rule-of-life-for-two'),
+  r('family', 'your-two-families'),
+  r('family', 'meeting-each-others-family'),
 ];
 const ORDINARY_WHY = 'This week, something to read together.';
 
