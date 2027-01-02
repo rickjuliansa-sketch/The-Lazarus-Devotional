@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
+import { SeasonContext } from './season-art';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { chapter } from './readings';
 import { TRISAGION } from './hours';
@@ -9,8 +10,9 @@ import { colors, fonts, glow, type } from './theme';
 /* ------------------------------ Text ------------------------------- */
 
 /** Small capitals label (Cinzel), used to name each station of a page. */
-export function Label({ children, color = colors.ember, center }: { children: React.ReactNode; color?: string; center?: boolean }) {
-  return <Text style={[s.label, { color }, center && { textAlign: 'center' }]}>{children}</Text>;
+export function Label({ children, color, center }: { children: React.ReactNode; color?: string; center?: boolean }) {
+  const look = useContext(SeasonContext);
+  return <Text style={[s.label, { color: color ?? look?.gold ?? colors.ember }, center && { textAlign: 'center' }]}>{children}</Text>;
 }
 
 export function Title({ children, center }: { children: React.ReactNode; center?: boolean }) {
@@ -41,10 +43,12 @@ export function Station({ label, title, children, center }: { label: string; tit
 
 /** The single framed panel of a screen: warm dark panel, candle glow, double gold border, corners. */
 export function Panel({ children }: { children: React.ReactNode }) {
+  const look = useContext(SeasonContext);
+  const edge = look ? { borderColor: look.gold } : null;
   return (
-    <View style={s.panelOuter}>
+    <View style={[s.panelOuter, edge, { borderRadius: 6 }]}>
       <CandleGlow />
-      <View style={s.panelInner}>
+      <View style={[s.panelInner, edge, { borderRadius: 4 }]}>
         <Corners />
         {children}
       </View>
@@ -165,6 +169,7 @@ export function trisagionText(omitLast?: boolean): string {
 
 /** A calm button: gold hairline frame, small capitals. `quiet` drops the frame. */
 export function Button({ text, onPress, quiet, disabled, label }: { text: string; onPress: () => void; quiet?: boolean; disabled?: boolean; label?: string }) {
+  const look = useContext(SeasonContext);
   return (
     <Pressable
       onPress={onPress}
@@ -172,9 +177,9 @@ export function Button({ text, onPress, quiet, disabled, label }: { text: string
       accessibilityRole="button"
       accessibilityLabel={label ?? text}
       accessibilityState={{ disabled }}
-      style={({ pressed }) => [s.button, quiet && s.buttonQuiet, pressed && { backgroundColor: colors.panel }, disabled && { opacity: 0.4 }]}
+      style={({ pressed }) => [s.button, look && !quiet && { borderColor: look.gold }, quiet && s.buttonQuiet, pressed && { backgroundColor: colors.panel }, disabled && { opacity: 0.4 }]}
     >
-      <Text style={[s.buttonText, quiet && { color: colors.ember }]}>{text}</Text>
+      <Text style={[s.buttonText, look && { color: look.gold }, quiet && { color: look?.accent ?? colors.ember }]}>{text}</Text>
     </Pressable>
   );
 }
@@ -250,7 +255,7 @@ export function ListRow({ title, sub, onPress, right = '›', first }: { title: 
 /* ------------------------------ Styles ----------------------------- */
 
 export const s = StyleSheet.create({
-  label: { fontFamily: fonts.caps, fontSize: type.caps, letterSpacing: 2.2, textTransform: 'uppercase', marginBottom: 8 },
+  label: { fontFamily: fonts.uiBold, fontSize: 11, letterSpacing: 1.6, textTransform: 'uppercase', marginBottom: 8 },
   title: { fontFamily: fonts.display, fontSize: type.title, lineHeight: 32, color: colors.goldBright, marginBottom: 6, ...glow },
   body: { fontFamily: fonts.body, fontSize: type.body, lineHeight: 26, color: colors.cream, marginTop: 4 },
   note: { fontFamily: fonts.italic, fontSize: type.note, lineHeight: 22, color: colors.creamSoft, marginTop: 12 },
@@ -268,7 +273,7 @@ export const s = StyleSheet.create({
   rubric: { fontFamily: fonts.italic, color: colors.ember, fontSize: 15 },
   button: { minHeight: 48, paddingHorizontal: 18, borderWidth: 1, borderColor: colors.gold, alignItems: 'center', justifyContent: 'center', alignSelf: 'flex-start' },
   buttonQuiet: { borderColor: 'transparent', paddingHorizontal: 8 },
-  buttonText: { fontFamily: fonts.caps, fontSize: 13, letterSpacing: 1.8, color: colors.goldBright, textTransform: 'uppercase' },
+  buttonText: { fontFamily: fonts.uiBold, fontSize: 14, color: colors.goldBright },
   field: { fontFamily: fonts.body, fontSize: 18, lineHeight: 26, color: colors.cream, borderBottomWidth: 1, borderBottomColor: colors.gold, paddingVertical: 10, paddingHorizontal: 2, minHeight: 48, marginBottom: 12 },
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginVertical: 8 },
   chip: { minHeight: 44, minWidth: 56, paddingHorizontal: 14, justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: colors.gold, borderRadius: 22 },

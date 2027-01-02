@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { addDays, DayInfo, dayInfo, fmt, gregorianToJDN, MONTHS, todayYMD, WEEKDAYS, YMD } from './calendar';
 import { clock, currentHour, Hour, HOURS, TRISAGION } from './hours';
 import { journeyDayFor, JOURNEYS, Journey } from './journeys';
@@ -14,7 +14,7 @@ import { Invitation, invitationFor, invitationTitle } from './invitations';
 import { Books, booksSummary, useBooks } from './books';
 import { MusicPage } from './music';
 import { bookByName } from './bible-books';
-import { fmtISO, todayISO as fmtToday } from './store';
+import { fmtISO, todayISO as fmtToday, useStored } from './store';
 import { SharePage, sharingSummary } from './share';
 import { OurCalendar } from './our-calendar/calendar-view';
 import { LogStart, OurStory, storySummary } from './our-calendar/story';
@@ -29,9 +29,13 @@ import { DailyEpistleGospel } from './lectionary-view';
 import { RemindersSettings } from './reminders-view';
 import { EntryView, GuideView, LibraryItem, SaintBody, SaintView, SectionItems, TimelineView } from './library-view';
 import { MORE_THEMES, saintsFor, Section, sectionTitle, SECTIONS, THEMES_SECTION, WEEKDAY_REFLECTIONS } from './content';
-import { BackButton, Body, Label, Note, PageHead, Panel, Passage, Reveal, Station, TextLink, Title, TrisagionPrayers } from './components';
+import { BackButton, Body, Label, ListRow, Note, PageHead, Panel, Passage, Reveal, Station, TextLink, Title, TrisagionPrayers } from './components';
 import { CandleGlow, Halo, OrthodoxCross, Rule, SeasonMotif } from './ornaments';
-import { colors, fonts, glow, seasonColor, type } from './theme';
+import { colors, fonts, glow, type } from './theme';
+import { useLook } from './season-art';
+import { lookFor, LookKey } from './season-look';
+import { CelestialClock, SeasonWelcome, DailyOffice, DailyWalk, hourIndex, saintIcon, TwoCandles, WalkStation } from './office';
+import { IconAbout } from './data/icons';
 
 function useNow(): Date {
   const [now, setNow] = useState(new Date());
@@ -46,111 +50,145 @@ const Prayers = () => <TrisagionPrayers />;
 
 const CLOSING = TRISAGION[TRISAGION.length - 1];
 
+/** Looks that belong to a Church season or feast (not just the time of year). */
+const CHURCH_LOOKS: LookKey[] = ['advent', 'nativity', 'theophany', 'lent', 'holyweek', 'pascha', 'pentecost', 'transfiguration'];
+
+/** The coloured line under calendar days, explained: one entry per Church season in the month. */
+function SeasonKey({ days }: { days: YMD[] }) {
+  const seen = new Map<string, { title: string; accent: string }>();
+  for (const d of days) {
+    const look = lookFor(dayInfo(d));
+    if (CHURCH_LOOKS.includes(look.key) && !seen.has(look.key)) seen.set(look.key, { title: look.title, accent: look.accent });
+  }
+  if (!seen.size) return null;
+  return (
+    <View style={st.seasonKey}>
+      {[...seen.entries()].map(([k, v]) => (
+        <View key={k} style={st.seasonKeyItem}>
+          <View style={[st.seasonKeyLine, { backgroundColor: v.accent }]} />
+          <Text style={[st.seasonKeyText, { color: v.accent }]}>{v.title}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
 /* ------------------------------ Today ------------------------------ */
 
-export function TodayScreen({ date, setDate, openCalendar, openJourney, openInvitation, openMoments }: { date: YMD; setDate: (d: YMD) => void; openCalendar: () => void; openJourney: (j: Journey, day: number) => void; openInvitation: (inv: Invitation) => void; openMoments?: () => void }) {
+export function TodayScreen({ date, setDate, openCalendar, openJourney, openInvitation, openMoments, openTogether, walkRequest }: { date: YMD; setDate: (d: YMD) => void; openCalendar: () => void; openJourney: (j: Journey, day: number) => void; openInvitation: (inv: Invitation) => void; openMoments?: () => void; openTogether?: () => void; walkRequest?: { at: number; station: number } | null }) {
   const now = useNow();
   const day = dayInfo(date);
   const isToday = gregorianToJDN(date) === gregorianToJDN(todayYMD(now));
   const hour = currentHour(now);
   const saints = saintsFor(day.julian.m, day.julian.d);
   const reflection = WEEKDAY_REFLECTIONS[day.weekday];
-  const accent = seasonColor(day.season);
+  const look = useLook();
   const journey = journeyDayFor(day);
   const invitation = invitationFor(day);
   const { items: names } = useNames();
-  const [namesInPrayer] = useNamesInPrayer();
+  const [seenSeason, setSeenSeason, seasonLoaded] = useStored<string>('seenSeason', '');
+  const [walk, setWalk] = useState<number | null>(walkRequest ? walkRequest.station : null);
+  useEffect(() => { if (walkRequest) setWalk(walkRequest.station); }, [walkRequest]);
+
+  const seasonal = journey
+    ? { title: journey.journey.title, sub: `Day ${journey.day.day}: ${journey.day.title}`, onPress: () => openJourney(journey.journey, journey.day.day) }
+    : invitation
+      ? { title: invitationTitle(invitation), sub: invitation.why, onPress: () => openInvitation(invitation) }
+      : null;
+
+  if (walk !== null) {
+    const icon = saintIcon(saints[0]);
+    const stations: WalkStation[] = [
+      { key: 'prayer', title: 'Enter into prayer', mark: '入', art: look.icon ? <Image source={look.icon.src} style={{ width: '100%', height: '100%' }} accessibilityLabel={look.icon.name} /> : undefined,
+        render: () => (
+          <View>
+            <Label center color={look.gold}>{hour.name} · {clock(hour.from)} – {clock(hour.to)}</Label>
+            <Body center italic>{hour.theme}</Body>
+            <View style={{ height: 10 }} />
+            <Prayers />
+            <Passage book="Psalms" ch={hour.featured} heading={`Psalm ${hour.featured}`} preview={6} more="Read the whole psalm" listen />
+          </View>
+        ) },
+      { key: 'saint', title: 'Meet the saint', mark: '遇', art: icon ? <Image source={icon.src} style={{ width: '100%', height: '100%' }} accessibilityLabel={icon.about?.title ?? 'Icon of the saint'} /> : undefined,
+        render: () => (
+          <View>
+            {saints.length ? saints.map((x, n) => (
+              <View key={x.name} style={{ marginBottom: 14 }}>
+                <Title center>{x.name}</Title>
+                <Body center>{x.line}</Body>
+                {x.saint ? <Reveal closed="Read the life" open="Close the life" initiallyOpen={n === 0}><SaintBody saint={x.saint} /></Reveal> : null}
+              </View>
+            )) : <Body center soft italic>The saints of {fmt(day.julian, false)} are still being written. Today, remember all the saints.</Body>}
+            {icon?.about ? <AboutIcon about={icon.about} /> : null}
+          </View>
+        ) },
+      { key: 'word', title: 'Listen to the Word', mark: '聽', render: () => (
+          <View>
+            <DailyEpistleGospel day={day} />
+            {readingsFor(day).map((r) => <ReadingBlock key={r.title} reading={r} />)}
+          </View>
+        ) },
+      { key: 'ponder', title: 'Ponder', mark: '思', render: () => (
+          <Station label="Reflection" title={reflection.theme} center>
+            <Body>{reflection.text}</Body>
+            <Note center>To talk over together: where did today’s Gospel touch your own life?</Note>
+          </Station>
+        ) },
+      { key: 'pray', title: 'Pray together', mark: '禱', render: () => (
+          <View>
+            <Body center italic>Pray for each other by name, then for the people you carry.</Body>
+            {names.length ? <NamesToPray /> : <Body center soft>Add names under Prayer › Names we carry, and they will appear here.</Body>}
+          </View>
+        ) },
+      { key: 'bless', title: 'Receive the blessing', mark: '福', render: () => (
+          <View style={{ alignItems: 'center' }}>
+            <TwoCandles size={54} />
+            <Text style={st.blessing}>{CLOSING}</Text>
+            <Text style={[st.goInPeace, { color: look.gold }]}>Go in peace.</Text>
+          </View>
+        ) },
+    ];
+    return <DailyWalk stations={stations} start={walk} onLeave={() => setWalk(null)} />;
+  }
 
   return (
     <View>
-      <DateHeading day={day} isToday={isToday} accent={accent} onMove={(n) => setDate(addDays(date, n))} onCalendar={openCalendar} />
       {!isToday ? <TextLink center text="Return to today" onPress={() => setDate(todayYMD())} /> : null}
-      <Rule color={accent} spacing={22} />
-
-      <Panel>
-        <Label center>Prayer of the Hour</Label>
-        <Title center>{hour.name}</Title>
-        <Text style={st.hourTime}>{clock(hour.from)} – {clock(hour.to)}</Text>
-        <Body center>{hour.theme}</Body>
-        <Reveal closed="Begin with the opening prayers" open="Close the opening prayers">
-          <Prayers />
-        </Reveal>
-        {namesInPrayer && names.length ? (
-          <Reveal closed="Remember the names" open="Close the names">
-            <NamesToPray />
-          </Reveal>
-        ) : null}
-        <Passage book="Psalms" ch={hour.featured} heading={`Psalm ${hour.featured}`} preview={3} more="Read the whole psalm" listen />
-      </Panel>
+      {isToday && seasonLoaded && seenSeason !== look.key ? <SeasonWelcome look={look} onClose={() => setSeenSeason(look.key)} /> : null}
+      <DailyOffice
+        day={day}
+        hour={hour}
+        saints={saints}
+        gospel={null}
+        reflection={reflection.theme}
+        onWalk={setWalk}
+        onTonight={() => (openTogether ? openTogether() : setWalk(2))}
+        tonight={{ title: 'Read the Gospel aloud', sub: '10 min · one reads, one listens, then one question' }}
+        seasonal={seasonal}
+      />
+      <View style={st.dayNav}>
+        <Arrow dir="‹" label="Previous day" onPress={() => setDate(addDays(date, -1))} />
+        <TextLink text="Open the calendar" onPress={openCalendar} />
+        <Arrow dir="›" label="Next day" onPress={() => setDate(addDays(date, 1))} />
+      </View>
 
       {isToday ? <TodaysMoment quiet open={openMoments} /> : null}
 
-      <Rule mark="diamond" />
-
-      {journey ? (
-        <>
-          <JourneyStation journey={journey.journey} day={journey.day} onBrowse={() => openJourney(journey.journey, journey.day.day)} />
-          <Rule mark="diamond" />
-        </>
-      ) : null}
-
-      <View style={{ alignItems: 'center' }}>
-        <Halo />
-        <Label center>Commemorated today</Label>
-        {saints.length ? (
-          saints.map((x) => (
-            <View key={x.name} style={{ marginBottom: 8, alignItems: 'center' }}>
-              <Title center>{x.name}</Title>
-              <Body center>{x.line}</Body>
-              {x.saint ? (
-                <View style={{ alignSelf: 'stretch' }}>
-                  <Reveal closed="Read the life" open="Close the life">
-                    <SaintBody saint={x.saint} />
-                  </Reveal>
-                </View>
-              ) : null}
-            </View>
-          ))
-        ) : (
-          <Body center soft italic>The saints of {fmt(day.julian, false)} are still being written.</Body>
-        )}
-      </View>
-
-      <Rule mark="diamond" />
-
-      <Station label="The readings">
-        <DailyEpistleGospel day={day} />
-        {readingsFor(day).map((r) => (
-          <ReadingBlock key={r.title} reading={r} />
-        ))}
-      </Station>
-
-      <Rule mark="diamond" />
-
-      <Station label="Reflection" title={reflection.theme}>
-        <Body>{reflection.text}</Body>
-      </Station>
-
-      {invitation ? (
-        <>
-          <Rule mark="diamond" />
-          <Station label="Going deeper" title={invitationTitle(invitation)}>
-            <Body soft italic>{invitation.why}</Body>
-            {invitation.kind === 'entry' && invitation.entry ? <Body>{invitation.entry.short_answer}</Body> : invitation.guide ? <Body>{invitation.guide.intro}</Body> : null}
-            <TextLink text={invitation.kind === 'guide' ? 'Open the guide' : 'Read it together'} onPress={() => openInvitation(invitation)} />
-          </Station>
-        </>
-      ) : null}
-
-      <View style={st.closing}>
-        <OrthodoxCross size={30} color={colors.ember} weight={1.3} />
-        <Text style={st.closingText}>{CLOSING}</Text>
-      </View>
-
       <Text style={st.colophon}>
-        Scripture: the Modern Brenton Septuagint (Brenton’s 1844 translation, updated, in modern English; CC0) and the World English Bible (public domain). Readings follow the Russian Orthodox lectionary. Saints come from the Library and a few sample entries.
+        Scripture: the Modern Brenton Septuagint (Brenton’s 1844 translation, updated, in modern English; CC0) and the World English Bible (public domain). Readings follow the Russian Orthodox lectionary.
       </Text>
     </View>
+  );
+}
+
+/** "About this icon": what it shows, its tradition, date, artist, source and licence. */
+export function AboutIcon({ about }: { about: IconAbout }) {
+  return (
+    <Reveal closed="About this icon" open="Close">
+      <Body>{about.title}</Body>
+      {about.note ? <Body soft>{about.note}</Body> : null}
+      <Note>{[about.tradition, about.date, about.artist].filter(Boolean).join(' · ')}{about.license ? ` · ${about.license}` : ''}</Note>
+    </Reveal>
   );
 }
 
@@ -162,9 +200,6 @@ function DateHeading({ day, isToday, accent, onMove, onCalendar }: { day: DayInf
       </View>
       <Arrow dir="‹" label="Previous day" onPress={() => onMove(-1)} />
       <View style={{ flex: 1, alignItems: 'center' }}>
-        <View style={{ marginBottom: 10 }}>
-          <SeasonMotif day={day} size={60} />
-        </View>
         <Pressable
           onPress={onCalendar}
           accessibilityRole="button"
@@ -251,12 +286,8 @@ export function PrayScreen({ page, open, top }: { page: PrayPage | null; open: (
   const departed = names.length - living;
   return (
     <View>
-      <View style={{ alignItems: 'center' }}>
-        <View style={{ marginBottom: 8 }}>
-          <SeasonMotif day={dayInfo(todayYMD(now))} size={44} opacity={0.7} />
-        </View>
-        <PageHead label="Pray" title="Prayer through the day" sub="The hours of the Church, the prayer of the heart, and the names we carry." />
-      </View>
+      <PageHead label="Sehnsucht · Prayer" title="Prayer" sub="The hours of the Church, the prayer of the heart, and the names we carry." />
+      <NowHour hour={current} onPress={() => open('hours')} />
       <Rule />
       <PrayRow first title="The hours" sub={`Now: ${current.name} · ${clock(current.from)} – ${clock(current.to)}`} onPress={() => open('hours')} />
       <PrayRow title="The Jesus Prayer" sub="With a prayer rope and a quiet timer" onPress={() => open('rope')} />
@@ -274,6 +305,36 @@ export function PrayScreen({ page, open, top }: { page: PrayPage | null; open: (
         <RemindersSettings />
       </Station>
     </View>
+  );
+}
+
+function TonightTogether({ onBegin, onOther }: { onBegin?: () => void; onOther: () => void }) {
+  const look = useLook();
+  return (
+    <View style={[st.tonight, { borderColor: look.gold }]}>
+      <Label color={look.gold}>Tonight, together · 15 min</Label>
+      <Text style={st.nowTitle}>Walk the Gospel together</Text>
+      <Text style={st.nowSub}>One reads aloud, one listens. Then ask: “Where did you see yourself in it?”</Text>
+      <View style={{ flexDirection: 'row', gap: 8, marginTop: 10 }}>
+        {onBegin ? <Pressable onPress={onBegin} accessibilityRole="button" style={[st.nowBtn, { flex: 1, backgroundColor: look.btn }]}><Text style={[st.nowBtnText, { color: look.btnInk }]}>Begin together</Text></Pressable> : null}
+        <Pressable onPress={onOther} accessibilityRole="button" style={[st.nowBtn, { flex: 1, borderWidth: 1, borderColor: look.gold }]}><Text style={[st.nowBtnText, { color: look.gold }]}>Reading plans</Text></Pressable>
+      </View>
+    </View>
+  );
+}
+
+function NowHour({ hour, onPress }: { hour: Hour; onPress: () => void }) {
+  const look = useLook();
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`Now: ${hour.name}. Pray the hour`} style={({ pressed }) => [st.nowCard, { borderColor: look.hairline }, pressed && { opacity: 0.8 }]}>
+      <CelestialClock size={72} hourIndex={hourIndex(hour)} color={look.gold} />
+      <View style={{ flex: 1 }}>
+        <Label color={look.gold}>Now · {clock(hour.from)} – {clock(hour.to)}</Label>
+        <Text style={st.nowTitle}>{hour.name}</Text>
+        <Text style={st.nowSub} numberOfLines={2}>{hour.theme}</Text>
+        <View style={[st.nowBtn, { backgroundColor: look.btn }]}><Text style={[st.nowBtnText, { color: look.btnInk }]}>Pray the hour</Text></View>
+      </View>
+    </Pressable>
   );
 }
 
@@ -368,14 +429,41 @@ function SectionTitleText({ section, size }: { section: Section; size: number })
   );
 }
 
-export function LibraryScreen({ open, openJourney }: { open: (s: Section) => void; openJourney: (j: Journey) => void }) {
+const SPINE = ['#69404A', '#355778', '#9D7942', '#945E48', '#6B7251', '#496E73', '#665748', '#77403D', '#635777', '#526B82', '#8A6262', '#687858', '#8C7054', '#5A5A78', '#7A5A3A'];
+
+export function LibraryScreen({ open, openJourney, openInvitation }: { open: (s: Section) => void; openJourney: (j: Journey) => void; openInvitation?: (inv: Invitation) => void }) {
+  const look = useLook();
+  const today = dayInfo(todayYMD());
+  const inv = invitationFor(today);
+  const jd = journeyDayFor(today);
   return (
     <View>
-      <View style={{ alignItems: 'center' }}>
-        <Label center>The Library</Label>
-        <Text style={st.pageTitle} accessibilityRole="header">Read and go deeper</Text>
+      <PageHead label="The Library" title="A monastery’s shelves" sub="Read slowly, alone or together." />
+      <Pressable onPress={() => (inv && openInvitation ? openInvitation(inv) : open(THEMES_SECTION))} accessibilityRole="button" style={({ pressed }) => [st.tonight, { borderColor: look.gold, flexDirection: 'row', alignItems: 'center', gap: 12 }, pressed && { opacity: 0.8 }]}>
+        <TwoCandles />
+        <View style={{ flex: 1 }}>
+          <Label color={look.gold}>Tonight, together</Label>
+          <Text style={st.nowTitle}>{inv ? invitationTitle(inv) : 'Spiritual friendship'}</Text>
+        </View>
+        <Text style={{ color: look.gold, fontSize: 20 }}>›</Text>
+      </Pressable>
+      <View style={{ marginTop: 22 }}>
+        <Label>The shelf for this season{today.season ? ` · ${today.season}` : ''}</Label>
+        {jd ? <ListRow first title={jd.journey.title} sub={`Day ${jd.day.day}: ${jd.day.title}`} onPress={() => openJourney(jd.journey)} /> : null}
       </View>
-      <Rule />
+      <View style={{ marginTop: 22 }}>
+        <Label>Collections</Label>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingBottom: 10 }} style={[st.shelf, { borderBottomColor: '#493126' }]}>
+          {SECTIONS.map((x, i) => (
+            <Pressable key={x.key} onPress={() => open(x)} accessibilityRole="button" accessibilityLabel={sectionTitle(x)} style={({ pressed }) => [st.spine, { backgroundColor: SPINE[i % SPINE.length], borderColor: look.gold }, pressed && { opacity: 0.8 }]}>
+              <View style={[st.spineBand, { backgroundColor: look.gold }]} />
+              <Text style={st.spineWord} numberOfLines={1} adjustsFontSizeToFit>{x.word}</Text>
+              <Text style={st.spineTitle} numberOfLines={2}>{x.title}</Text>
+            </Pressable>
+          ))}
+        </ScrollView>
+      </View>
+      <View style={{ marginTop: 18 }}><Label>Every collection</Label></View>
       {SECTIONS.map((x, i) => (
         <Pressable
           key={x.key}
@@ -421,7 +509,7 @@ export function LibraryScreen({ open, openJourney }: { open: (s: Section) => voi
 export type TogetherPage = 'calendar' | 'story' | 'moment' | 'where' | 'looking' | 'bulletin' | 'reading' | 'books' | 'journal' | 'share';
 export const TOGETHER_PAGES: TogetherPage[] = ['calendar', 'story', 'moment', 'where', 'looking', 'bulletin', 'reading', 'books', 'journal', 'share'];
 
-export function TogetherScreen({ page, open, top }: { page: TogetherPage | null; open: (p: TogetherPage | null) => void; top: () => void }) {
+export function TogetherScreen({ page, open, top, walkTogether }: { page: TogetherPage | null; open: (p: TogetherPage | null) => void; top: () => void; walkTogether?: () => void }) {
   const { items: requests } = usePrayerRequests();
   const { items: plans } = useReadingPlans();
   const { items: journal } = useJournal();
@@ -468,7 +556,9 @@ export function TogetherScreen({ page, open, top }: { page: TogetherPage | null;
 
   return (
     <View>
-      <PageHead label="Together" title="Walking together" sub="“Where two or three are gathered together in my name, there I am in the middle of them.” (Matthew 18:20)" />
+      <View style={{ alignItems: 'center' }}><TwoCandles size={52} /></View>
+      <PageHead label="知己 · Together" title="Our room" sub="“Where two or three are gathered together in my name, there I am in the middle of them.” (Matthew 18:20)" />
+      <TonightTogether onBegin={walkTogether} onOther={() => open('reading')} />
       <Rule />
       <Label>Our life</Label>
       <PrayRow first title="Our calendar" sub={calendarSummary(cal.events, cal.me)} onPress={() => open('calendar')} />
@@ -545,7 +635,7 @@ export function CalendarScreen({ pick }: { pick: (d: YMD) => void }) {
       <View style={st.dateRow}>
         <Arrow dir="‹" label="Previous month" onPress={() => move(-1)} />
         <View style={{ flex: 1, alignItems: 'center' }}>
-          <Label center color={colors.creamSoft}>The Calendar</Label>
+          <Label center>The Calendar</Label>
           <Text style={st.pageTitle} accessibilityRole="header">{MONTHS[ym.m - 1]} {ym.y}</Text>
         </View>
         <Arrow dir="›" label="Next month" onPress={() => move(1)} />
@@ -560,6 +650,8 @@ export function CalendarScreen({ pick }: { pick: (d: YMD) => void }) {
           const info = dayInfo(c);
           const today = c.d === t.d && c.m === t.m && c.y === t.y;
           const feast = saintsFor(info.julian.m, info.julian.d).length > 0;
+          const look = lookFor(info);
+          const churchSeason = CHURCH_LOOKS.includes(look.key);
           return (
             <Pressable
               key={i}
@@ -573,10 +665,12 @@ export function CalendarScreen({ pick }: { pick: (d: YMD) => void }) {
               <View style={{ height: 12, justifyContent: 'center' }}>
                 {feast ? <OrthodoxCross size={10} color={colors.goldText} weight={2} /> : null}
               </View>
+              <View style={[st.cellSeason, churchSeason && { backgroundColor: look.accent }]} />
             </Pressable>
           );
         })}
       </View>
+      <SeasonKey days={cells.filter((c): c is YMD => !!c)} />
       <Note center>Large number: civil date. Small number: Old Calendar. A small cross marks a saint in this preview. Tap a day to open it.</Note>
       <Rule mark="diamond" />
       <Station label={`Pascha ${ym.y}`}>
@@ -590,6 +684,20 @@ export function CalendarScreen({ pick }: { pick: (d: YMD) => void }) {
 /* ------------------------------ Styles ----------------------------- */
 
 const st = StyleSheet.create({
+  shelf: { borderBottomWidth: 10, marginTop: 4 },
+  spine: { width: 88, height: 168, borderWidth: 1, borderRadius: 3, alignItems: 'center', justifyContent: 'space-between', paddingVertical: 10, paddingHorizontal: 4 },
+  spineBand: { width: 34, height: 1.5 },
+  spineWord: { fontFamily: fonts.display, fontSize: 15, color: '#F0D6A6', textAlign: 'center', width: '100%' },
+  spineTitle: { fontFamily: fonts.ui, fontSize: 10, color: '#FFF6E4', textAlign: 'center' },
+  tonight: { borderWidth: 1, borderRadius: 6, padding: 14, marginTop: 16, backgroundColor: 'rgba(108,41,48,0.35)' },
+  nowCard: { flexDirection: 'row', gap: 14, alignItems: 'center', borderWidth: 1, borderRadius: 6, padding: 14, marginTop: 16, backgroundColor: 'rgba(0,0,0,0.25)' },
+  nowTitle: { fontFamily: fonts.display, fontSize: 23, color: colors.cream },
+  nowSub: { fontFamily: fonts.italic, fontSize: 14, color: colors.creamSoft },
+  nowBtn: { marginTop: 10, minHeight: 42, borderRadius: 4, alignItems: 'center', justifyContent: 'center' },
+  nowBtnText: { fontFamily: fonts.uiBold, fontSize: 14 },
+  blessing: { fontFamily: fonts.displayItalic, fontSize: 24, lineHeight: 32, color: colors.cream, textAlign: 'center', marginTop: 16 },
+  goInPeace: { fontFamily: fonts.display, fontSize: 34, marginTop: 16, textAlign: 'center' },
+  dayNav: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 18 },
   dateRow: { flexDirection: 'row', alignItems: 'center' },
   dateGlow: { position: 'absolute', left: -22, right: -22, top: -24, bottom: -16 },
   arrowBtn: { width: 44, height: 64, alignItems: 'center', justifyContent: 'center' },
@@ -624,6 +732,11 @@ const st = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
   gridHead: { width: `${100 / 7}%`, textAlign: 'center', fontFamily: fonts.caps, fontSize: 12, color: colors.creamSoft, paddingVertical: 8 },
   cell: { width: `${100 / 7}%`, alignItems: 'center', paddingTop: 6, paddingBottom: 2, minHeight: 58 },
+  cellSeason: { width: 18, height: 2, borderRadius: 1, marginTop: 2, opacity: 0.9 },
+  seasonKey: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', marginTop: 10, marginBottom: 2 },
+  seasonKeyItem: { flexDirection: 'row', alignItems: 'center', marginHorizontal: 9, marginVertical: 3 },
+  seasonKeyLine: { width: 18, height: 2, borderRadius: 1, marginRight: 7 },
+  seasonKeyText: { fontFamily: fonts.italic, fontSize: 14.5 },
   cellToday: { backgroundColor: colors.goldLeaf, borderWidth: 1, borderColor: colors.gold },
   cellG: { fontFamily: fonts.bodyMedium, fontSize: 19, color: colors.cream },
   cellJ: { fontFamily: fonts.body, fontSize: 12, color: colors.ember, marginTop: -2 },

@@ -36,6 +36,9 @@ export const fonts = {
   body: 'EBGaramond_400Regular',
   bodyMedium: 'EBGaramond_500Medium',
   italic: 'EBGaramond_400Regular_Italic',
+  inscription: 'Marcellus_400Regular', // brand and small inscriptions
+  ui: 'Inter_500Medium', // navigation, buttons, small labels
+  uiBold: 'Inter_600SemiBold',
 };
 
 /** Shared sizes, so the type scale stays consistent. */
